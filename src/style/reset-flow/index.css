@@ -1,0 +1,384 @@
+/*画布容器*/
+#efContainer {
+    position: relative;
+    overflow: scroll;
+    flex: 1;
+}
+
+/*顶部工具栏*/
+.ef-tooltar {
+    height: 4.0625rem;
+    padding: 0px 8px;
+    background: rgb(255, 255, 255);
+    display: flex;
+    -webkit-box-pack: justify;
+    justify-content: space-between;
+    box-shadow: rgb(219 219 219) 0px 1px 0px;
+    z-index: 107;
+}
+.ef-tooltar-l,.ef-tooltar-m,.ef-tooltar-r{
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+}
+.ef-tooltar-m span{
+    cursor: pointer;
+}
+.sop-name-input{
+    width: auto !important;
+}
+.sop-name-input input{
+    border: none;
+}
+.sop-name-input .el-input__inner{
+border-bottom: 1px solid #1879FF !important;
+border-radius: 0;
+}
+
+
+/* 返回 */
+.ef-tooltar-back {
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    -webkit-box-align: center;
+    align-items: center;
+    /* background: #F2F8FF; */
+    border-radius: .375rem;
+    margin-right: 6px;
+    justify-content: center;
+    cursor: pointer;
+    /* color: #2883FB; */
+}
+
+/* 顶部右侧功能栏 */
+.ef-tooltar-ri{
+    flex-shrink: 0;
+    margin: 0 10px;
+    height: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: .375rem;
+}
+
+.ef-tooltar-ri i{
+    margin-right: 10px;
+}
+.ef-tooltar-ri span{
+    font-size: .875rem;
+    color: #565758;
+
+}
+.ef-tooltar-ri:hover{
+    background-color: rgb(242, 242, 242);
+}
+.ef-tooltar-ri.bg-blue{
+    background-color: #2883FB;
+}
+.ef-tooltar-ri.bg-blue span{
+    color: #FFFFFF
+}
+.ef-tooltar-ri.bg-blue i{
+    color: #FFFFFF
+}
+.ef-tooltar-ri.br-blue{
+    border: .0625rem solid #2883FB;
+}
+.ef-tooltar-ri.br-blue span{
+    color: #2883FB;
+}
+.ef-tooltar-ri.menu {
+    margin: 0 .5rem;
+    padding: .125rem 1.375rem;
+}
+
+.ef-tooltar-ri.import img{
+    margin-right: 6px;
+}
+.ef-tooltar-ri.sp-color span{
+    color: #333333;
+    font-size: 16px;
+}
+.ef-tooltar-ri .form-node-upload .el-upload{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.ef-tooltar-ri.aiBtn{
+    height: 38px;
+    cursor: pointer;
+}
+.jtk-overlay {
+    cursor: pointer;
+    color: #4A4A4A;
+}
+
+
+/*节点菜单*/
+.ef-node-pmenu {
+    cursor: pointer;
+    height: 36px;
+    line-height: 36px;
+    display: flex;
+    color: rgb(65, 80, 88);
+    padding:0 10px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+
+}
+.ef-node-pmenu:hover {
+    background-color: rgb(242, 242, 242);
+}
+
+.ef-node-menu-ulm{
+    width: 100%;
+    padding-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+}
+.ef-node-menu-li {
+    flex-shrink: 0;
+    width: calc(50% - 20px - 2px);
+    color: #565758;
+    margin: 5px;
+    padding: 5px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px  dashed #E0E3E7;
+}
+.ef-node-menu-li img{
+    width: 40px;
+    height: 40px;
+}
+.ef-node-menu-l-l{
+    font-size: 12px;
+    text-align: center;
+    margin-top: 5px;
+}
+
+.ef-node-menu-li:hover {
+    /* 设置移动样式*/
+    cursor: move;
+    background-color: #F0F7FF;
+    border: 1px dashed #1879FF;
+    /* border-left: 4px solid #1879FF; */
+    /* padding-left: 5px; */
+}
+
+.ef-node-menu-ul {
+    list-style: none;
+    padding:0 10px;
+    margin: 0;
+}
+
+/*节点的最外层容器*/
+.ef-node-container {
+    position: absolute;
+    width: 170px;
+    min-height: 32px;
+    border: 1px solid #E0E3E7;
+    border-radius: 5px;
+    background-color: #fff;
+}
+
+.ef-node-container:hover {
+    /* 设置移动样式*/
+    cursor: move;
+    background-color: #F0F7FF;
+    /*box-shadow: #1879FF 0px 0px 12px 0px;*/
+    background-color: #F0F7FF;
+    border: 1px dashed #1879FF;
+}
+
+/*节点激活样式*/
+.ef-node-active {
+    background-color: #F0F7FF;
+    /*box-shadow: #1879FF 0px 0px 12px 0px;*/
+    background-color: #F0F7FF;
+    border: 1px solid #1879FF;
+}
+.ef-node-top{
+    width: calc(100% - 10px);
+    color: #565758;
+    font-size: 12px;
+    text-align: center;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.ef-node-top-l{
+    width: 100%;
+    text-align: center;
+}
+.ef-node-top-r{
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+.ef-node-mid{
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+/*节点左侧的竖线*/
+.ef-node-left {
+    width: 4px;
+    background-color: #1879FF;
+    border-radius: 4px 0 0 4px;
+
+}
+
+/*节点左侧的图标*/
+.ef-node-left-ico {
+    line-height: 32px;
+    margin-left: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.ef-node-left-ico img{
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+
+.ef-node-left-ico:hover {
+    /* 设置拖拽的样式 */
+    cursor: crosshair;
+}
+
+/*节点显示的文字*/
+.ef-node-text {
+    color: #565758;
+    font-size: 12px;
+    line-height: 32px;
+    margin-left: 8px;
+    width: 120px;
+    /* 设置超出宽度文本显示方式*/
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+}
+
+/*节点右侧的图标*/
+.ef-node-right-ico {
+    /* position: absolute;
+    right: 5px; */
+    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
+    color: #84CF65;
+    cursor: default;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/*节点的几种状态样式*/
+.el-node-state-success {
+    line-height: 32px;
+    position: absolute;
+    right: 5px;
+    color: #84CF65;
+    cursor: default;
+}
+
+.el-node-state-error {
+    line-height: 32px;
+    position: absolute;
+    right: 5px;
+    color: #F56C6C;
+    cursor: default;
+}
+
+.el-node-state-warning {
+    line-height: 32px;
+    position: absolute;
+    right: 5px;
+    color: #E6A23C;
+    cursor: default;
+}
+
+.el-node-state-running {
+    line-height: 32px;
+    position: absolute;
+    right: 5px;
+    color: #84CF65;
+    cursor: default;
+}
+
+
+/*node-form*/
+
+.ef-node-form-body {
+    max-height: calc(100vh - 100px - 60px - 20px - 180px - 40px);
+    margin-top: 10px;
+    padding: 5px;
+    overflow: hidden;
+    overflow-y: scroll;
+}
+.ef-node-form-bot{
+    height: 50px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* 连线中的label 样式*/
+.jtk-overlay.flowLabel:not(.aLabel) {
+    padding: 4px 10px;
+    background-color: white;
+    color: #565758 !important;
+    border: 1px solid #E0E3E7;
+    border-radius: 5px;
+}
+
+/* label 为空的样式 */
+.emptyFlowLabel {
+    border: 1px dashed #1879FF;
+}
+
+.ef-dot {
+    background-color: #1879FF;
+    border-radius: 10px;
+}
+
+.ef-dot-hover {
+    background-color: red;
+}
+
+.ef-rectangle {
+    background-color: #1879FF;
+}
+
+.ef-rectangle-hover {
+    background-color: red;
+}
+
+.ef-img {
+}
+
+.ef-img-hover {
+}
+
+
+.ef-drop-hover{
+    border: 1px dashed #1879FF;
+}
+
+/* 线样式 修改 */
+.jtk-source-hover,.jtk-target-hover{
+    color: #4e95f8 !important;
+}

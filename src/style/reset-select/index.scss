@@ -1,0 +1,24 @@
+.permissionSelect{
+  .el-input{
+    max-width: 5.3125rem !important;
+    .el-input__inner{
+      border: none !important;
+    }
+    &.is-disabled{
+      .el-input__inner{
+        background-color: transparent !important;
+      }
+    }
+  }
+}
+.nodeFormFontSizeSelect{
+  width: 100% !important;
+}
+
+.arRecognitionSelect{
+  .sOperatorImg{
+    width: 30px;
+    height: 30px;
+  }
+}
+

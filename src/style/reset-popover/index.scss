@@ -1,0 +1,48 @@
+.permission-main {
+  width: 100%;
+  max-height: 25rem;
+  overflow: hidden;
+  overflow-y: scroll;
+  .permission-m-i {
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    .permission-m-il {
+      flex-shrink: 0;
+      width: 2.75rem;
+      height: 2.75rem;
+      position: relative;
+      margin-right: 0.625rem;
+      cursor: pointer;
+      img {
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 50%;
+      }
+      .permission-m-il-fix {
+        position: absolute;
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 50%;
+        border: 0.125rem solid #ffffff;
+        bottom: -0.1875rem;
+        right: -0.1875rem;
+      }
+    }
+    .permission-m-imb {
+      margin-top: 0.1875rem;
+      span {
+        font-size: 0.75rem;
+        color: #606266;
+      }
+    }
+  }
+  $colors: #2883fb, #fb8128, #fb2828, #31d109, #a909d1, #e8a700;
+
+  @for $i from 1 through length($colors) {
+    $color: nth($colors, $i);
+    .bg-color-#{$i} {
+      background-color: $color;
+    }
+  }
+}

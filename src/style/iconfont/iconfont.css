@@ -1,0 +1,51 @@
+@font-face {
+  font-family: "iconfont"; /* Project id 3734651 */
+  src: url('iconfont.woff2?t=1700530993947') format('woff2'),
+       url('iconfont.woff?t=1700530993947') format('woff'),
+       url('iconfont.ttf?t=1700530993947') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.sop-fenxiang:before {
+  content: "\e61c";
+}
+
+.sop-guanbi:before {
+  content: "\eca0";
+}
+
+.sop-fuxuankuangxuanzhong:before {
+  content: "\e652";
+}
+
+.sop-fuxuankuang:before {
+  content: "\e6f2";
+}
+
+.sop-wodezuoye:before {
+  content: "\e6e2";
+}
+
+.sop-gongzuozu:before {
+  content: "\e613";
+}
+
+.sop-task:before {
+  content: "\eb80";
+}
+
+.sop-yunweizhongxinzhihangjilu:before {
+  content: "\e654";
+}
+
+.sop-woderenwu:before {
+  content: "\e625";
+}
+

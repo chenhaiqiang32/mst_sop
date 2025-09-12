@@ -1,0 +1,207 @@
+.form-container {
+  width: 100%;
+  height: 100%;
+
+  .form-node-m {
+    width: 100%;
+    height: calc(100% - 120px);
+    overflow: hidden;
+    overflow-y: scroll;
+
+    .form-node-m-i {
+      width: calc(100% - 32px);
+      padding: 20px 16px;
+
+      &.borderB {
+        border-bottom: 1px solid #dddddd;
+      }
+
+      .form-node-m-i-t {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+
+        .form-node-m-i-t-l {
+          span {
+            color: #333333;
+            font-size: 16px;
+          }
+        }
+
+        .form-node-m-i-t-r {
+          display: flex;
+          align-items: center;
+
+          .form-node-m-i-t-rl {
+            margin-right: 6px;
+
+            span {
+              color: #666666;
+              font-size: 12px;
+            }
+          }
+          i {
+            cursor: pointer;
+            font-size: 18px;
+            color: #666666;
+          }
+        }
+      }
+
+      .form-node-m-i-m {
+        &.row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          .el-input-number {
+            width: 100% !important;
+          }
+          .el-select {
+            width: 100% !important;
+          }
+        }
+
+        &.selectItem {
+          max-height: 200px;
+          overflow: hidden;
+          overflow-y: scroll;
+          .form-node-m-i-ms-i {
+            &.borderB {
+              border-bottom: 1px solid #dddddd;
+            }
+            &:last-of-type {
+              border-bottom: 1px solid transparent;
+            }
+            .form-node-m-i-ms-it {
+              height: 40px;
+              display: flex;
+              align-items: center;
+              span {
+                font-size: 14px;
+                color: #7a7f88;
+              }
+              i {
+                font-size: 14px;
+                margin-left: 7px;
+                color: #ff5858;
+                cursor: pointer;
+              }
+            }
+            .form-node-m-i-ms-im {
+              display: flex;
+              align-items: center;
+              margin-bottom: 20px;
+              .form-node-m-i-ms-iml {
+                margin-right: 10px;
+                &.select_iss_option{
+                  width: calc(50% - 10px);
+                }
+              }
+              .form-node-m-i-ms-imr {
+                .form-node-m-i-ms-imr-qr {
+                  cursor: pointer;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .form-node-m-i-b {
+        margin-top: 8px;
+
+        .form-node-m-i-b-t {
+          height: 32px;
+
+          span {
+            color: #333333;
+            font-size: 16px;
+          }
+        }
+
+        .form-node-m-i-b-m {
+          .el-select {
+            width: 100% !important;
+          }
+          .el-cascader {
+            width: 100% !important;
+          }
+          .el-input-number {
+            width: 100% !important;
+          }
+        }
+      }
+      .form-node-m-i-res {
+        cursor: pointer;
+        width: calc(100% - 26px);
+        min-height: 106px;
+        overflow: hidden;
+        overflow-y: scroll;
+        padding: 13px;
+        flex-wrap: wrap;
+        display: flex;
+        flex-direction: row;
+        border-radius: 4px;
+        border: 1px solid #aab0ba;
+
+        .form-node-m-i-res-i {
+          width: 50px;
+          height: 50px;
+          border-radius: 8px;
+          padding: 5px;
+          border: 1px dashed #aab0ba;
+          margin: 0 18px 15px 0;
+          position: relative;
+          video {
+            width: 100%;
+            height: 100%;
+          }
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+          }
+          .img-del {
+            cursor: pointer;
+            font-size: 14px;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            color: red;
+          }
+          &.column {
+            height: 50px;
+            img {
+              height: calc(100% - 15px);
+            }
+            .form-node-m-i-res-ib {
+              font-size: 12px !important;
+            }
+          }
+        }
+
+        .form-node-m-i-res-i-upload {
+          width: 50px;
+          height: 50px;
+          border-radius: 8px;
+          padding: 5px;
+          border: 1px dashed #aab0ba;
+          margin: 0 18px 15px 0;
+
+          .el-upload {
+            width: 100% !important;
+            height: 100% !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+        }
+      }
+    }
+  }
+}

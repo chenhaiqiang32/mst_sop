@@ -1,0 +1,18 @@
+.permissionTreeBreadcrumb {
+  cursor: pointer !important;
+  display: flex;
+  word-wrap: nowrap;
+  .el-breadcrumb__item {
+    display: flex;
+    align-items: center;
+    cursor: pointer !important;
+    .el-breadcrumb__inner {
+      cursor: pointer !important;
+      width: 3.75rem !important;
+      display: inline-block;
+      overflow: hidden !important;
+      white-space: nowrap !important;
+      text-overflow: ellipsis !important;
+    }
+  }
+}

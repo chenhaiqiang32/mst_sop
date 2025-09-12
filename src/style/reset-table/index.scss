@@ -1,0 +1,10 @@
+.el-table {
+  th {
+    background: rgba(243, 249, 255, 1) !important;
+    &.el-table__cell {
+      & > .cell {
+        padding-left: .875rem !important;
+      }
+    }
+  }
+}

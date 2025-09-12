@@ -1,0 +1,100 @@
+{
+  "name": "sop",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build",
+    "lint": "vue-cli-service lint"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "@antv/layout": "^0.3.25",
+    "@logicflow/core": "^1.2.25",
+    "@logicflow/extension": "^1.2.22",
+    "axios": "^0.27.2",
+    "compression-webpack-plugin": "^10.0.0",
+    "core-js": "^3.8.3",
+    "cos-js-sdk-v5": "^1.3.8",
+    "element-ui": "^2.15.8",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^2.5.1",
+    "moment": "^2.29.4",
+    "node-polyfill-webpack-plugin": "^1.1.4",
+    "sortablejs": "^1.15.1",
+    "vue": "^2.6.14",
+    "vue-codemirror": "^4.0.6",
+    "vue-html2pdf": "^1.8.0",
+    "vue-i18n": "^7.8.1",
+    "vue-print-nb": "^1.7.5",
+    "vue-qr": "^4.0.9",
+    "vue-router": "^3.5.1",
+    "vuedraggable": "^2.24.3",
+    "vuex": "^3.6.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.12.16",
+    "@babel/eslint-parser": "^7.12.16",
+    "@vue/cli-plugin-babel": "~5.0.0",
+    "@vue/cli-plugin-eslint": "~5.0.0",
+    "@vue/cli-plugin-router": "~5.0.0",
+    "@vue/cli-plugin-vuex": "~5.0.0",
+    "@vue/cli-service": "~5.0.0",
+    "@vue/eslint-config-standard": "^6.1.0",
+    "eslint": "^7.32.0",
+    "eslint-plugin-import": "^2.25.3",
+    "eslint-plugin-node": "^11.1.0",
+    "eslint-plugin-promise": "^5.1.0",
+    "eslint-plugin-vue": "^7.20.0",
+    "sass": "^1.32.7",
+    "sass-loader": "^12.0.0",
+    "vue-template-compiler": "^2.6.14"
+  },
+  "eslintConfig": {
+    "root": true,
+    "env": {
+      "node": true
+    },
+    "extends": [
+      "plugin:vue/essential",
+      "@vue/standard"
+    ],
+    "parserOptions": {
+      "parser": "@babel/eslint-parser"
+    },
+    "rules": {
+      "no-useless-escape": 0,
+      "standard/no-callback-literal": "off",
+      "handle-callback-err": "off",
+      "generator-star-spacing": "off",
+      "indent": 0,
+      "no-tabs": "off",
+      "semi": 0,
+      "quotes": [
+        "error",
+        "single",
+        {
+          "allowTemplateLiterals": true
+        }
+      ],
+      "space-before-function-paren": "off",
+      "no-unused-vars": [
+        0,
+        {
+          "vars": "all",
+          "args": "none"
+        }
+      ],
+      "eqeqeq": "off",
+      "camelcase": "off",
+      "eol-last": "off"
+    }
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

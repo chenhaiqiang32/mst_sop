@@ -1,32 +1,33 @@
-## 项目名称
-> 请介绍一下你的项目吧  
+# sop-bpmn
 
+## Project setup
 
+```
+yarn install
+```
 
-## 运行条件
-> 列出运行该项目所必须的条件和相关依赖  
-* 条件一
-* 条件二
-* 条件三
+### Compiles and hot-reloads for development
 
+```
+yarn serve
+```
 
+### Compiles and minifies for production
 
-## 运行说明
-> 说明如何运行和使用你的项目，建议给出具体的步骤说明
-* 操作一
-* 操作二
-* 操作三  
+```
+yarn build
+```
 
+### Lints and fixes files
 
+```
+yarn lint
+```
 
-## 测试说明
-> 如果有测试相关内容需要说明，请填写在这里  
+### Customize configuration
 
+See [Configuration Reference](https://cli.vuejs.org/config/).
 
-
-## 技术架构
-> 使用的技术框架或系统架构图等相关说明，请填写在这里  
-
-
-## 协作者
-> 高效的协作会激发无尽的创造力，将他们的名字记录在这里吧
+返回 TH 企业版管理平台地址配置
+store/modules/common.js
+teamHelperUrl：''

@@ -1,0 +1,40 @@
+.directive-radio {
+  .el-radio{
+    margin-right: 15px;
+  }
+  /* 覆盖 el-radio 的背景色 */
+  .normal.is-checked .el-radio__inner {
+    background-color: #fff;
+    border-color: #3FCE57;
+  }
+
+  /* 覆盖 el-radio 的边框色 */
+  .normal.is-checked .el-radio__inner::after {
+    width: calc(100% - 3px) !important;
+    height: calc(100% - 3px) !important;
+    // border-color: #fff;
+    background-color: #3FCE57;
+  }
+
+  .error.is-checked .el-radio__inner {
+    background-color: #fff;
+    border-color: #FF5858;
+  }
+
+  /* 覆盖 el-radio 的边框色 */
+  .error.is-checked .el-radio__inner::after {
+    width: calc(100% - 3px) !important;
+    height: calc(100% - 3px) !important;
+    background-color: #FF5858;
+  }
+  /* 覆盖 el-radio 文字的颜色 */
+  .el-radio__label {
+    color: #AAB0BA;
+  }
+  .normal.is-checked .el-radio__label {
+    color: #3FCE57;
+  }
+  .error.is-checked .el-radio__label {
+    color: #FF5858;
+  }
+}

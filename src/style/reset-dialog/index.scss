@@ -1,0 +1,202 @@
+.permissionDialog {
+  .el-dialog {
+    .el-dialog__body {
+      padding-top: 0 !important;
+    }
+  }
+}
+.importFlowDialog {
+  .el-dialog {
+    max-width: 750px;
+    .el-dialog__body {
+      padding: 0 !important;
+    }
+  }
+  .import-flow-main {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #d2d2d2;
+    padding-top: 24px;
+    padding-bottom: 28px;
+    .import-flow-main-il {
+      flex-shrink: 0;
+      width: 1px;
+      height: 199px;
+      background-color: #dadada;
+    }
+    .import-flow-main-i {
+      width: 100%;
+      margin: 0 24px;
+      .import-flow-main-it {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        span {
+          font-size: 20px;
+          color: #666666;
+        }
+      }
+      .import-flow-main-ib {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2px;
+        margin-bottom: 12px;
+        span {
+          font-size: 14px;
+          color: #2883fb;
+        }
+      }
+      .import-flow-main-im {
+        width: calc(100% - 26px);
+        border-radius: 4px 4px 4px 4px;
+        border: 1px solid #aab0ba;
+        padding: 11px 13px;
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+      }
+    }
+  }
+  .import-flow-bot{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding-bottom: 27px;
+    .form-node-upload{
+      cursor: pointer;
+      flex-shrink: 0;
+      width: 156px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #2883FB;
+      border-radius: 4px;
+      span{
+        font-size: 16px;
+        color: #ffffff;
+      }
+    }
+  }
+}
+.aiSelectDialog {
+  .el-dialog {
+    .el-dialog__body {
+      padding-top: 0 !important;
+    }
+  }
+  .ai-select-main {
+    min-height: 300px;
+    .ai-select-m-t {
+      span {
+        font-size: 16px;
+      }
+    }
+    .ai-select-tab {
+      height: 32px;
+      display: flex;
+      align-items: center;
+      .ai-select-tab-i {
+        cursor: pointer;
+        padding: 5px 0;
+        margin-right: 10px;
+        border-bottom: 1px solid transparent;
+        span {
+          font-size: 16px;
+        }
+        &.active {
+          border-bottom: 1px solid #2883fb;
+          span {
+            color: #2883fb;
+          }
+        }
+      }
+    }
+    .ai-select-main-m {
+      .ai-select-m-m {
+        padding: 10px 0;
+        .ai-select-m-m-b {
+          margin-top: 27px;
+          .ai-select-m-m-bi {
+            cursor: pointer;
+            background-color: #2883fb;
+            height: 35px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            span {
+              font-size: 14px;
+              color: #ffffff;
+            }
+          }
+        }
+      }
+      .ai-select-m-tm {
+        width: 100%;
+        height: calc(100% - 20px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 0;
+        .ai-upload {
+          width: 100%;
+          .el-upload--text {
+            width: 100%;
+            .el-upload-dragger {
+              width: 100%;
+              height: 160px;
+            }
+          }
+        }
+        .ai-select-m-tm-m {
+          width: 100%;
+          height: 177px;
+          position: relative;
+          video {
+            width: 100%;
+            height: 100%;
+          }
+          .ai-select-m-tm-mf {
+            cursor: pointer;
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            position: absolute;
+            top: 0;
+            right: 0;
+            i {
+              font-size: 20px;
+              color: #ff5858;
+            }
+          }
+        }
+        .ai-select-m-m-b {
+          width: 100%;
+          margin-top: 27px;
+          .ai-select-m-m-bi {
+            cursor: pointer;
+            background-color: #2883fb;
+            height: 35px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            span {
+              font-size: 14px;
+              color: #ffffff;
+            }
+          }
+        }
+      }
+    }
+  }
+}

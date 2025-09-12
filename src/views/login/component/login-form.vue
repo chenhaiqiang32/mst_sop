@@ -43,31 +43,31 @@
 </template>
 
 <script>
-import { LoginApi } from "@/api/login";
+import { LoginApi } from '@/api/login';
 import {
   setRefreshToken,
   setToken,
   setTokenHead,
   getToken,
   setLoginConfig,
-  getLoginConfig,
-} from "@/utils/auth";
+  getLoginConfig
+} from '@/utils/auth';
 
 export default {
   data() {
     return {
       loginForm: {
-        companyNo: "",
-        username: "",
-        password: "",
+        companyNo: '',
+        username: '',
+        password: ''
       },
       rules: {
         companyNo: [
-          { required: true, message: this.$t("m.m464"), trigger: "blur" },
+          { required: true, message: this.$t('m.m464'), trigger: 'blur' }
         ],
-        username: [{ required: true, message: this.$t("m.m465"), trigger: "blur" }],
-        password: [{ required: true, message: this.$t("m.m466"), trigger: "blur" }],
-      },
+        username: [{ required: true, message: this.$t('m.m465'), trigger: 'blur' }],
+        password: [{ required: true, message: this.$t('m.m466'), trigger: 'blur' }]
+      }
     };
   },
   mounted() {
@@ -93,7 +93,7 @@ export default {
             setRefreshToken(res.data.refreshToken);
             setLoginConfig(this.loginForm);
             that.$router.push({
-              name: "Home",
+              name: 'Home'
             });
           } else {
             this.$message.error(res.msg);
@@ -102,8 +102,8 @@ export default {
           return false;
         }
       });
-    },
-  },
+    }
+  }
 };
 </script>
 

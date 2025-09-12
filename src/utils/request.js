@@ -2,12 +2,12 @@ import axios from 'axios';
 import { bus } from '@/utils/event-bus';
 import { getToken, removeToken } from '@/utils/auth';
 import router from '@/router';
-import {isWujie} from "@/utils/wujie";
+import { isWujie } from '@/utils/wujie';
 // create an axios instance
 const service = axios.create({
   baseURL: process.env.NODE_ENV == 'development' ? '/api' : '', // url = base url + request url
   // withCredentials: true, // send cookies when cross-domain requests，
-  timeout: 50000, // request timeout
+  timeout: 50000 // request timeout
 });
 
 // request interceptor

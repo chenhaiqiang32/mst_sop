@@ -1,11 +1,14 @@
 export const m = {
-  language: [{
-    label: 'Chinese',
-    value: 'zh-CN'
-  }, {
-    label: 'English',
-    value: 'en-US'
-  }],
+  language: [
+    {
+      label: 'Chinese',
+      value: 'zh-CN'
+    },
+    {
+      label: 'English',
+      value: 'en-US'
+    }
+  ],
   sideBar: {
     d1: 'Add',
     d2: 'Process',
@@ -34,7 +37,7 @@ export const m = {
   m11: 'Process view',
   m12: 'Set star',
   m13: 'Unstar',
-  m14: 'Test release',
+  m14: 'review',
   m15: 'Officially released',
   m16: 'Copy process',
   m17: 'Delete',
@@ -73,7 +76,7 @@ export const m = {
   m50: 'Save',
   m51: 'Please enter a process name',
   m52: 'Please upload the picture format! Support picture format bmp/jpg/png/gif',
-  m53: 'Confirm test release?',
+  m53: 'Confirm review?',
   m54: 'Confirm official release',
   m55: 'Successfully saved',
   m56: 'Please enter a workgroup name',
@@ -421,8 +424,10 @@ export const m = {
   m384_9: 'Only mp4 files can be uploaded',
   m384_10: 'Click to upload',
   m384_11: 'AI task processing failed, please upload again',
-  m384_12: 'After you turn on the AI function, you will be able to perform AI inference summaries. Please contact customer service: 400-607-9795',
-  m384_13: 'Please exercise caution and re-propose to overwrite the current edited process, which cannot be restored.',
+  m384_12:
+    'After you turn on the AI function, you will be able to perform AI inference summaries. Please contact customer service: 400-607-9795',
+  m384_13:
+    'Please exercise caution and re-propose to overwrite the current edited process, which cannot be restored.',
   m384_14: 'You can click back to do other things',
   m385: 'The line source cannot be the end component',
   m386: 'Standard',
@@ -511,5 +516,5 @@ export const m = {
   m469: 'Quick entry',
   m470: 'AR device scan login',
   m471: 'Glasses login QR code',
-  m472: 'Nested Process',
-}
+  m472: 'Nested Process'
+};

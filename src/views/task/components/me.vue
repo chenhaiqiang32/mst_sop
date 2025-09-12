@@ -195,61 +195,61 @@
   </div>
 </template>
 <script>
-import { downloadFile, objToArrForKey } from "@/utils";
-import moment from "moment";
+import { downloadFile, objToArrForKey } from '@/utils';
+import moment from 'moment';
 export default {
-  name: "myTaskMain",
+  name: 'myTaskMain',
   components: {},
   data() {
     return {
       multipleSelection: [],
-      nowTime: "",
+      nowTime: '',
       tabActive: 1,
       tabListType: [
         {
           value: 1,
           // label: '今日任务'
-          label: this.$t("m.m93"),
+          label: this.$t('m.m93')
         },
         {
           value: 2,
           // label: '未来任务'
-          label: this.$t("m.m110"),
+          label: this.$t('m.m110')
         },
         {
           value: 3,
           // label: '历史任务'
-          label: this.$t("m.m111"),
-        },
+          label: this.$t('m.m111')
+        }
       ],
       searchOptions: {
         pageNum: 1,
         pageSize: 20,
-        planId: "",
-        taskName: "",
-        sopName: "",
-        taskType: "1",
-        taskStatus: "",
-        rangeDate: "",
+        planId: '',
+        taskName: '',
+        sopName: '',
+        taskType: '1',
+        taskStatus: '',
+        rangeDate: ''
       },
       taskStatusList: [],
       timeoutType: [
         {
           value: 0,
           // label: '未超时'
-          label: this.$t("m.m108"),
+          label: this.$t('m.m108')
         },
         {
           value: 1,
           // label: '已超时'
-          label: this.$t("m.m107"),
-        },
+          label: this.$t('m.m107')
+        }
       ],
       taskListData: {
         data: [],
-        total: 0,
+        total: 0
       },
-      taskCountData: {},
+      taskCountData: {}
     };
   },
   computed: {},
@@ -260,9 +260,9 @@ export default {
   methods: {
     handleGetNowTime: function () {
       const that = this;
-      this.nowTime = moment().format("YYYY-MM-DD HH:mm:ss");
+      this.nowTime = moment().format('YYYY-MM-DD HH:mm:ss');
       setInterval(() => {
-        that.nowTime = moment().format("YYYY-MM-DD HH:mm:ss");
+        that.nowTime = moment().format('YYYY-MM-DD HH:mm:ss');
       }, 1000);
     },
     handleInit: async function () {
@@ -275,7 +275,7 @@ export default {
       if (!type) {
         return false;
       }
-      const res = await this.$store.dispatch("task/getTaskStatusList");
+      const res = await this.$store.dispatch('task/getTaskStatusList');
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
@@ -284,11 +284,11 @@ export default {
     },
     handleTabActive: function (record) {
       this.tabActive = record.value;
-      this.$set(this.searchOptions, "rangeDate", "");
+      this.$set(this.searchOptions, 'rangeDate', '');
       this.handelSearchTask();
     },
     handelSearchTask: function () {
-      this.$set(this.searchOptions, "pageNum", 1);
+      this.$set(this.searchOptions, 'pageNum', 1);
       this.handleGetTaskList();
     },
     handleGetTaskList: async function () {
@@ -301,7 +301,7 @@ export default {
         startDate = this.searchOptions.rangeDate[0];
         endDate = this.searchOptions.rangeDate[1];
       }
-      const res = await this.$store.dispatch("task/getTaskList", {
+      const res = await this.$store.dispatch('task/getTaskList', {
         pageNum: this.searchOptions.pageNum,
         pageSize: this.searchOptions.pageSize,
         planId: this.searchOptions.planId,
@@ -311,7 +311,7 @@ export default {
         taskStatus: this.searchOptions.taskStatus,
         isOvertime: this.searchOptions.isOvertime,
         startDate,
-        endDate,
+        endDate
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
@@ -325,21 +325,21 @@ export default {
       }
     },
     handleSizeChange: function (pageSize) {
-      this.$set(this.searchOptions, "pageNum", 1);
-      this.$set(this.searchOptions, "pageSize", pageSize);
+      this.$set(this.searchOptions, 'pageNum', 1);
+      this.$set(this.searchOptions, 'pageSize', pageSize);
       this.handleGetTaskList();
     },
     handleCurrentChange: function (pageNum) {
-      this.$set(this.searchOptions, "pageNum", pageNum);
+      this.$set(this.searchOptions, 'pageNum', pageNum);
       this.handleGetTaskList();
     },
     // 取消任务
     handleCancelTask: async function (record) {
       const that = this;
-      this.$confirm(this.$t("m.m112"), this.$t("m.m180"), {
-        confirmButtonText: this.$t("m.m260"),
-        cancelButtonText: this.$t("m.m129"),
-        type: "warning",
+      this.$confirm(this.$t('m.m112'), this.$t('m.m180'), {
+        confirmButtonText: this.$t('m.m260'),
+        cancelButtonText: this.$t('m.m129'),
+        type: 'warning'
       })
         .then(() => {
           that.handleSureCancelTask(record);
@@ -347,14 +347,14 @@ export default {
         .catch(() => {});
     },
     handleSureCancelTask: async function (record) {
-      const res = await this.$store.dispatch("task/cancelTask", {
-        id: record.taskId,
+      const res = await this.$store.dispatch('task/cancelTask', {
+        id: record.taskId
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
       }
-      this.$message.success(this.$t("m.m37"));
+      this.$message.success(this.$t('m.m37'));
       this.handleGetTaskList();
     },
     handleSelectionChange: function (val) {
@@ -362,7 +362,7 @@ export default {
     },
     handleExport: async function (type) {
       if (type == 1 && !(this.multipleSelection.length > 0)) {
-        this.$message(this.$t("m.m449"));
+        this.$message(this.$t('m.m449'));
         return false;
       }
       let startDate;
@@ -374,7 +374,7 @@ export default {
         startDate = this.searchOptions.rangeDate[0];
         endDate = this.searchOptions.rangeDate[1];
       }
-      const res = await this.$store.dispatch("task/exportTask", {
+      const res = await this.$store.dispatch('task/exportTask', {
         planId: this.searchOptions.planId,
         taskName: this.searchOptions.taskName,
         sopName: this.searchOptions.sopName,
@@ -384,14 +384,14 @@ export default {
         startDate,
         endDate,
         importType: type,
-        taskIds: objToArrForKey(this.multipleSelection, "taskId"),
+        taskIds: objToArrForKey(this.multipleSelection, 'taskId')
       });
       downloadFile(
         res,
-        `${this.$t("m.m99")}${moment(new Date()).format("YYYY-MM-DD")}.xlsx`
+        `${this.$t('m.m99')}${moment(new Date()).format('YYYY-MM-DD')}.xlsx`
       );
-    },
-  },
+    }
+  }
 };
 </script>
 <style lang="scss" scoped>

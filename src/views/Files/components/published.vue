@@ -557,48 +557,48 @@ import {
   objToArrForKey,
   sleep,
   formatTYBTimestamp,
-  ObjectTrans,
-} from "@/utils";
-import noData from "@/components/noData";
-import AeFolderFormVue from "@/views/Files/components/AeFolder.vue";
-import folderMenuDropdown from "@/components/folderDropdown/dropdown.vue";
-import flowMenuDropdown from "@/components/flowMenuDropdown/dropdown.vue";
-import flowArPic from "@/views/flow/components/flowAr.vue";
-import flowPermission from "@/views/flow/components/flowPermission.vue";
-import flowPermissionMoveVue from "@/views/flow/components/flowPermissionMove.vue";
-import flowFolderMoveVue from "@/views/flow/components/flowFolderMove.vue";
-import Sortable from "sortablejs";
-import draggable from "vuedraggable";
-import { setToken, setTokenHead, getToken, getUserInfo } from "@/utils/auth";
+  ObjectTrans
+} from '@/utils';
+import noData from '@/components/noData';
+import AeFolderFormVue from '@/views/Files/components/AeFolder.vue';
+import folderMenuDropdown from '@/components/folderDropdown/dropdown.vue';
+import flowMenuDropdown from '@/components/flowMenuDropdown/dropdown.vue';
+import flowArPic from '@/views/flow/components/flowAr.vue';
+import flowPermission from '@/views/flow/components/flowPermission.vue';
+import flowPermissionMoveVue from '@/views/flow/components/flowPermissionMove.vue';
+import flowFolderMoveVue from '@/views/flow/components/flowFolderMove.vue';
+import Sortable from 'sortablejs';
+import draggable from 'vuedraggable';
+import { setToken, setTokenHead, getToken, getUserInfo } from '@/utils/auth';
 export default {
-  name: "PublishedView",
+  name: 'PublishedView',
   data() {
     return {
       tableHeight: 0,
       searchSopOptions: {
-        condition: "",
+        condition: '',
         pageNum: 1,
-        pageSize: 25,
+        pageSize: 25
       },
       aeFolderOptions: {},
       listData: {
         data: [],
-        total: 0,
+        total: 0
       },
       foldersData: [],
       sopsListData: {},
-      folderFormTitle: "",
+      folderFormTitle: '',
       folderVisible: false,
       permissionVisible: false,
       permissionMoveDialogVisible: false,
       arPicVisible: false,
       sopMoveToDialogVisible: false,
       propsParams: null,
-      tabsStatusActive: "0",
+      tabsStatusActive: '0',
       tableCellMouseRow: null,
       multipleSelection: [],
       tooltipPathsNames: null,
-      pathsShowNum: 5,
+      pathsShowNum: 5
     };
   },
   components: {
@@ -610,28 +610,28 @@ export default {
     flowPermission,
     flowPermissionMoveVue,
     flowFolderMoveVue,
-    draggable,
+    draggable
   },
   props: {
     publishedOptions: {
       type: Object,
-      required: true,
+      required: true
     },
     publishedPaths: {
       type: Array,
-      required: false,
-    },
+      required: false
+    }
   },
   watch: {
     publishedOptions: function () {
       this.handleInitLoadSopAndFolderList();
     },
-    "publishedPaths.length": function () {
-      let path = "";
+    'publishedPaths.length': function () {
+      let path = '';
       if (this.publishedPaths.length > this.pathsShowNum) {
         this.publishedPaths.forEach((item, index) => {
           if (index >= 2 && index < this.publishedPaths.length - 2) {
-            path = !path ? item.dirName : path + "、" + item.dirName;
+            path = !path ? item.dirName : path + '、' + item.dirName;
           }
         });
       }
@@ -643,8 +643,8 @@ export default {
           this.setTableHeight();
         });
       },
-      immediate: true,
-    },
+      immediate: true
+    }
   },
   computed: {
     shareBtnVisible: function () {
@@ -788,12 +788,12 @@ export default {
         }
       }
       return false;
-    },
+    }
   },
   created() { },
   async mounted() {
     // 监听窗口大小变化，动态调整 el-table 的高度
-    window.addEventListener("resize", this.setTableHeight);
+    window.addEventListener('resize', this.setTableHeight);
     this.handleInitLoadSopAndFolderList();
     this.listRowDrop();
   },
@@ -803,9 +803,9 @@ export default {
         return row.iconUrl;
       } else {
         if (row.type == 1) {
-          return require("@/assets/flow/flow_default_icon.png");
+          return require('@/assets/flow/flow_default_icon.png');
         } else {
-          return require("@/assets/files/ic_folder.png");
+          return require('@/assets/files/ic_folder.png');
         }
       }
     },
@@ -822,15 +822,15 @@ export default {
     },
     showIcon: function (row) {
       if (row.businessType === 0 || row.businessType == 1) {
-        return require("@/assets/permission/dept.png");
+        return require('@/assets/permission/dept.png');
       } else {
         return !row.iconUrl
-          ? require("@/assets/image/layout/psn_default_icon.png")
+          ? require('@/assets/image/layout/psn_default_icon.png')
           : row.iconUrl;
       }
     },
     permissionDialogClose() {
-      if (this.$store.getters.files.listWay == "list") {
+      if (this.$store.getters.files.listWay == 'list') {
         this.handleGetSopAndFolderListData();
       } else {
         this.handleInitLoadSopAndFolderList();
@@ -860,34 +860,34 @@ export default {
     },
     handleShowDateTime: function (date) {
       if (!date) {
-        return "-";
+        return '-';
       }
       return formatTYBTimestamp(
         Date.parse(date),
-        this.$t("m.m355"),
-        this.$t("m.m356"),
-        this.$t("m.m357")
+        this.$t('m.m355'),
+        this.$t('m.m356'),
+        this.$t('m.m357')
       );
     },
     showPermissionUserLabel: function (row) {
       if (row.permissionType == -1) {
-        return `${row.relationName} ${this.$t("m.m22")}`;
+        return `${row.relationName} ${this.$t('m.m22')}`;
       } else if (row.permissionType === 0) {
-        return `${row.relationName} ${this.$t("m.m359")}`;
+        return `${row.relationName} ${this.$t('m.m359')}`;
       } else if (row.permissionType === 1) {
-        return `${row.relationName} ${this.$t("m.m360")}`;
+        return `${row.relationName} ${this.$t('m.m360')}`;
       } else if (row.permissionType === 2) {
-        return `${row.relationName} ${this.$t("m.m361")}`;
+        return `${row.relationName} ${this.$t('m.m361')}`;
       } else {
-        return "";
+        return '';
       }
     },
     handleInitLoadSopAndFolderList: function () {
-      this.$set(this.searchSopOptions, "pageNum", 1);
+      this.$set(this.searchSopOptions, 'pageNum', 1);
       this.$nextTick(() => {
         this.listData = {
           data: [],
-          total: 0,
+          total: 0
         };
         console.log(this.listData);
         this.handleGetSopAndFolderListData();
@@ -896,25 +896,25 @@ export default {
     // 获取当前列表
     handleGetSopAndFolderListData: async function () {
       const dirId =
-        this.publishedOptions.dirId == "published"
+        this.publishedOptions.dirId == 'published'
           ? null
           : this.publishedOptions.dirId;
-      const res = await this.$store.dispatch("files/getSopAndFolderListData", {
+      const res = await this.$store.dispatch('files/getSopAndFolderListData', {
         parentId: dirId,
         condition: this.searchSopOptions.condition,
         pageNum: this.searchSopOptions.pageNum,
-        pageSize: this.searchSopOptions.pageSize,
+        pageSize: this.searchSopOptions.pageSize
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
       }
-      if (this.$store.getters.files.listWay == "grid") {
+      if (this.$store.getters.files.listWay == 'grid') {
         if (res.data.data && res.data.data.length > 0) {
           let oldList = ObjectTrans(this.listData.data);
           oldList = oldList.concat(res.data.data);
           const listData = res.data;
-          this.$set(listData, "data", oldList);
+          this.$set(listData, 'data', oldList);
           this.$nextTick(() => {
             this.listData = listData;
           });
@@ -936,45 +936,45 @@ export default {
       }
       let pageNum = this.searchSopOptions.pageNum;
       pageNum = pageNum + 1;
-      this.$set(this.searchSopOptions, "pageNum", pageNum);
+      this.$set(this.searchSopOptions, 'pageNum', pageNum);
       this.handleGetSopAndFolderListData();
     },
     handlePageNumChange: function (pageNum) {
-      this.$set(this.searchSopOptions, "pageNum", pageNum);
+      this.$set(this.searchSopOptions, 'pageNum', pageNum);
       this.handleGetSopAndFolderListData();
     },
     handlePublishedFolderMenuSelect: function (command, data) {
-      if (command == "edit") {
+      if (command == 'edit') {
         this.handleEditFolder(data);
-      } else if (command == "delete") {
+      } else if (command == 'delete') {
         // this.handleLoadNodeFolderData()
       } else if (
-        command == "up" ||
-        command == "down" ||
-        command == "top" ||
-        command == "bottom"
+        command == 'up' ||
+        command == 'down' ||
+        command == 'top' ||
+        command == 'bottom'
       ) {
         // this.handleLoadNodeFolderData()
       }
     },
     handleEditFolder: function (row) {
-      console.log("handleTreeFolderMenuSelect-handleEditFolder", row);
-      this.folderFormTitle = this.$t("m.m343");
+      console.log('handleTreeFolderMenuSelect-handleEditFolder', row);
+      this.folderFormTitle = this.$t('m.m343');
       const item = {
         dirName: row.dirName,
         dirId: row.dirId,
-        parentId: row.parentId,
+        parentId: row.parentId
       };
       this.aeFolderOptions = item;
       this.folderVisible = true;
     },
     // 新增文件夹
     handleAddFolder: function () {
-      this.folderFormTitle = this.$t("m.m342");
+      this.folderFormTitle = this.$t('m.m342');
       this.folderVisible = true;
       this.aeFolderOptions = {
-        type: "node",
-        parentId: this.publishedOptions.dirId,
+        type: 'node',
+        parentId: this.publishedOptions.dirId
       };
     },
     // 关闭文件夹
@@ -982,7 +982,7 @@ export default {
       this.folderFormTitle = null;
       this.folderVisible = false;
       this.aeFolderOptions = null;
-      if (this.$store.getters.files.listWay == "list") {
+      if (this.$store.getters.files.listWay == 'list') {
         this.handleGetSopAndFolderListData();
       } else {
         this.handleInitLoadSopAndFolderList();
@@ -993,15 +993,15 @@ export default {
     // 文件夹菜单操作事项
     handleTreeFolderMenuSelect: function (command, data) {
       console.log(command, data, this.currentNode);
-      if (command == "edit") {
+      if (command == 'edit') {
         this.handleEditFolder(data);
-      } else if (command == "delete") {
+      } else if (command == 'delete') {
         this.handleUpdateTreeNodeData();
       } else if (
-        command == "up" ||
-        command == "down" ||
-        command == "top" ||
-        command == "bottom"
+        command == 'up' ||
+        command == 'down' ||
+        command == 'top' ||
+        command == 'bottom'
       ) {
         this.handleUpdateTreeNodeData();
       }
@@ -1016,38 +1016,38 @@ export default {
     // 流程下拉进行
     handleDropdownSelect: function (command, data) {
       console.log(command, data);
-      if (command == "stars") {
-        if (this.$store.getters.files.listWay == "list") {
+      if (command == 'stars') {
+        if (this.$store.getters.files.listWay == 'list') {
           this.handleGetSopAndFolderListData();
         } else {
           this.handleInitLoadSopAndFolderList();
         }
-      } else if (command == "cancelStars") {
-        if (this.$store.getters.files.listWay == "list") {
+      } else if (command == 'cancelStars') {
+        if (this.$store.getters.files.listWay == 'list') {
           this.handleGetSopAndFolderListData();
         } else {
           this.handleInitLoadSopAndFolderList();
         }
-      } else if (command == "edit") {
+      } else if (command == 'edit') {
         this.handleSopEdit(data);
-      } else if (command == "permission") {
+      } else if (command == 'permission') {
         this.handleSharePermission(data);
-      } else if (command == "ar_pic") {
+      } else if (command == 'ar_pic') {
         this.handleArPic(command, data);
-      } else if (command == "test_publish") {
+      } else if (command == 'test_publish') {
         this.handleTestPublish(data);
-      } else if (command == "publish") {
+      } else if (command == 'publish') {
         this.handlePublish(data);
-      } else if (command == "up") {
+      } else if (command == 'up') {
         this.handleMove(command, data);
-      } else if (command == "down") {
+      } else if (command == 'down') {
         this.handleMove(command, data);
-      } else if (command == "top") {
+      } else if (command == 'top') {
         this.handleMove(command, data);
-      } else if (command == "bottom") {
+      } else if (command == 'bottom') {
         this.handleMove(command, data);
-      } else if (command == "del" || command == "destroy") {
-        if (this.$store.getters.files.listWay == "list") {
+      } else if (command == 'del' || command == 'destroy') {
+        if (this.$store.getters.files.listWay == 'list') {
           this.handleGetSopAndFolderListData();
         } else {
           this.handleInitLoadSopAndFolderList();
@@ -1059,22 +1059,22 @@ export default {
       const item = {
         dirId: row.dirId,
         dirName: row.dirName,
-        parentId: row.parentId,
+        parentId: row.parentId
       };
       console.log(row);
       this.$parent.$refs.filesTree.setCurrentKey(item.dirId);
       this.$parent.handleNodeClick(item);
     },
     handleSetCollect: async function (content) {
-      const res = await this.$store.dispatch("flow/updateCollect", {
-        sopId: content.sopId,
+      const res = await this.$store.dispatch('flow/updateCollect', {
+        sopId: content.sopId
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
       }
-      this.$message(this.$t("m.m36"));
-      if (this.$store.getters.files.listWay == "list") {
+      this.$message(this.$t('m.m36'));
+      if (this.$store.getters.files.listWay == 'list') {
         this.handleGetSopAndFolderListData();
       } else {
         content.isCollect = 1;
@@ -1082,15 +1082,15 @@ export default {
     },
     // 取消星标
     handleCancelSetCollect: async function (content) {
-      const res = await this.$store.dispatch("flow/cancelCollect", {
-        sopId: content.sopId,
+      const res = await this.$store.dispatch('flow/cancelCollect', {
+        sopId: content.sopId
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
       }
-      this.$message(this.$t("m.m37"));
-      if (this.$store.getters.files.listWay == "list") {
+      this.$message(this.$t('m.m37'));
+      if (this.$store.getters.files.listWay == 'list') {
         this.handleGetSopAndFolderListData();
       } else {
         content.isCollect = null;
@@ -1103,7 +1103,7 @@ export default {
     handleCloseSopEdit: function () {
       this.editVisible = false;
       this.propsParams = null;
-      if (this.$store.getters.files.listWay == "list") {
+      if (this.$store.getters.files.listWay == 'list') {
         this.handleGetSopAndFolderListData();
       } else {
         this.handleInitLoadSopAndFolderList();
@@ -1116,7 +1116,7 @@ export default {
     handleARPictureClose: function () {
       this.arPicVisible = false;
       this.propsParams = null;
-      if (this.$store.getters.files.listWay == "list") {
+      if (this.$store.getters.files.listWay == 'list') {
         this.handleGetSopAndFolderListData();
       } else {
         this.handleInitLoadSopAndFolderList();
@@ -1129,7 +1129,7 @@ export default {
       this.handleSopEdit(this.multipleSelection[0]);
     },
     handleBMSopArMarker: function () {
-      this.handleArPic("ar_pic", this.multipleSelection[0]);
+      this.handleArPic('ar_pic', this.multipleSelection[0]);
     },
     handleBMTestPublish: function () {
       this.handleTestPublish(this.multipleSelection[0]);
@@ -1138,10 +1138,10 @@ export default {
       this.handlePublish(this.multipleSelection[0]);
     },
     handleBMSopCopy: function () {
-      this.$confirm(this.$t("m.m29"), this.$t("m.m30"), {
-        confirmButtonText: this.$t("m.m260"),
-        cancelButtonText: this.$t("m.m129"),
-        type: "warning",
+      this.$confirm(this.$t('m.m29'), this.$t('m.m30'), {
+        confirmButtonText: this.$t('m.m260'),
+        cancelButtonText: this.$t('m.m129'),
+        type: 'warning'
       })
         .then(() => {
           this.handleCopyFlow(this.multipleSelection[0]);
@@ -1150,11 +1150,11 @@ export default {
     },
     // 复制流程
     handleCopyFlow: async function (content) {
-      const res = await this.$store.dispatch("flow/copyFlow", {
-        id: content.sopId,
+      const res = await this.$store.dispatch('flow/copyFlow', {
+        id: content.sopId
       });
       if (res.code == 200) {
-        this.$message(this.$t("m.m33"));
+        this.$message(this.$t('m.m33'));
       } else {
         this.$message.error(res.msg);
       }
@@ -1170,10 +1170,10 @@ export default {
       } else {
         id = data.id;
       }
-      const res = await this.$store.dispatch("files/folderBtnMove", {
+      const res = await this.$store.dispatch('files/folderBtnMove', {
         dirId: id,
-        location: this.originType == "tree" ? 0 : 1,
-        sortType,
+        location: this.originType == 'tree' ? 0 : 1,
+        sortType
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
@@ -1186,23 +1186,23 @@ export default {
       this.arPicVisible = true;
       this.propsParams = {
         command,
-        params: content,
+        params: content
       };
     },
     // 测试发布
     handleTestPublish: function (content) {
       this.operatorVisible = true;
       this.propsParams = {
-        type: "test",
-        params: content,
+        type: 'test',
+        params: content
       };
     },
     // 正式发布
     handlePublish: function (content) {
       this.operatorVisible = true;
       this.propsParams = {
-        type: "publish",
-        params: content,
+        type: 'publish',
+        params: content
       };
     },
     handleOperatorClose: function () {
@@ -1214,7 +1214,7 @@ export default {
       this.permissionVisible = false;
       this.propsParams = null;
       this.multipleSelection = [];
-      if (this.$store.getters.files.listWay == "list") {
+      if (this.$store.getters.files.listWay == 'list') {
         this.handleGetSopAndFolderListData();
       } else {
         this.handleInitLoadSopAndFolderList();
@@ -1228,7 +1228,7 @@ export default {
       this.permissionMoveDialogVisible = false;
       this.propsParams = null;
       this.multipleSelection = [];
-      if (this.$store.getters.files.listWay == "list") {
+      if (this.$store.getters.files.listWay == 'list') {
         this.handleGetSopAndFolderListData();
       } else {
         this.handleInitLoadSopAndFolderList();
@@ -1236,10 +1236,10 @@ export default {
     },
     // 批量删除文件夹
     handleConfirmBatchDelFolder: function () {
-      this.$confirm(this.$t("m.m379"), this.$t("m.m30"), {
-        confirmButtonText: this.$t("m.m260"),
-        cancelButtonText: this.$t("m.m129"),
-        type: "warning",
+      this.$confirm(this.$t('m.m379'), this.$t('m.m30'), {
+        confirmButtonText: this.$t('m.m260'),
+        cancelButtonText: this.$t('m.m129'),
+        type: 'warning'
       })
         .then(() => {
           this.handleBatchDelFolders();
@@ -1247,16 +1247,16 @@ export default {
         .catch(() => { });
     },
     handleBatchDelFolders: async function () {
-      const ids = objToArrForKey(this.multipleSelection, "id");
-      const res = await this.$store.dispatch("files/batchDelFolder", {
-        dirIds: ids,
+      const ids = objToArrForKey(this.multipleSelection, 'id');
+      const res = await this.$store.dispatch('files/batchDelFolder', {
+        dirIds: ids
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
       }
-      this.$message(this.$t("m.m81"));
-      if (this.$store.getters.files.listWay == "list") {
+      this.$message(this.$t('m.m81'));
+      if (this.$store.getters.files.listWay == 'list') {
         this.handleGetSopAndFolderListData();
       } else {
         this.handleInitLoadSopAndFolderList();
@@ -1264,10 +1264,10 @@ export default {
       this.handleUpdateTreeNodeData();
     },
     handleConfirmDelFolder: function () {
-      this.$confirm(this.$t("m.m379"), this.$t("m.m30"), {
-        confirmButtonText: this.$t("m.m260"),
-        cancelButtonText: this.$t("m.m129"),
-        type: "warning",
+      this.$confirm(this.$t('m.m379'), this.$t('m.m30'), {
+        confirmButtonText: this.$t('m.m260'),
+        cancelButtonText: this.$t('m.m129'),
+        type: 'warning'
       })
         .then(() => {
           this.handleBatchDelFolders();
@@ -1275,15 +1275,15 @@ export default {
         .catch(() => { });
     },
     handleDelFolder: async function () {
-      const res = await this.$store.dispatch("files/batchDelFolder", {
-        dirIds: this.multipleSelection[0].id,
+      const res = await this.$store.dispatch('files/batchDelFolder', {
+        dirIds: this.multipleSelection[0].id
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
       }
-      this.$message(this.$t("m.m81"));
-      if (this.$store.getters.files.listWay == "list") {
+      this.$message(this.$t('m.m81'));
+      if (this.$store.getters.files.listWay == 'list') {
         this.handleGetSopAndFolderListData();
       } else {
         this.handleInitLoadSopAndFolderList();
@@ -1291,10 +1291,10 @@ export default {
       this.handleUpdateTreeNodeData();
     },
     handleConfirmDelSop: function () {
-      this.$confirm(this.$t("m.m63"), this.$t("m.m30"), {
-        confirmButtonText: this.$t("m.m260"),
-        cancelButtonText: this.$t("m.m129"),
-        type: "warning",
+      this.$confirm(this.$t('m.m63'), this.$t('m.m30'), {
+        confirmButtonText: this.$t('m.m260'),
+        cancelButtonText: this.$t('m.m129'),
+        type: 'warning'
       })
         .then(() => {
           this.handleDelSop();
@@ -1302,12 +1302,12 @@ export default {
         .catch(() => { });
     },
     handleDelSop: async function () {
-      const res = await this.$store.dispatch("flow/delFlow", {
-        id: this.multipleSelection[0].sopId,
+      const res = await this.$store.dispatch('flow/delFlow', {
+        id: this.multipleSelection[0].sopId
       });
       if (res.code == 200) {
-        this.$message(this.$t("m.m35"));
-        if (this.$store.getters.files.listWay == "list") {
+        this.$message(this.$t('m.m35'));
+        if (this.$store.getters.files.listWay == 'list') {
           this.handleGetSopAndFolderListData();
         } else {
           this.handleInitLoadSopAndFolderList();
@@ -1317,10 +1317,10 @@ export default {
       }
     },
     handleConfirmUnpublishSop: async function () {
-      this.$confirm(this.$t("m.m380"), this.$t("m.m30"), {
-        confirmButtonText: this.$t("m.m260"),
-        cancelButtonText: this.$t("m.m129"),
-        type: "warning",
+      this.$confirm(this.$t('m.m380'), this.$t('m.m30'), {
+        confirmButtonText: this.$t('m.m260'),
+        cancelButtonText: this.$t('m.m129'),
+        type: 'warning'
       })
         .then(() => {
           this.handleUnpublishSop();
@@ -1328,13 +1328,13 @@ export default {
         .catch(() => { });
     },
     handleUnpublishSop: async function () {
-      const ids = objToArrForKey(this.multipleSelection, "sopId");
-      const res = await this.$store.dispatch("flow/sopBatchDestroyFolder", {
-        ids,
+      const ids = objToArrForKey(this.multipleSelection, 'sopId');
+      const res = await this.$store.dispatch('flow/sopBatchDestroyFolder', {
+        ids
       });
       if (res.code == 200) {
-        this.$message(this.$t("m.m34"));
-        if (this.$store.getters.files.listWay == "list") {
+        this.$message(this.$t('m.m34'));
+        if (this.$store.getters.files.listWay == 'list') {
           this.handleGetSopAndFolderListData();
         } else {
           this.handleInitLoadSopAndFolderList();
@@ -1346,16 +1346,16 @@ export default {
 
     handleOpenSopMove: function (data) {
       this.sopMoveToDialogVisible = true;
-      const ids = objToArrForKey(this.multipleSelection, "id");
+      const ids = objToArrForKey(this.multipleSelection, 'id');
       this.propsParams = {
-        ids,
+        ids
       };
     },
     handleSopMoveClose: function () {
       this.sopMoveToDialogVisible = false;
       this.propsParams = null;
       this.multipleSelection = [];
-      if (this.$store.getters.files.listWay == "list") {
+      if (this.$store.getters.files.listWay == 'list') {
         this.handleGetSopAndFolderListData();
       } else {
         this.handleInitLoadSopAndFolderList();
@@ -1382,7 +1382,7 @@ export default {
       } else {
         muliList.push(row);
       }
-      if (this.$store.getters.files.listWay == "list") {
+      if (this.$store.getters.files.listWay == 'list') {
         this.$refs.multipleTable.toggleRowSelection(row);
       }
       this.$nextTick(() => {
@@ -1403,13 +1403,13 @@ export default {
       // }
       // this.$store.commit('flow/SET_FLOWDATA', res.data)
       const routeUrl = this.$router.resolve({
-        path: "/FlowLook",
+        path: '/FlowLook',
         query: {
-          type: "sop_look",
-          id: content.sopId,
-        },
+          type: 'sop_look',
+          id: content.sopId
+        }
       });
-      window.open(routeUrl.href, "_blank");
+      window.open(routeUrl.href, '_blank');
     },
     // 流程多选
     handleSelectionChange: function (val) {
@@ -1423,26 +1423,26 @@ export default {
     },
     showUserPermission: function (permissionType) {
       if (permissionType == -1) {
-        return this.$t("m.m22");
+        return this.$t('m.m22');
       } else if (permissionType === 0) {
-        return this.$t("m.m359");
+        return this.$t('m.m359');
       } else if (permissionType === 1) {
-        return this.$t("m.m360");
+        return this.$t('m.m360');
       } else if (permissionType === 2) {
-        return this.$t("m.m361");
+        return this.$t('m.m361');
       }
     },
     handleOpenCheckARImage: function (url) {
       if (!url) {
         return false;
       }
-      window.open(url, "_blank");
+      window.open(url, '_blank');
     },
     handleChangeListWay: async function (type) {
       this.multipleSelection = [];
-      this.$store.commit("files/SET_LISTWAY", type);
+      this.$store.commit('files/SET_LISTWAY', type);
       this.handleInitLoadSopAndFolderList();
-      if (type == "list") {
+      if (type == 'list') {
         await sleep(1000 * 0.3);
         this.listRowDrop();
       }
@@ -1460,16 +1460,16 @@ export default {
       this.multipleSelection = list;
     },
     handleSelectAllRow: function (menuType, eType) {
-      if (menuType == "list") {
-        if (eType == "clear") {
+      if (menuType == 'list') {
+        if (eType == 'clear') {
           this.$refs.multipleTable.clearSelection();
-        } else if (eType == "all") {
+        } else if (eType == 'all') {
           this.$refs.multipleTable.toggleAllSelection();
         }
-      } else if (menuType == "grid") {
-        if (eType == "clear") {
+      } else if (menuType == 'grid') {
+        if (eType == 'clear') {
           this.multipleSelection = [];
-        } else if (eType == "all") {
+        } else if (eType == 'all') {
           this.multipleSelection = this.listData.data;
         }
       }
@@ -1477,7 +1477,7 @@ export default {
     // 流程/文件夹 移动排序
     handleMove: async function (command, data) {
       console.log(command, data);
-      if (this.$store.getters.files.listWay == "list") {
+      if (this.$store.getters.files.listWay == 'list') {
         this.handleGetSopAndFolderListData();
       } else {
         this.handleInitLoadSopAndFolderList();
@@ -1488,12 +1488,12 @@ export default {
     listRowDrop() {
       // 此时找到的元素是要拖拽元素的父容器
       const tbody = document.querySelector(
-        ".sopTableDraggable .el-table__body-wrapper tbody"
+        '.sopTableDraggable .el-table__body-wrapper tbody'
       );
       const that = this;
       Sortable.create(tbody, {
         //  指定父元素下可被拖拽的子元素
-        draggable: ".sopTableDraggable .el-table__row",
+        draggable: '.sopTableDraggable .el-table__row',
         animation: 150,
         delay: 0,
         onEnd({ newIndex, oldIndex }) {
@@ -1504,18 +1504,18 @@ export default {
               that.listData.data.splice(newIndex, 0, currRow);
               that.handleListOrGridDrop(newIndex, oldIndex);
             } else {
-              that.$message.error(that.$t("m.m381"));
+              that.$message.error(that.$t('m.m381'));
               that.$nextTick(() => {
                 that.listData.data.splice(oldIndex, 0, currRow);
               });
             }
           } else {
-            that.$message.error(that.$t("m.m383"));
+            that.$message.error(that.$t('m.m383'));
             that.$nextTick(() => {
               that.listData.data.splice(oldIndex, 0, currRow);
             });
           }
-        },
+        }
       });
     },
     handleListIsCanMove: function (newIndex, currRow) {
@@ -1564,7 +1564,7 @@ export default {
       return isCanMove;
     },
     handleGridDragEnd: function (event) {
-      console.log("Drag ended!", event);
+      console.log('Drag ended!', event);
       const that = this;
       const newIndex = event.newIndex;
       const oldIndex = event.oldIndex;
@@ -1575,12 +1575,12 @@ export default {
         if (isCanMove) {
           that.handleListOrGridDrop(newIndex, oldIndex);
         } else {
-          that.$message.error(that.$t("m.m381"));
+          that.$message.error(that.$t('m.m381'));
           that.listData.data.splice(newIndex, 1);
           that.listData.data.splice(oldIndex, 0, currRow);
         }
       } else {
-        that.$message.error(that.$t("m.m383"));
+        that.$message.error(that.$t('m.m383'));
         that.listData.data.splice(newIndex, 1);
         that.listData.data.splice(oldIndex, 0, currRow);
       }
@@ -1643,25 +1643,25 @@ export default {
       sortType,
       type
     ) {
-      const res = await this.$store.dispatch("files/fileDorp", {
+      const res = await this.$store.dispatch('files/fileDorp', {
         srcDirId,
         targetDirId,
-        sortType,
+        sortType
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
-        if (this.$store.getters.files.listWay == "grid") {
+        if (this.$store.getters.files.listWay == 'grid') {
           this.handleInitLoadSopAndFolderList();
         }
       }
-      if (this.$store.getters.files.listWay == "list") {
+      if (this.$store.getters.files.listWay == 'list') {
         this.handleGetSopAndFolderListData();
       }
       if (type !== 1) {
         this.handleUpdateTreeNodeData();
       }
-    },
-  },
+    }
+  }
 };
 </script>
 

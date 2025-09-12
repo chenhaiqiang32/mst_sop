@@ -31,12 +31,12 @@
 </template>
 <script>
 export default {
-  name: "nodeMenu",
-  props: ["lf"],
+  name: 'nodeMenu',
+  props: ['lf'],
   data() {
     return {
       menuList: null,
-      dragging: false, // 标记是否正在拖拽
+      dragging: false // 标记是否正在拖拽
     };
   },
   components: {},
@@ -46,18 +46,18 @@ export default {
   },
   methods: {
     handleInitMenuData: async function () {
-      this.menuList = await this.$store.dispatch("flow/getFlowMenuList", {
-        type: "all",
+      this.menuList = await this.$store.dispatch('flow/getFlowMenuList', {
+        type: 'all'
       });
     },
     $_dragNode: async function (item) {
       if (this.dragging) {
-        this.$message("操作频繁，请稍等");
+        this.$message('操作频繁，请稍等');
         return;
       } // 如果正在执行，直接返回
       this.dragging = true;
 
-      console.log("dragNode", item);
+      console.log('dragNode', item);
       // 根据企业套餐判断是否可以创建
       // const hasPermission = this.nodeMealPermission(item)
       // if (!hasPermission) {
@@ -69,8 +69,8 @@ export default {
           templateKey: item.id,
           name: item.name,
           title: null,
-          correct: 0,
-        },
+          correct: 0
+        }
       });
       // 1秒后允许再次触发
       setTimeout(() => {
@@ -81,28 +81,28 @@ export default {
     nodeMealPermission: function (nodeMenu) {
       if (
         this.$store.getters.user.companyMeal.OCR_TEMPLATE != 1 &&
-        nodeMenu.id == "brand_recognition_template"
+        nodeMenu.id == 'brand_recognition_template'
       ) {
-        this.$message(this.$t("m.m323"));
+        this.$message(this.$t('m.m323'));
         return false;
       }
       if (
         this.$store.getters.user.companyMeal.TEMPERATURE_TEMPLATE != 1 &&
-        nodeMenu.id == "temperature_collect_template"
+        nodeMenu.id == 'temperature_collect_template'
       ) {
-        this.$message(this.$t("m.m323"));
+        this.$message(this.$t('m.m323'));
         return false;
       }
       if (
         this.$store.getters.user.companyMeal.GPS_TEMPLATE != 1 &&
-        nodeMenu.id == "location_report_template"
+        nodeMenu.id == 'location_report_template'
       ) {
-        this.$message(this.$t("m.m323"));
+        this.$message(this.$t('m.m323'));
         return false;
       }
       return true;
-    },
-  },
+    }
+  }
 };
 </script>
 <style lang="scss" scoped>

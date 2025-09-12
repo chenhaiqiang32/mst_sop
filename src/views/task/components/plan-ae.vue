@@ -413,30 +413,30 @@ import {
   compareTimes,
   debounce,
   sleep,
-  findPathById,
-} from "@/utils";
+  findPathById
+} from '@/utils';
 export default {
-  name: "planAE",
-  props: ["planAEProp"],
+  name: 'planAE',
+  props: ['planAEProp'],
   components: {},
   data() {
     return {
       tabListType: [
         {
-          value: "0",
+          value: '0',
           // label: '任务计划'
-          label: this.$t("m.m135"),
+          label: this.$t('m.m135')
         },
         {
-          value: "1",
+          value: '1',
           // label: '节假日'
-          label: this.$t("m.m136"),
+          label: this.$t('m.m136')
         },
         {
-          value: "2",
+          value: '2',
           // label: '追加'
-          label: this.$t("m.m137"),
-        },
+          label: this.$t('m.m137')
+        }
       ],
       tabActive: 0,
       designFormRules: {
@@ -444,120 +444,120 @@ export default {
           {
             required: true,
             // message: '请输入任务名称'
-            message: this.$t("m.m113"),
-          },
+            message: this.$t('m.m113')
+          }
         ],
         sopId: [
           {
             required: true,
             // message: '请选择关联流程'
-            message: this.$t("m.m138"),
-          },
+            message: this.$t('m.m138')
+          }
         ],
         executers: [
           {
             required: true,
-            message: this.$t("m.m116"),
-            trigger: "blur",
-          },
+            message: this.$t('m.m116'),
+            trigger: 'blur'
+          }
         ],
         rangeDate: [
           {
             required: true,
             // message: '请选择计划日期'
-            message: this.$t("m.m139"),
-          },
-        ],
+            message: this.$t('m.m139')
+          }
+        ]
       },
       cycleUnitList: [
         {
           // label: '日',
-          label: this.$t("m.m140"),
-          value: "0",
+          label: this.$t('m.m140'),
+          value: '0'
         },
         {
           // label: '周',
-          label: this.$t("m.m141"),
-          value: "1",
+          label: this.$t('m.m141'),
+          value: '1'
         },
         {
           // label: '月',
-          label: this.$t("m.m142"),
-          value: "2",
-        },
+          label: this.$t('m.m142'),
+          value: '2'
+        }
       ],
       cycleValueList: 365,
       weekList: [
         {
           // label: '周一',
-          label: this.$t("m.m143"),
-          value: "1",
+          label: this.$t('m.m143'),
+          value: '1'
         },
         {
           // label: '周二',
-          label: this.$t("m.m144"),
-          value: "2",
+          label: this.$t('m.m144'),
+          value: '2'
         },
         {
           // label: '周三',
-          label: this.$t("m.m145"),
-          value: "3",
+          label: this.$t('m.m145'),
+          value: '3'
         },
         {
           // label: '周四',
-          label: this.$t("m.m146"),
-          value: "4",
+          label: this.$t('m.m146'),
+          value: '4'
         },
         {
           // label: '周五',
-          label: this.$t("m.m146_1"),
-          value: "5",
+          label: this.$t('m.m146_1'),
+          value: '5'
         },
         {
           // label: '周六',
-          label: this.$t("m.m147"),
-          value: "6",
+          label: this.$t('m.m147'),
+          value: '6'
         },
         {
           // label: '周日',
-          label: this.$t("m.m148"),
-          value: "7",
-        },
+          label: this.$t('m.m148'),
+          value: '7'
+        }
       ],
       sopTypeList: [],
       executorData: [],
       executorProps: {
         multiple: true,
         checkStrictly: true,
-        label: "name",
-        value: "id",
+        label: 'name',
+        value: 'id'
       },
       designForm: {
-        taskName: "",
-        sopId: "",
+        taskName: '',
+        sopId: '',
         rangeDate: [],
-        startDate: "",
-        endDate: "",
+        startDate: '',
+        endDate: '',
         executers: [],
         taskPermissions: [],
         activeStatus: 0,
         executeTimes: [
           {
-            time: "",
-          },
+            time: ''
+          }
         ],
         taskTimes: [
           {
-            startTime: "",
-            endTime: "",
-          },
+            startTime: '',
+            endTime: ''
+          }
         ],
-        position: "",
-        cycleUnit: "0",
-        cycleValue: "1",
+        position: '',
+        cycleUnit: '0',
+        cycleValue: '1',
         executeType: 0,
         cycleConditionArr: [],
-        cycleCondition: "",
+        cycleCondition: ''
       },
       // 节假日
       rowGutter: 20,
@@ -568,8 +568,8 @@ export default {
       pickerOptions: {
         disabledDate(time) {
           return time.getTime() < Date.now() - 8.64e7;
-        },
-      },
+        }
+      }
     };
   },
   mounted() {
@@ -588,7 +588,7 @@ export default {
     // Tab切换
     handleTabActive: function (record) {
       if (!this.designForm.planId) {
-        this.$message.error(this.$t("m.m149"));
+        this.$message.error(this.$t('m.m149'));
         return false;
       }
       this.tabActive = record.value;
@@ -602,8 +602,8 @@ export default {
     },
     // 获取详情
     handleTaskPlanDetail: async function () {
-      const res = await this.$store.dispatch("task/getTaskPlanDetail", {
-        planId: this.planAEProp.planId,
+      const res = await this.$store.dispatch('task/getTaskPlanDetail', {
+        planId: this.planAEProp.planId
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
@@ -611,14 +611,14 @@ export default {
       }
       this.designForm = res.data;
       const rangeDate = [res.data.startDate, res.data.endDate];
-      this.$set(this.designForm, "rangeDate", rangeDate);
+      this.$set(this.designForm, 'rangeDate', rangeDate);
       if (!res.data.cycleCondition) {
-        this.$set(this.designForm, "cycleConditionArr", []);
+        this.$set(this.designForm, 'cycleConditionArr', []);
       } else {
         this.$set(
           this.designForm,
-          "cycleConditionArr",
-          this.handleFormateCycleCondition(res.data.cycleCondition.split(","))
+          'cycleConditionArr',
+          this.handleFormateCycleCondition(res.data.cycleCondition.split(','))
         );
       }
       if (res.data.taskPermissions && res.data.taskPermissions.length > 0) {
@@ -626,11 +626,11 @@ export default {
           res.data.taskPermissions,
           this.executorData
         );
-        this.$set(this.designForm, "executers", executers);
+        this.$set(this.designForm, 'executers', executers);
       }
-      this.$set(this.designForm, "cycleUnit", res.data.cycleUnit.toString());
-      this.$set(this.designForm, "sopId", res.data.sopId.toString());
-      this.$set(this.designForm, "taskTimes", res.data.taskTimes);
+      this.$set(this.designForm, 'cycleUnit', res.data.cycleUnit.toString());
+      this.$set(this.designForm, 'sopId', res.data.sopId.toString());
+      this.$set(this.designForm, 'taskTimes', res.data.taskTimes);
       // if (res.data.taskTimes && res.data.taskTimes.length > 0) {
       //   const taskTimes = this.handleFormateTimes(res.data.taskTimes)
       //   this.$set(this.designForm, 'executeTimes', taskTimes)
@@ -652,7 +652,7 @@ export default {
         nowTime.push(startTime);
         nowTime.push(endTime);
         times.push({
-          time: nowTime,
+          time: nowTime
         });
       });
       return times;
@@ -662,7 +662,7 @@ export default {
       if (!type) {
         return false;
       }
-      const res = await this.$store.dispatch("sop/getPublishSopList");
+      const res = await this.$store.dispatch('sop/getPublishSopList');
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
@@ -699,7 +699,7 @@ export default {
     },
     // 组织结构
     handleGetOrgTreeData: async function () {
-      const res = await this.$store.dispatch("user/getOrgAllTreeData");
+      const res = await this.$store.dispatch('user/getOrgAllTreeData');
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
@@ -707,8 +707,8 @@ export default {
       this.executorData = res.data;
     },
     handleCycleUnitChange: function () {
-      this.$set(this.designForm, "cycleConditionArr", []);
-      this.$set(this.designForm, "cycleCondition", "");
+      this.$set(this.designForm, 'cycleConditionArr', []);
+      this.$set(this.designForm, 'cycleCondition', '');
     },
     // 选择周
     handleSelectWeek: function (record) {
@@ -724,8 +724,8 @@ export default {
       } else {
         weekArr.push(record.value);
       }
-      this.$set(this.designForm, "cycleConditionArr", weekArr);
-      this.$set(this.designForm, "cycleCondition", weekArr.join(","));
+      this.$set(this.designForm, 'cycleConditionArr', weekArr);
+      this.$set(this.designForm, 'cycleCondition', weekArr.join(','));
     },
     // 选择月
     handleSelectMonth: function (record) {
@@ -741,27 +741,27 @@ export default {
       } else {
         monthArr.push(record);
       }
-      this.$set(this.designForm, "cycleConditionArr", monthArr);
-      this.$set(this.designForm, "cycleCondition", monthArr.join(","));
+      this.$set(this.designForm, 'cycleConditionArr', monthArr);
+      this.$set(this.designForm, 'cycleCondition', monthArr.join(','));
     },
     // 增加时间段
     handleAddTime: function () {
       const oldTime = ObjectTrans(this.designForm.taskTimes);
       oldTime.push({
-        startTime: "",
-        endTime: "",
+        startTime: '',
+        endTime: ''
       });
-      this.$set(this.designForm, "taskTimes", oldTime);
+      this.$set(this.designForm, 'taskTimes', oldTime);
     },
     // 删除时间段
     handleDelExecuteTimes: function (index) {
       const oldTime = ObjectTrans(this.designForm.taskTimes);
       if (oldTime.length == 1) {
-        this.$message.error(this.$t("m.m150"));
+        this.$message.error(this.$t('m.m150'));
         return false;
       }
       oldTime.splice(index, 1);
-      this.$set(this.designForm, "taskTimes", oldTime);
+      this.$set(this.designForm, 'taskTimes', oldTime);
     },
     // 时间段格式优化
     handleFormateTime: function (executersTimes) {
@@ -770,7 +770,7 @@ export default {
         if (item.time && item.time.length > 0) {
           taskTimes.push({
             startTime: item.time[0],
-            endTime: item.time[1],
+            endTime: item.time[1]
           });
         }
       });
@@ -786,7 +786,7 @@ export default {
         let res;
 
         if (!this.designForm.planId) {
-          res = await this.$store.dispatch("task/addTaskPlan", {
+          res = await this.$store.dispatch('task/addTaskPlan', {
             activeStatus: this.designForm.activeStatus,
             taskName: this.designForm.taskName,
             startDate: this.designForm.rangeDate[0],
@@ -798,10 +798,10 @@ export default {
             sopId: this.designForm.sopId,
             taskTimes: this.designForm.taskTimes,
             position: this.designForm.position,
-            remarks: this.designForm.remarks,
+            remarks: this.designForm.remarks
           });
         } else {
-          res = await this.$store.dispatch("task/updateTaskPlan", {
+          res = await this.$store.dispatch('task/updateTaskPlan', {
             planId: this.designForm.planId,
             activeStatus: this.designForm.activeStatus,
             taskName: this.designForm.taskName,
@@ -814,7 +814,7 @@ export default {
             sopId: this.designForm.sopId,
             taskTimes: this.designForm.taskTimes,
             position: this.designForm.position,
-            remarks: this.designForm.remarks,
+            remarks: this.designForm.remarks
           });
         }
 
@@ -822,10 +822,10 @@ export default {
           this.$message.error(res.msg);
           return false;
         }
-        this.$message.success(this.$t("m.m55"));
+        this.$message.success(this.$t('m.m55'));
         if (!this.designForm.planId) {
-          this.$set(this.designForm, "planId", res.data.planId);
-          this.$set(this.planAEProp, "planId", res.data.planId);
+          this.$set(this.designForm, 'planId', res.data.planId);
+          this.$set(this.planAEProp, 'planId', res.data.planId);
         }
       },
       1000 * 2,
@@ -834,8 +834,8 @@ export default {
     // 节假日列表
     handleGetExcludeList: async function () {
       this.holidaysData = [];
-      const res = await this.$store.dispatch("task/getExcludeList", {
-        planId: this.designForm.planId,
+      const res = await this.$store.dispatch('task/getExcludeList', {
+        planId: this.designForm.planId
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
@@ -852,7 +852,7 @@ export default {
       data.forEach((item) => {
         newArr.push({
           ...item,
-          datesArr: item.dates.split(","),
+          datesArr: item.dates.split(',')
         });
       });
       return newArr;
@@ -860,24 +860,24 @@ export default {
     handleAddHoliday: function () {
       const oldDays = ObjectTrans(this.holidaysData);
       const newItem = {
-        dates: "",
-        datesArr: "",
-        remarks: "",
+        dates: '',
+        datesArr: '',
+        remarks: ''
       };
       oldDays.push(newItem);
       this.holidaysData = oldDays;
     },
     handleSaveHoliday: debounce(
       async function () {
-        const res = await this.$store.dispatch("task/saveExclude", {
+        const res = await this.$store.dispatch('task/saveExclude', {
           planId: this.designForm.planId,
-          excludes: this.handleFormateExcludes(this.holidaysData),
+          excludes: this.handleFormateExcludes(this.holidaysData)
         });
         if (res.code != 200) {
           this.$message.error(res.msg);
           return false;
         }
-        this.$message.success(this.$t("m.m55"));
+        this.$message.success(this.$t('m.m55'));
         this.handleGetExcludeList();
       },
       1000 * 2,
@@ -890,9 +890,9 @@ export default {
           const newItem = {
             dates:
               !item.datesArr || item.datesArr.length == 0
-                ? ""
-                : item.datesArr.join(","),
-            remarks: item.remarks,
+                ? ''
+                : item.datesArr.join(','),
+            remarks: item.remarks
           };
           newArr.push(newItem);
         });
@@ -907,8 +907,8 @@ export default {
     // 追加
     handleGetIncludeList: async function () {
       this.holidaysData = [];
-      const res = await this.$store.dispatch("task/getIncludeList", {
-        planId: this.designForm.planId,
+      const res = await this.$store.dispatch('task/getIncludeList', {
+        planId: this.designForm.planId
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
@@ -923,23 +923,23 @@ export default {
     handleAddInclude: function () {
       const oldDays = ObjectTrans(this.includeData);
       const newItem = {
-        dates: "",
-        remarks: "",
+        dates: '',
+        remarks: ''
       };
       oldDays.push(newItem);
       this.includeData = oldDays;
     },
     handleSaveInclude: debounce(
       async function () {
-        const res = await this.$store.dispatch("task/saveInclude", {
+        const res = await this.$store.dispatch('task/saveInclude', {
           planId: this.designForm.planId,
-          includes: this.includeData,
+          includes: this.includeData
         });
         if (res.code != 200) {
           this.$message.error(res.msg);
           return false;
         }
-        this.$message.success(this.$t("m.m55"));
+        this.$message.success(this.$t('m.m55'));
         this.handleGetIncludeList();
       },
       1000 * 2,
@@ -952,37 +952,37 @@ export default {
     },
     handleExecuteTimeChange: function (value, item) {
       if (compareTimes(value[0], value[1]) > 0) {
-        this.$message.error(this.$t("m.m434"));
-        this.$set(item, "time", null);
+        this.$message.error(this.$t('m.m434'));
+        this.$set(item, 'time', null);
       }
     },
     handleClose: function () {
       this.activeStatus = 0;
       this.designForm = {
-        taskName: "",
-        sopId: "",
+        taskName: '',
+        sopId: '',
         rangeDate: [],
-        startDate: "",
-        endDate: "",
+        startDate: '',
+        endDate: '',
         executers: [],
         taskPermissions: [],
         activeStatus: 0,
         executeTimes: [
           {
-            time: "",
-          },
+            time: ''
+          }
         ],
         taskTimes: [],
-        cycleUnit: "0",
-        cycleValue: "1",
+        cycleUnit: '0',
+        cycleValue: '1',
         executeType: 0,
         cycleConditionArr: [],
-        cycleCondition: "",
-        position: "",
+        cycleCondition: '',
+        position: ''
       };
-      this.$emit("handleMonitorDrawerClose");
-    },
-  },
+      this.$emit('handleMonitorDrawerClose');
+    }
+  }
 };
 </script>
 <style lang="scss" scoped>

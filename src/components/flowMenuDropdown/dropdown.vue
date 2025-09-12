@@ -53,7 +53,7 @@
       >
         {{ $t("m.m330") }}
       </el-dropdown-item>
-      <!-- <el-dropdown-item
+      <el-dropdown-item
         v-if="
           listPermission.includes('test_publish') &&
           option.sopStatus == 0 &&
@@ -62,8 +62,8 @@
         :command="handleInitSopCommand('test_publish', option)"
       >
         {{ $t("m.m14") }}
-      </el-dropdown-item> -->
-      <el-dropdown-item
+      </el-dropdown-item>
+      <!-- <el-dropdown-item
         v-if="
           listPermission.includes('publish') &&
           option.sopStatus === 0 &&
@@ -71,7 +71,7 @@
         "
         :command="handleInitSopCommand('publish', option)"
         >{{ $t("m.m15") }}</el-dropdown-item
-      >
+      > -->
       <el-dropdown-item
         v-if="listPermission.includes('copy') && option.permissionType != 2"
         :command="handleInitSopCommand('copy', option)"
@@ -121,21 +121,21 @@
 
 <script>
 export default {
-  name: "flowMenuDropdown",
+  name: 'flowMenuDropdown',
   props: {
     fetchData: Function,
     option: {
       type: Object,
-      required: true,
+      required: true
     },
     commandEvent: {
       type: String,
-      required: false,
+      required: false
     },
     listPermission: {
       type: Array,
-      required: false,
-    },
+      required: false
+    }
   },
   data() {
     return {};
@@ -145,78 +145,78 @@ export default {
     handleInitSopCommand: function (command, data) {
       return {
         command,
-        data,
+        data
       };
     },
     handleSopCommand: function ({ command, data }) {
-      if (command == "look") {
+      if (command == 'look') {
         this.handleLookSop(data);
-      } else if (command == "stars") {
+      } else if (command == 'stars') {
         this.handleSetStars(command, data);
-      } else if (command == "cancelStars") {
-        this.$confirm(this.$t("m.m352"), this.$t("m.m180"), {
-          confirmButtonText: this.$t("m.m260"),
-          cancelButtonText: this.$t("m.m129"),
-          type: "warning",
+      } else if (command == 'cancelStars') {
+        this.$confirm(this.$t('m.m352'), this.$t('m.m180'), {
+          confirmButtonText: this.$t('m.m260'),
+          cancelButtonText: this.$t('m.m129'),
+          type: 'warning'
         })
           .then(() => {
             this.handleCancelStar(command, data);
           })
           .catch(() => {});
-      } else if (command == "edit") {
+      } else if (command == 'edit') {
         this.$emit(this.commandEvent, command, data);
-      } else if (command == "permission") {
+      } else if (command == 'permission') {
         this.$emit(this.commandEvent, command, data);
-      } else if (command == "design") {
+      } else if (command == 'design') {
         this.handleProcessDesign(data);
-      } else if (command == "ar_pic") {
+      } else if (command == 'ar_pic') {
         this.$emit(this.commandEvent, command, data);
-      } else if (command == "test_publish") {
+      } else if (command == 'test_publish') {
         this.$emit(this.commandEvent, command, data);
-      } else if (command == "publish") {
+      } else if (command == 'publish') {
         this.$emit(this.commandEvent, command, data);
-      } else if (command == "copy") {
-        this.$confirm(this.$t("m.m29"), this.$t("m.m30"), {
-          confirmButtonText: this.$t("m.m260"),
-          cancelButtonText: this.$t("m.m129"),
-          type: "warning",
+      } else if (command == 'copy') {
+        this.$confirm(this.$t('m.m29'), this.$t('m.m30'), {
+          confirmButtonText: this.$t('m.m260'),
+          cancelButtonText: this.$t('m.m129'),
+          type: 'warning'
         })
           .then(() => {
             this.handleCopyFlow(data);
           })
           .catch(() => {});
       } else if (
-        command == "up" ||
-        command == "down" ||
-        command == "top" ||
-        command == "bottom"
+        command == 'up' ||
+        command == 'down' ||
+        command == 'top' ||
+        command == 'bottom'
       ) {
         let sortType;
-        if (command == "up") {
+        if (command == 'up') {
           sortType = 0;
-        } else if (command == "down") {
+        } else if (command == 'down') {
           sortType = 1;
-        } else if (command == "top") {
+        } else if (command == 'top') {
           sortType = 2;
-        } else if (command == "bottom") {
+        } else if (command == 'bottom') {
           sortType = 3;
         }
         this.handleMoveFolder(command, data, sortType);
-      } else if (command == "destroy") {
-        this.$confirm(this.$t("m.m32"), this.$t("m.m30"), {
-          confirmButtonText: this.$t("m.m260"),
-          cancelButtonText: this.$t("m.m129"),
-          type: "warning",
+      } else if (command == 'destroy') {
+        this.$confirm(this.$t('m.m32'), this.$t('m.m30'), {
+          confirmButtonText: this.$t('m.m260'),
+          cancelButtonText: this.$t('m.m129'),
+          type: 'warning'
         })
           .then(() => {
             this.handleDestroyFlow(command, data);
           })
           .catch(() => {});
-      } else if (command == "del") {
-        this.$confirm(this.$t("m.m63"), this.$t("m.m30"), {
-          confirmButtonText: this.$t("m.m260"),
-          cancelButtonText: this.$t("m.m129"),
-          type: "warning",
+      } else if (command == 'del') {
+        this.$confirm(this.$t('m.m63'), this.$t('m.m30'), {
+          confirmButtonText: this.$t('m.m260'),
+          cancelButtonText: this.$t('m.m129'),
+          type: 'warning'
         })
           .then(() => {
             this.handleDelFlow(command, data);
@@ -230,13 +230,13 @@ export default {
         return false;
       }
       const routeUrl = this.$router.resolve({
-        path: "/FlowLook",
+        path: '/FlowLook',
         query: {
-          type: "sop_look",
-          id: content.sopId,
-        },
+          type: 'sop_look',
+          id: content.sopId
+        }
       });
-      window.open(routeUrl.href, "_blank");
+      window.open(routeUrl.href, '_blank');
       // const res = await this.$store.dispatch('flow/getFlowDetail', {
       //   id: content.sopId
       // })
@@ -248,26 +248,26 @@ export default {
       // window.open('#/FlowLook', '_blank')
     },
     handleSetStars: async function (command, content) {
-      const res = await this.$store.dispatch("flow/updateCollect", {
-        sopId: content.sopId,
+      const res = await this.$store.dispatch('flow/updateCollect', {
+        sopId: content.sopId
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
       }
-      this.$message(this.$t("m.m36"));
+      this.$message(this.$t('m.m36'));
       this.$emit(this.commandEvent, command, content);
     },
     // 取消星标
     handleCancelStar: async function (command, content) {
-      const res = await this.$store.dispatch("flow/cancelCollect", {
-        sopId: content.sopId,
+      const res = await this.$store.dispatch('flow/cancelCollect', {
+        sopId: content.sopId
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
       }
-      this.$message(this.$t("m.m37"));
+      this.$message(this.$t('m.m37'));
       this.$emit(this.commandEvent, command);
     },
     // 流程设计
@@ -275,23 +275,23 @@ export default {
       if (!content.sopId) {
         return false;
       }
-      const res = await this.$store.dispatch("flow/getFlowDetail", {
-        id: content.sopId,
+      const res = await this.$store.dispatch('flow/getFlowDetail', {
+        id: content.sopId
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
       }
-      this.$store.commit("flow/SET_FLOWDATA", res.data);
-      window.open("#/FlowAdd", "_self");
+      this.$store.commit('flow/SET_FLOWDATA', res.data);
+      window.open('#/FlowAdd', '_self');
     },
     // 复制流程
     handleCopyFlow: async function (content) {
-      const res = await this.$store.dispatch("flow/copyFlow", {
-        id: content.sopId,
+      const res = await this.$store.dispatch('flow/copyFlow', {
+        id: content.sopId
       });
       if (res.code == 200) {
-        this.$message(this.$t("m.m33"));
+        this.$message(this.$t('m.m33'));
         this.fetchData();
       } else {
         this.$message.error(res.msg);
@@ -299,11 +299,11 @@ export default {
     },
     // 撤销发布
     handleDestroyFlow: async function (command, content) {
-      const res = await this.$store.dispatch("flow/destroyFlow", {
-        id: content.sopId,
+      const res = await this.$store.dispatch('flow/destroyFlow', {
+        id: content.sopId
       });
       if (res.code == 200) {
-        this.$message(this.$t("m.m34"));
+        this.$message(this.$t('m.m34'));
         this.$emit(this.commandEvent, command, content);
       } else {
         this.$message.error(res.msg);
@@ -311,11 +311,11 @@ export default {
     },
     // 删除流程
     handleDelFlow: async function (command, content) {
-      const res = await this.$store.dispatch("flow/delFlow", {
-        id: content.sopId,
+      const res = await this.$store.dispatch('flow/delFlow', {
+        id: content.sopId
       });
       if (res.code == 200) {
-        this.$message(this.$t("m.m35"));
+        this.$message(this.$t('m.m35'));
         this.$emit(this.commandEvent, command, content);
       } else {
         this.$message.error(res.msg);
@@ -329,18 +329,18 @@ export default {
       } else {
         id = data.id;
       }
-      const res = await this.$store.dispatch("files/folderBtnMove", {
+      const res = await this.$store.dispatch('files/folderBtnMove', {
         dirId: id,
-        location: this.originType == "tree" ? 0 : 1,
-        sortType,
+        location: this.originType == 'tree' ? 0 : 1,
+        sortType
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
       }
       this.$emit(this.commandEvent, command, data);
-    },
-  },
+    }
+  }
 };
 </script>
 

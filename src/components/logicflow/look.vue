@@ -134,10 +134,10 @@
       <div class="logic-flow-m">
         <div class="logic-flow" ref="logicContainer"></div>
       </div>
-      
+
       <!-- 嵌套流程显示区域 -->
-      <div 
-        v-if="showChildFlow && childFlowData" 
+      <div
+        v-if="showChildFlow && childFlowData"
         class="logic-flow-child"
         :style="{
           left: childFlowPosition.x + 'px',
@@ -145,7 +145,7 @@
         }"
       >
         <div class="child-flow-inline">
-          <div 
+          <div
             class="child-flow-inline-header"
             @mousedown="handleDragStart"
             @mousemove="handleDragMove"
@@ -213,14 +213,13 @@
         </div>
       </template>
     </div>
-    
 
   </div>
 </template>
 <script>
-import LogicFlow from "@logicflow/core";
-import "@logicflow/core/dist/style/index.css";
-import "@logicflow/extension/lib/style/index.css";
+import LogicFlow from '@logicflow/core';
+import '@logicflow/core/dist/style/index.css';
+import '@logicflow/extension/lib/style/index.css';
 
 import {
   sequence,
@@ -252,15 +251,15 @@ import {
   registerArRecognition,
   registerBrandRecognition,
   registerScanCode,
-  registerTemperatureCollect,
-} from "./registerNode";
+  registerTemperatureCollect
+} from './registerNode';
 
-import nodeFormLookView from "./nodeFormLook.vue";
-import nodeShowView from "./nodeShow.vue";
-import { ObjectTrans, TemplateTrans, sleep } from "@/utils";
-import { getChildFlow } from "@/api/flow";
+import nodeFormLookView from './nodeFormLook.vue';
+import nodeShowView from './nodeShow.vue';
+import { ObjectTrans, TemplateTrans, sleep } from '@/utils';
+import { getChildFlow } from '@/api/flow';
 export default {
-  name: "logicFlowView",
+  name: 'logicFlowView',
   data() {
     return {
       lf: null,
@@ -270,11 +269,11 @@ export default {
         active: false,
         left: 0,
         top: 0,
-        transformVisible: false,
+        transformVisible: false
       },
       transformList: [],
       transformSearch: {
-        condition: "",
+        condition: ''
       },
       undoActive: false,
       redoActive: false,
@@ -288,7 +287,7 @@ export default {
       dragStart: { x: 0, y: 0 }
     };
   },
-  props: ["initData"],
+  props: ['initData'],
   components: { nodeFormLookView, nodeShowView },
   created() {},
   mounted() {
@@ -301,7 +300,7 @@ export default {
         container: this.$refs.logicContainer,
         grid: false,
         background: {
-          backgroundColor: "#f4f4f4",
+          backgroundColor: '#f4f4f4'
         },
         snapline: false,
         adjustEdgeStartAndEnd: false,
@@ -316,9 +315,9 @@ export default {
         nodeSelectedOutline: false,
         edgeSelectedOutline: false,
         keyboard: {
-          enabled: false,
+          enabled: false
         },
-        plugins: [dagre],
+        plugins: [dagre]
       });
       this.handleRegisterNode();
       this.handleSetFlowConfig();
@@ -369,85 +368,85 @@ export default {
       this.lf.register(sequence);
     },
     handleFlowMonitor: function () {
-      this.lf.on("selection:selected,node:click,edge:click", ({ data }) => {
+      this.lf.on('selection:selected,node:click,edge:click', ({ data }) => {
         this.handleClickNode(data);
       });
-      this.lf.on("node:contextmenu", ({ data, position }) => {
-        console.log("node:contextmenu", data, position);
+      this.lf.on('node:contextmenu', ({ data, position }) => {
+        console.log('node:contextmenu', data, position);
       });
-      this.lf.on("blank:click", ({ data }) => {
+      this.lf.on('blank:click', ({ data }) => {
         this.handleClearActiveElement();
         // 点击空白区域时关闭嵌套流程面板
         if (this.showChildFlow) {
           this.handleCloseChildFlow();
         }
       });
-      this.lf.on("history:change", ({ data }) => {
+      this.lf.on('history:change', ({ data }) => {
         const { redoAble, undoAble } = data;
         this.undoActive = undoAble;
         this.redoActive = redoAble;
       });
     },
     handleSetFlowConfig: function () {
-      this.lf.setDefaultEdgeType("sequence");
+      this.lf.setDefaultEdgeType('sequence');
     },
     // 表单中字体大小
     handleInitContentFontSize: function () {
-      this.$store.commit("flow/SET_CONTENTFONTSIZELIST", [
+      this.$store.commit('flow/SET_CONTENTFONTSIZELIST', [
         {
-          label: this.$t("m.m386"),
-          value: "28",
+          label: this.$t('m.m386'),
+          value: '28'
         },
         {
-          label: this.$t("m.m387"),
-          value: "32",
+          label: this.$t('m.m387'),
+          value: '32'
         },
         {
-          label: this.$t("m.m388"),
-          value: "36",
+          label: this.$t('m.m388'),
+          value: '36'
         },
         {
-          label: this.$t("m.m389"),
-          value: "40",
-        },
+          label: this.$t('m.m389'),
+          value: '40'
+        }
       ]);
     },
     // 点击节点/线条
     handleClickNode: async function (node) {
       console.log('handleClickNode', node)
       if (!node) return false;
-      this.$store.commit("flow/SET_FORMAUTOSAVE", false);
+      this.$store.commit('flow/SET_FORMAUTOSAVE', false);
       this.handleSetActiveElement(node);
-      
+
       // 处理节点选中状态
       this.handleNodeSelection(node);
-      
+
       // 处理嵌套流程 - 只有点击才会显示
-      if (node.type === "implant_sop") {
+      if (node.type === 'implant_sop') {
         await this.handleShowChildFlow(node);
       }
-      
-      if (node.type !== "sequence") {
-        this.$store.commit("flow/SET_FLOWLINEDATA", null);
+
+      if (node.type !== 'sequence') {
+        this.$store.commit('flow/SET_FLOWLINEDATA', null);
         // 节点
-        const res = await this.$store.dispatch("step/getNode", {
-          id: node.id,
+        const res = await this.$store.dispatch('step/getNode', {
+          id: node.id
         });
         if (res.code != 200) {
           this.$message.error(res.msg);
           return false;
         }
         this.$nextTick(() => {
-          const nodeFormData = TemplateTrans(node.type + "_template", res.data);
-          this.$store.commit("flow/SET_FLOWFORMDATA", nodeFormData);
-          this.$store.commit("flow/SET_FLOWTEMPLATEDATA", res.data.stepContent);
+          const nodeFormData = TemplateTrans(node.type + '_template', res.data);
+          this.$store.commit('flow/SET_FLOWFORMDATA', nodeFormData);
+          this.$store.commit('flow/SET_FLOWTEMPLATEDATA', res.data.stepContent);
         });
       }
     },
     // 设置当前点击元素
     handleSetActiveElement: function (data) {
       this.$nextTick(() => {
-        this.$store.commit("flow/SET_ACTIVEELEMENT", data);
+        this.$store.commit('flow/SET_ACTIVEELEMENT', data);
       });
     },
     // 清除点击后功能按钮显示
@@ -456,20 +455,20 @@ export default {
         active: false,
         top: 0,
         left: 0,
-        transformVisible: false,
+        transformVisible: false
       };
     },
     // 清除当前选中
     handleClearActiveElement: function () {
       this.activeEdges = [];
       this.activeNodes = [];
-      this.$store.commit("flow/SET_FLOWFORMDATA", null);
-      this.$store.commit("flow/SET_FLOWTEMPLATEDATA", null);
-      this.$store.commit("flow/SET_ACTIVEELEMENT", null);
-      
+      this.$store.commit('flow/SET_FLOWFORMDATA', null);
+      this.$store.commit('flow/SET_FLOWTEMPLATEDATA', null);
+      this.$store.commit('flow/SET_ACTIVEELEMENT', null);
+
       // 清除嵌套流程选中状态
       this.selectedImplantSopId = null;
-      
+
       // 清除选中效果
       this.clearImplantSopSelection();
     },
@@ -488,7 +487,7 @@ export default {
       this.lf.extension.dagre &&
         this.lf.extension.dagre.layout({
           nodesep: 50,
-          ranksep: 50,
+          ranksep: 50
         });
       this.handleSopTemplateAutoSave();
     },
@@ -496,16 +495,16 @@ export default {
       const graphData = this.lf.getGraphData();
       const oldFormData = ObjectTrans(this.$store.getters.flow.flowData);
       oldFormData.templateContent = graphData;
-      this.$store.commit("flow/SET_FLOWDATA", oldFormData);
-      const res = await this.$store.dispatch("flow/updateFlow", {
+      this.$store.commit('flow/SET_FLOWDATA', oldFormData);
+      const res = await this.$store.dispatch('flow/updateFlow', {
         id: this.$store.getters.flow.flowData.sopId,
         dto: {
           beautifyStatus: this.beautifyStatus,
-          templateContent: JSON.stringify(graphData),
-        },
+          templateContent: JSON.stringify(graphData)
+        }
       });
       if (res.code == 200) {
-        this.$store.commit("flow/SET_FLOWDATA", res.data);
+        this.$store.commit('flow/SET_FLOWDATA', res.data);
       } else {
         this.$message.error(res.msg);
       }
@@ -518,12 +517,12 @@ export default {
     // 右侧表单切换显示区域
     handleTransformNodeShowView: function () {
       if (this.$store.getters.flow.transformMiniScreen) {
-        this.$store.commit("flow/SET_TRANSFORMMINISCREEN", false);
+        this.$store.commit('flow/SET_TRANSFORMMINISCREEN', false);
       } else {
-        this.$store.commit("flow/SET_TRANSFORMMINISCREEN", true);
+        this.$store.commit('flow/SET_TRANSFORMMINISCREEN', true);
       }
     },
-    
+
     // 处理嵌套流程显示
     async handleShowChildFlow(node) {
       try {
@@ -531,18 +530,18 @@ export default {
         if (this.showChildFlow) {
           this.handleCloseChildFlow();
         }
-        
+
         const res = await getChildFlow({ id: node.id });
         if (res.code === 200) {
           this.childFlowData = res.data;
           this.showChildFlow = true;
-          
+
           // 设置初始位置
           this.childFlowPosition = {
             x: 0,
             y: 0
           };
-          
+
           // 初始化嵌套流程的 LogicFlow
           this.$nextTick(() => {
             this.handleInitChildLogicFlow();
@@ -555,16 +554,16 @@ export default {
         this.$message.error('获取嵌套流程失败');
       }
     },
-    
+
     // 关闭嵌套流程面板
     handleCloseChildFlow() {
       this.showChildFlow = false;
       this.childFlowData = null;
       this.selectedImplantSopId = null;
-      
+
       // 清除选中效果
       this.clearImplantSopSelection();
-      
+
       // 清理 LogicFlow 实例
       if (this.childLf) {
         try {
@@ -579,19 +578,19 @@ export default {
         }
       }
     },
-    
+
     // 初始化嵌套流程的 LogicFlow
     handleInitChildLogicFlow() {
       if (!this.$refs.childLogicContainer || !this.childFlowData.templateContent) {
         return;
       }
-      
+
       // 创建嵌套流程的 LogicFlow 实例
       this.childLf = new LogicFlow({
         container: this.$refs.childLogicContainer,
         grid: false,
         background: {
-          backgroundColor: '#f4f4f4',
+          backgroundColor: '#f4f4f4'
         },
         snapline: false,
         adjustEdgeStartAndEnd: false,
@@ -606,28 +605,28 @@ export default {
         nodeSelectedOutline: false,
         edgeSelectedOutline: false,
         keyboard: {
-          enabled: false,
+          enabled: false
         },
-        plugins: [dagre],
+        plugins: [dagre]
       });
-      
+
       // 注册节点
       this.handleRegisterChildNode();
-      
+
       // 设置流程配置
       this.childLf.setDefaultEdgeType('sequence');
-      
+
       // 渲染流程
       this.childLf.render(this.childFlowData.templateContent);
-      
+
       // 自动适应
       this.handleChildFlowTranslateCenter();
     },
-    
+
     // 注册嵌套流程的节点
     handleRegisterChildNode() {
       if (!this.childLf) return;
-      
+
       registerStart(this.childLf);
       registerEnd(this.childLf);
       registerWarning(this.childLf);
@@ -658,7 +657,7 @@ export default {
       registerTemperatureCollect(this.childLf);
       this.childLf.register(sequence);
     },
-    
+
     // 嵌套流程适应
     handleChildFlowTranslateCenter() {
       if (this.childLf) {
@@ -666,18 +665,17 @@ export default {
         this.childLf.graphModel.translateCenter();
       }
     },
-    
+
     // 嵌套流程缩放
     handleChildFlowZoom(type) {
       if (this.childLf) {
         this.childLf.zoom(type);
       }
     },
-    
-    
+
     // 处理节点选中状态
     handleNodeSelection(node) {
-      if (node.type === "implant_sop") {
+      if (node.type === 'implant_sop') {
         // 如果点击的是 implant_sop 节点，设置选中状态
         this.selectedImplantSopId = node.id;
         // 为选中的节点添加选中效果
@@ -689,14 +687,14 @@ export default {
         this.clearImplantSopSelection();
       }
     },
-    
+
     // 更新 implant_sop 节点的选中效果
     updateImplantSopSelection() {
       if (!this.lf) return;
-      
+
       // 获取所有节点数据
       const graphData = this.lf.getGraphData();
-      
+
       graphData.nodes.forEach(nodeData => {
         if (nodeData.type === 'implant_sop') {
           const nodeModel = this.lf.getNodeModelById(nodeData.id);
@@ -726,14 +724,14 @@ export default {
         }
       });
     },
-    
+
     // 清除所有 implant_sop 节点的选中效果
     clearImplantSopSelection() {
       if (!this.lf) return;
-      
+
       // 获取所有节点数据
       const graphData = this.lf.getGraphData();
-      
+
       graphData.nodes.forEach(nodeData => {
         if (nodeData.type === 'implant_sop') {
           const nodeModel = this.lf.getNodeModelById(nodeData.id);
@@ -751,45 +749,45 @@ export default {
         }
       });
     },
-    
+
     // 开始拖动
     handleDragStart(event) {
       // 阻止默认行为
       event.preventDefault();
-      
+
       // 设置拖动状态
       this.isDragging = true;
-      
+
       // 记录开始位置
       this.dragStart = {
         x: event.clientX - this.childFlowPosition.x,
         y: event.clientY - this.childFlowPosition.y
       };
-      
+
       // 添加全局事件监听
       document.addEventListener('mousemove', this.handleDragMove);
       document.addEventListener('mouseup', this.handleDragEnd);
     },
-    
+
     // 拖动中
     handleDragMove(event) {
       if (!this.isDragging) return;
-      
+
       // 计算新位置
       const newX = event.clientX - this.dragStart.x;
       const newY = event.clientY - this.dragStart.y;
-      
+
       // 获取容器边界
       const container = this.$refs.logicContainer;
       if (container) {
         const containerRect = container.getBoundingClientRect();
         const panelWidth = 600;
         const panelHeight = 500; // 使用固定高度进行边界检查
-        
+
         // 边界检查
         const boundedX = Math.max(0, Math.min(newX, containerRect.width - panelWidth));
         const boundedY = Math.max(0, Math.min(newY, containerRect.height - panelHeight));
-        
+
         this.childFlowPosition = {
           x: boundedX,
           y: boundedY
@@ -801,23 +799,23 @@ export default {
         };
       }
     },
-    
+
     // 结束拖动
     handleDragEnd() {
       this.isDragging = false;
-      
+
       // 移除全局事件监听
       document.removeEventListener('mousemove', this.handleDragMove);
       document.removeEventListener('mouseup', this.handleDragEnd);
-    },
+    }
   },
   beforeDestroy() {
     this.handleClearActiveElement();
-    
+
     // 清理拖动事件监听器
     document.removeEventListener('mousemove', this.handleDragMove);
     document.removeEventListener('mouseup', this.handleDragEnd);
-    
+
     // 清理嵌套流程实例
     if (this.childLf) {
       try {
@@ -831,7 +829,7 @@ export default {
         this.childLf = null;
       }
     }
-  },
+  }
 };
 </script>
 <style scoped lang="scss">
@@ -1152,7 +1150,7 @@ export default {
       }
     }
   }
-  
+
   // 嵌套流程显示区域样式
   .logic-flow-child {
     position: absolute;
@@ -1165,11 +1163,11 @@ export default {
     z-index: 1000;
     animation: slideIn 0.3s ease-out;
     transition: box-shadow 0.2s ease;
-    
+
     &:hover {
       box-shadow: 0 6px 25px rgba(102, 126, 234, 0.3);
     }
-    
+
     .child-flow-inline {
       width: 100%;
       height: 100%;
@@ -1177,7 +1175,7 @@ export default {
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      
+
       .child-flow-inline-header {
         display: flex;
         align-items: center;
@@ -1190,21 +1188,21 @@ export default {
         user-select: none;
         transition: background 0.2s ease;
         flex-shrink: 0;
-        
+
         &:hover {
           background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
         }
-        
+
         &:active {
           background: linear-gradient(135deg, #4e5bc6 0%, #5e3a7e 100%);
         }
-        
+
         .child-flow-inline-title {
           font-size: 14px;
           font-weight: 600;
           color: white;
         }
-        
+
         .child-flow-close {
           cursor: pointer;
           width: 20px;
@@ -1215,37 +1213,37 @@ export default {
           border-radius: 50%;
           background: rgba(255, 255, 255, 0.2);
           transition: all 0.2s;
-          
+
           &:hover {
             background: rgba(255, 255, 255, 0.3);
             transform: scale(1.1);
           }
-          
+
           i {
             font-size: 12px;
             color: white;
           }
         }
       }
-      
+
       .child-flow-inline-content {
         flex: 1;
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        
+
         .child-flow-inline-panel {
           width: 100%;
           flex: 1;
           display: flex;
           flex-direction: column;
-          
+
           .logic-flow {
             width: 100%;
             flex: 1;
             display: flex;
             flex-direction: column;
-            
+
             .logic-flow-desc {
               width: 100%;
               height: 40px;
@@ -1255,12 +1253,12 @@ export default {
               background-color: #fff;
               border-bottom: 1px solid #e0e0e0;
               flex-shrink: 0;
-              
+
               .flow-desc-l {
                 display: flex;
                 align-items: center;
                 justify-content: flex-start;
-                
+
                 .flow-desc-i {
                   cursor: pointer;
                   flex-shrink: 0;
@@ -1269,23 +1267,23 @@ export default {
                   align-items: center;
                   justify-content: center;
                   padding: 0 12px;
-                  
+
                   img {
                     flex-shrink: 0;
                     width: 16px;
                     height: 16px;
                   }
-                  
+
                   .flow-desc-i-r {
                     margin-left: 6px;
                     display: flex;
                     align-items: center;
-                    
+
                     span {
                       font-size: 11px;
                       color: #666;
                     }
-                    
+
                     &.active {
                       span {
                         color: #666;
@@ -1293,7 +1291,7 @@ export default {
                     }
                   }
                 }
-                
+
                 .flow-desc-i-l {
                   flex-shrink: 0;
                   width: 1px;
@@ -1302,17 +1300,17 @@ export default {
                 }
               }
             }
-            
+
             .logic-flow-main {
               width: 100%;
               flex: 1;
               position: relative;
               outline: none;
-              
+
               .logic-flow-m {
                 width: 100%;
                 height: 100%;
-                
+
                 .logic-flow {
                   width: 100%;
                   height: 100%;
@@ -1324,7 +1322,7 @@ export default {
       }
     }
   }
-  
+
   @keyframes slideInRight {
     from {
       opacity: 0;
@@ -1335,7 +1333,7 @@ export default {
       transform: translateX(0);
     }
   }
-  
+
   @keyframes slideIn {
     from {
       opacity: 0;

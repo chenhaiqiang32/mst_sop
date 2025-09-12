@@ -15,26 +15,26 @@
 </template>
 
 <script>
-import SideBar from "./Sidebar.vue";
-import NavBar from "./Navbar.vue";
+import SideBar from './Sidebar.vue';
+import NavBar from './Navbar.vue';
 import { isWujie } from '@/utils/wujie';
 
 export default {
-  name: "rightPanel",
+  name: 'rightPanel',
   data() {
     return {
-      isWujie: isWujie(),
+      isWujie: isWujie()
     };
   },
   components: {
     SideBar,
-    NavBar,
+    NavBar
   },
   computed: {
     key() {
       return this.$route.path;
-    },
-  },
+    }
+  }
 };
 </script>
 

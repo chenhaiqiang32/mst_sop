@@ -99,6 +99,6 @@ export function isArray(arg) {
  * @returns {Boolean}
  */
 export function isPassword(str) {
-  const reg =  /^(?=.*[0-9].*)(?=.*[A-Z].*)(?=.*[a-z].*).{8,}$/
-  return  reg.test(str)
+  const reg = /^(?=.*[0-9].*)(?=.*[A-Z].*)(?=.*[a-z].*).{8,}$/
+  return reg.test(str)
 }

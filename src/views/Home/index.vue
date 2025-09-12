@@ -7,13 +7,13 @@
 </template>
 
 <script>
-import { NavBar, SideBar, RightPanel } from "@/views/Layout/components";
-import unpublishedVue from "../Files/components/unpublished.vue";
+import { NavBar, SideBar, RightPanel } from '@/views/Layout/components';
+import unpublishedVue from '../Files/components/unpublished.vue';
 export default {
-  name: "HomeViews",
+  name: 'HomeViews',
   components: {
     NavBar,
-    unpublishedVue,
+    unpublishedVue
   },
   data() {
     return {};
@@ -22,7 +22,7 @@ export default {
   created() {},
   mounted() {},
   methods: {},
-  beforeDestroy() {},
+  beforeDestroy() {}
 };
 </script>
 

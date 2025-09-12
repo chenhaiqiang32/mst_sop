@@ -16,17 +16,17 @@
 </template>
 
 <script>
-import { Loading, MessageBox } from "element-ui";
-import { LoginApi } from "@/api/login";
+import { Loading, MessageBox } from 'element-ui';
+import { LoginApi } from '@/api/login';
 import {
   setRefreshToken,
   setToken,
   setTokenHead,
-  setUserInfo,
-} from "@/utils/auth";
-import LoginBanner from "./component/banner.vue";
-import LoginForm from "./component/login-form.vue";
-import {isWujie} from "@/utils/wujie";
+  setUserInfo
+} from '@/utils/auth';
+import LoginBanner from './component/banner.vue';
+import LoginForm from './component/login-form.vue';
+import { isWujie } from '@/utils/wujie';
 
 export default {
   data() {
@@ -34,7 +34,7 @@ export default {
   },
   components: {
     LoginBanner,
-    LoginForm,
+    LoginForm
   },
   watch: {
     // 监听$route的变化
@@ -45,7 +45,7 @@ export default {
       // const newQueryParam = to.query.example;
       // // 执行相关的操作，比如更新数据
       // this.loginToSOP();
-    },
+    }
   },
   methods: {
     // 根据页面query请求登录接口
@@ -99,7 +99,7 @@ export default {
         name: 'login'
       })
     }
-  },
+  }
 };
 </script>
 

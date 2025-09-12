@@ -102,24 +102,24 @@
 </template>
 
 <script>
-import { removeToken, setUserInfo } from "@/utils/auth";
-import { getUserInfo, getArLoginQrCode, logout } from "@/api/login";
-import { getQuickList, getApplicationCode } from "@/api/user";
-import vueQr from "vue-qr";
+import { removeToken, setUserInfo } from '@/utils/auth';
+import { getUserInfo, getArLoginQrCode, logout } from '@/api/login';
+import { getQuickList, getApplicationCode } from '@/api/user';
+import vueQr from 'vue-qr';
 
 export default {
-  name: "NavBarView",
+  name: 'NavBarView',
   data() {
     return {
       userInfo: {},
       windowLog: false,
-      qrCodeValue: "",
+      qrCodeValue: '',
       quickEnters: [],
-      locale: "zh-CN",
+      locale: 'zh-CN'
     };
   },
   components: {
-    vueQr,
+    vueQr
   },
   methods: {
     openModal: async function () {
@@ -131,22 +131,22 @@ export default {
     },
     changeMenuStatus: function () {
       this.$store.commit(
-        "sidebar/SET_MENUSTATUS",
+        'sidebar/SET_MENUSTATUS',
         !this.$store.getters.menuStatus
       );
     },
     dropdownCommand: function (command) {
       const that = this;
-      if (command == "exit") {
-        this.$confirm(this.$t("m.m272"), this.$t("m.m30"), {
-          confirmButtonText: this.$t("m.m260"),
-          cancelButtonText: this.$t("m.m129"),
-          type: "warning",
+      if (command == 'exit') {
+        this.$confirm(this.$t('m.m272'), this.$t('m.m30'), {
+          confirmButtonText: this.$t('m.m260'),
+          cancelButtonText: this.$t('m.m129'),
+          type: 'warning'
         })
           .then(async () => {
             removeToken();
             that.$router.push({
-              name: "Login",
+              name: 'Login'
             });
           })
           .catch(() => {});
@@ -164,12 +164,12 @@ export default {
     },
     handleSkip: async function (data) {
       if (data.isOwnApp === 0) {
-        window.open(data.entryUri, "_blank");
+        window.open(data.entryUri, '_blank');
       } else {
         const res = await getApplicationCode({
           client_id: data.appId,
           redirect_uri: data.entryUri,
-          scope: "snsapi_base",
+          scope: 'snsapi_base'
         });
         if (res.code !== 200 && res.code !== 401) {
           if (res.code === 20408) {
@@ -178,7 +178,7 @@ export default {
           this.$message.error(res.msg);
           return false;
         }
-        window.open(`${data.entryUri}?code=${res.data.code}`, "_blank");
+        window.open(`${data.entryUri}?code=${res.data.code}`, '_blank');
         return true;
       }
       return false;
@@ -189,11 +189,11 @@ export default {
         this.userInfo = res.data;
         setUserInfo(res.data);
       }
-    },
+    }
   },
   mounted() {
     this.getInfo();
-  },
+  }
 };
 </script>
 

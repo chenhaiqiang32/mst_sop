@@ -72,11 +72,11 @@
 </template>
 
 <script>
-import { ObjectTrans } from "@/utils";
-import { COSUpload } from "@/utils/upload";
-import { uploadFileMinio } from "@/api/user";
+import { ObjectTrans } from '@/utils';
+import { COSUpload } from '@/utils/upload';
+import { uploadFileMinio } from '@/api/user';
 export default {
-  props: ["propsParams"],
+  props: ['propsParams'],
   data() {
     return {
       iconLoading: false,
@@ -86,15 +86,15 @@ export default {
           {
             required: true,
             // message: '请输入流程名称'
-            message: this.$t("m.m51"),
-          },
-        ],
+            message: this.$t('m.m51')
+          }
+        ]
       },
       executorList: [],
       keywordsList: [],
       executorProps: {
-        expandTrigger: "",
-      },
+        expandTrigger: ''
+      }
     };
   },
   created() {
@@ -104,8 +104,8 @@ export default {
     handleFormatData: function () {
       const flowFrom = ObjectTrans(this.propsParams);
       this.flowFrom = flowFrom;
-      this.$set(this.flowFrom, "globalVideo", flowFrom.globalVideo.toString());
-      this.$set(this.flowFrom, "gpsRequire", flowFrom.gpsRequire.toString());
+      this.$set(this.flowFrom, 'globalVideo', flowFrom.globalVideo.toString());
+      this.$set(this.flowFrom, 'gpsRequire', flowFrom.gpsRequire.toString());
     },
     handleUpload: async function (uploadData) {
       if (this.$store.getters.common.projectVersions == 1) {
@@ -119,27 +119,27 @@ export default {
       this.iconLoading = true;
       const file = uploadData.file;
       const isImg =
-        file.type === "image/bmp" ||
-        file.type === "image/png" ||
-        file.type === "image/jpeg" ||
-        file.type === "image/gif";
+        file.type === 'image/bmp' ||
+        file.type === 'image/png' ||
+        file.type === 'image/jpeg' ||
+        file.type === 'image/gif';
       if (!isImg) {
         this.iconLoading = false;
-        this.$message.warning(this.$t("m.m52"));
+        this.$message.warning(this.$t('m.m52'));
         uploadData.onError();
         return;
       }
       const userInfo = this.$store.getters.user.userInfo;
       const path = `/${userInfo.companyId}/sop/${this.flowFrom.sopId}/${file.name}`;
-      const res = await that.$store.dispatch("user/getCOSParams", {
+      const res = await that.$store.dispatch('user/getCOSParams', {
         isTmp: 0,
         name: file.name,
         path,
-        size: file.size,
+        size: file.size
       });
       if (res.code == 200) {
           if (!res.data.region) {
-            that.handlePrivateUpload(uploadData, res.data.sessionToken,res.data.basicPath);
+            that.handlePrivateUpload(uploadData, res.data.sessionToken, res.data.basicPath);
             return;
           }
         const cosRes = await COSUpload(
@@ -148,7 +148,7 @@ export default {
           `${res.data.basicPath}sop/${this.flowFrom.sopId}/${file.name}`
         );
         if (cosRes.statusCode == 200) {
-          this.$set(this.flowFrom, "iconUrl", "https://" + cosRes.Location);
+          this.$set(this.flowFrom, 'iconUrl', 'https://' + cosRes.Location);
         } else {
           uploadData.onError();
           this.iconLoading = false;
@@ -161,29 +161,29 @@ export default {
       }
       this.iconLoading = false;
     },
-    handlePrivateUpload: async function (uploadData,token,basicPath) {
+    handlePrivateUpload: async function (uploadData, token, basicPath) {
       const that = this;
       this.iconLoading = true;
       const file = uploadData.file;
       const isImg =
-        file.type === "image/bmp" ||
-        file.type === "image/png" ||
-        file.type === "image/jpeg" ||
-        file.type === "image/gif";
+        file.type === 'image/bmp' ||
+        file.type === 'image/png' ||
+        file.type === 'image/jpeg' ||
+        file.type === 'image/gif';
       if (!isImg) {
         this.iconLoading = false;
-        this.$message.warning(this.$t("m.m52"));
+        this.$message.warning(this.$t('m.m52'));
         uploadData.onError();
         return;
       }
       const formData = new FormData();
-      formData.append("file", uploadData.file);
+      formData.append('file', uploadData.file);
       formData.append(
-        "path",
+        'path',
         `/${basicPath}/sop/${this.flowFrom.sopId}/${uploadData.file.name}`
       );
       const res = await uploadFileMinio(formData, {
-        token,
+        token
       });
       if (res.code != 200) {
         this.uploadLoadingVisible = false;
@@ -191,16 +191,16 @@ export default {
         uploadData.onError();
         return false;
       }
-      this.$set(this.flowFrom, "iconUrl", res.data.url);
+      this.$set(this.flowFrom, 'iconUrl', res.data.url);
       this.iconLoading = false;
     },
     handleSave: function () {
       if (!this.flowFrom.sopName) {
-        this.$message.error(this.$t("m.m51"));
+        this.$message.error(this.$t('m.m51'));
         return false;
       }
       this.$store
-        .dispatch("flow/updateFlow", {
+        .dispatch('flow/updateFlow', {
           id: this.flowFrom.sopId,
           dto: {
             sopName: this.flowFrom.sopName,
@@ -208,12 +208,12 @@ export default {
             iconUrl: this.flowFrom.iconUrl,
             keyWords: this.flowFrom.keyWords,
             gpsRequire: this.flowFrom.gpsRequire,
-            globalVideo: this.flowFrom.globalVideo,
-          },
+            globalVideo: this.flowFrom.globalVideo
+          }
         })
         .then((res) => {
           if (res.code == 200) {
-            this.$emit("handleCloseEdit");
+            this.$emit('handleCloseEdit');
           } else {
             this.$message.error(res.msg);
           }
@@ -221,8 +221,8 @@ export default {
         .catch((err) => {
           console.log(err);
         });
-    },
-  },
+    }
+  }
 };
 </script>
 

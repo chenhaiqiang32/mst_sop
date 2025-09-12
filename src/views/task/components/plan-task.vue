@@ -125,11 +125,11 @@
   </div>
 </template>
 <script>
-import { downloadFile, objToArrForKey } from "@/utils";
-import moment from "moment";
-import { getToken } from "@/utils/auth";
+import { downloadFile, objToArrForKey } from '@/utils';
+import moment from 'moment';
+import { getToken } from '@/utils/auth';
 export default {
-  name: "myTaskRecord",
+  name: 'myTaskRecord',
   components: {},
   data() {
     return {
@@ -137,16 +137,16 @@ export default {
       searchOptions: {
         pageNum: 1,
         pageSize: 20,
-        taskName: "",
-        sopName: "",
-        taskExecutorName: "",
-        rangeDate: "",
+        taskName: '',
+        sopName: '',
+        taskExecutorName: '',
+        rangeDate: ''
       },
       taskStatusList: [],
       taskRecordListData: {
         data: [],
-        total: 0,
-      },
+        total: 0
+      }
     };
   },
   computed: {},
@@ -159,7 +159,7 @@ export default {
     },
 
     handelSearchTask: function () {
-      this.$set(this.searchOptions, "pageNum", 1);
+      this.$set(this.searchOptions, 'pageNum', 1);
       this.handleGetTaskList();
     },
     handleGetTaskList: async function () {
@@ -172,14 +172,14 @@ export default {
         startDate = this.searchOptions.rangeDate[0];
         endDate = this.searchOptions.rangeDate[1];
       }
-      const res = await this.$store.dispatch("task/getMyPlanTask", {
+      const res = await this.$store.dispatch('task/getMyPlanTask', {
         pageNum: this.searchOptions.pageNum,
         pageSize: this.searchOptions.pageSize,
         taskName: this.searchOptions.taskName,
         sopName: this.searchOptions.sopName,
         taskExecutorName: this.searchOptions.taskExecutorName,
         startDate,
-        endDate,
+        endDate
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
@@ -188,12 +188,12 @@ export default {
       this.taskRecordListData = res.data;
     },
     handleSizeChange: function (pageSize) {
-      this.$set(this.searchOptions, "pageNum", 1);
-      this.$set(this.searchOptions, "pageSize", pageSize);
+      this.$set(this.searchOptions, 'pageNum', 1);
+      this.$set(this.searchOptions, 'pageSize', pageSize);
       this.handleGetTaskList();
     },
     handleCurrentChange: function (pageNum) {
-      this.$set(this.searchOptions, "pageNum", pageNum);
+      this.$set(this.searchOptions, 'pageNum', pageNum);
       this.handleGetTaskList();
     },
     handleSelectionChange: function (val) {
@@ -209,40 +209,40 @@ export default {
         startDate = this.searchOptions.rangeDate[0];
         endDate = this.searchOptions.rangeDate[1];
       }
-      const res = await this.$store.dispatch("task/exportPlanTask", {
+      const res = await this.$store.dispatch('task/exportPlanTask', {
         taskName: this.searchOptions.taskName,
         sopName: this.searchOptions.sopName,
         taskExecutorName: this.searchOptions.taskExecutorName,
         startDate,
-        endDate,
+        endDate
         // taskIds: objToArrForKey(this.multipleSelection, 'taskId')
       });
       downloadFile(
         res,
-        `${this.$t("m.m457")}${moment(new Date()).format("YYYY-MM-DD")}.xlsx`
+        `${this.$t('m.m457')}${moment(new Date()).format('YYYY-MM-DD')}.xlsx`
       );
     },
     showExecStatusLabel: function (record) {
-      let label = "";
+      let label = '';
       switch (record.execStatus) {
         case -1:
           // label = '延期'
-          label = this.$t("m.m166");
+          label = this.$t('m.m166');
           break;
         case 0:
           // label = '正常'
-          label = this.$t("m.m167");
+          label = this.$t('m.m167');
           break;
         case 1:
           // label = '提前'
-          label = this.$t("m.m168");
+          label = this.$t('m.m168');
           break;
         default:
-          label = "";
+          label = '';
       }
       return label;
-    },
-  },
+    }
+  }
 };
 </script>
 <style lang="scss" scoped>

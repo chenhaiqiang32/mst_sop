@@ -115,51 +115,51 @@
   </div>
 </template>
 <script>
-import planItem from "./planItem.vue";
-import planAe from "./plan-ae.vue";
+import planItem from './planItem.vue';
+import planAe from './plan-ae.vue';
 export default {
-  name: "TaskPlan",
+  name: 'TaskPlan',
   components: {
     planItem,
-    planAe,
+    planAe
   },
   computed: {
     activeStatusList() {
       return [
         {
           // label: '全部',
-          label: this.$t("m.m69"),
-          value: "",
+          label: this.$t('m.m69'),
+          value: ''
         },
         {
           // label: '启用中',
-          label: this.$t("m.m70"),
-          value: "1",
+          label: this.$t('m.m70'),
+          value: '1'
         },
         {
           // label: '禁用中',
-          label: this.$t("m.m71"),
-          value: "0",
-        },
+          label: this.$t('m.m71'),
+          value: '0'
+        }
       ]
     }
   },
   data() {
     return {
       searchOptions: {
-        activeStatus: "",
+        activeStatus: '',
         pageNum: 1,
         pageSize: 9,
-        taskName: "",
-        rangeDate: [],
+        taskName: '',
+        rangeDate: []
       },
       planListData: {
         data: [],
-        total: 0,
+        total: 0
       },
       // 计划维护
       drawerVisible: false,
-      planAePropParams: {},
+      planAePropParams: {}
     };
   },
   mounted() {
@@ -167,7 +167,7 @@ export default {
   },
   methods: {
     handelSearchTaskPlan: function () {
-      this.$set(this.searchOptions, "pageNum", 1);
+      this.$set(this.searchOptions, 'pageNum', 1);
       this.handleGetTaskPlanList();
     },
     handleGetTaskPlanList: async function () {
@@ -181,13 +181,13 @@ export default {
         startDate = this.searchOptions.rangeDate[0];
         endDate = this.searchOptions.rangeDate[1];
       }
-      const res = await this.$store.dispatch("task/getTaskPlanList", {
+      const res = await this.$store.dispatch('task/getTaskPlanList', {
         activeStatus: this.searchOptions.activeStatus,
         pageNum: this.searchOptions.pageNum,
         pageSize: this.searchOptions.pageSize,
         taskName: this.searchOptions.taskName,
         startDate,
-        endDate,
+        endDate
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
@@ -196,7 +196,7 @@ export default {
       this.planListData = res.data;
     },
     handleCurrentChange: function (pageNum) {
-      this.$set(this.searchOptions, "pageNum", pageNum);
+      this.$set(this.searchOptions, 'pageNum', pageNum);
       this.handleGetTaskPlanList();
     },
     // 新增任务计划
@@ -211,7 +211,7 @@ export default {
     handlePlanItemAe: function (record) {
       this.drawerVisible = true;
       this.planAePropParams = {
-        planId: record.planId,
+        planId: record.planId
       };
     },
     // 任务计划Drawer关闭
@@ -222,9 +222,9 @@ export default {
     },
     handleUpload: async function (uploadData) {
       const newFormData = new FormData();
-      newFormData.append("file", uploadData.file);
+      newFormData.append('file', uploadData.file);
       this.$store
-        .dispatch("task/importTaskPlan", newFormData)
+        .dispatch('task/importTaskPlan', newFormData)
         .then((res) => {
           if (res.code == 200) {
             this.$message.success(res.data);
@@ -241,9 +241,9 @@ export default {
       this.$message.error(err);
     },
     handleDownloadTemplate: function () {
-      window.open(this.$store.getters.common.taskPlanTemplateUrl, "_blank");
-    },
-  },
+      window.open(this.$store.getters.common.taskPlanTemplateUrl, '_blank');
+    }
+  }
 };
 </script>
 <style lang="scss" scoped>

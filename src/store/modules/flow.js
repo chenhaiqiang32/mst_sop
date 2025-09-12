@@ -1,4 +1,4 @@
-import Vue from "vue";
+import Vue from 'vue';
 import {
   addFlow,
   getFlowList,
@@ -32,18 +32,18 @@ import {
   sopAiGenerate,
   getAiGenerateSop,
   sopAiTextGenerate,
-  importLocalMapData,
-} from "@/api/flow";
-import { param } from "@/utils";
+  importLocalMapData
+} from '@/api/flow';
+import { param } from '@/utils';
 const state = {
-  flowData: sessionStorage.getItem("flowData")
-    ? JSON.parse(sessionStorage.getItem("flowData"))
+  flowData: sessionStorage.getItem('flowData')
+    ? JSON.parse(sessionStorage.getItem('flowData'))
     : {
-      sopName: "",
+      sopName: '',
       templateContent: {
         nodes: [],
-        edges: [],
-      },
+        edges: []
+      }
     },
   activeElement: null,
   // 表单数据
@@ -57,11 +57,11 @@ const state = {
   // 眼镜端实时切换显示
   transformMiniScreen: false,
   // 内容字体大小集合
-  contentFontSizeList: [],
+  contentFontSizeList: []
 };
 const mutations = {
   SET_FLOWDATA: function (state, flowData) {
-    sessionStorage.setItem("flowData", JSON.stringify(flowData));
+    sessionStorage.setItem('flowData', JSON.stringify(flowData));
     state.flowData = flowData;
   },
   SET_ACTIVEELEMENT: function (state, activeElement) {
@@ -84,7 +84,7 @@ const mutations = {
   },
   SET_CONTENTFONTSIZELIST: function (state, contentFontSizeList) {
     state.contentFontSizeList = contentFontSizeList;
-  },
+  }
 };
 const actions = {
   addFlow({ commit }, params) {
@@ -354,242 +354,242 @@ const actions = {
   getFlowMenuList({ commit }, params) {
     const list = [
       {
-        id: "start_template",
-        type: "start",
+        id: 'start_template',
+        type: 'start',
         // name: '开始',
-        name: Vue.prototype.$il8n.t("m.m176"),
-        ico: require("@/assets/flow/node/icon_start.png"),
+        name: Vue.prototype.$il8n.t('m.m176'),
+        ico: require('@/assets/flow/node/icon_start.png'),
         groupType: 1,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "end_template",
-        type: "end",
+        id: 'end_template',
+        type: 'end',
         // name: '结束',
-        name: Vue.prototype.$il8n.t("m.m177"),
-        ico: require("@/assets/flow/node/icon_end.png"),
+        name: Vue.prototype.$il8n.t('m.m177'),
+        ico: require('@/assets/flow/node/icon_end.png'),
         groupType: 1,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "warning_template",
-        type: "warning",
+        id: 'warning_template',
+        type: 'warning',
         // name: '告警',
-        name: Vue.prototype.$il8n.t("m.m179"),
-        ico: require("@/assets/flow/node/icon_warning.png"),
+        name: Vue.prototype.$il8n.t('m.m179'),
+        ico: require('@/assets/flow/node/icon_warning.png'),
         groupType: 2,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "alert_template",
-        type: "alert",
+        id: 'alert_template',
+        type: 'alert',
         // name: '提示',
-        name: Vue.prototype.$il8n.t("m.m180"),
-        ico: require("@/assets/flow/node/icon_alert.png"),
+        name: Vue.prototype.$il8n.t('m.m180'),
+        ico: require('@/assets/flow/node/icon_alert.png'),
         groupType: 2,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "message_template",
-        type: "message",
+        id: 'message_template',
+        type: 'message',
         // name: '消息',
-        name: Vue.prototype.$il8n.t("m.m181"),
-        ico: require("@/assets/flow/node/icon_message.png"),
+        name: Vue.prototype.$il8n.t('m.m181'),
+        ico: require('@/assets/flow/node/icon_message.png'),
         groupType: 2,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "content_template",
-        type: "content",
+        id: 'content_template',
+        type: 'content',
         // name: '内容',
-        name: Vue.prototype.$il8n.t("m.m182"),
-        ico: require("@/assets/flow/node/icon_content.png"),
+        name: Vue.prototype.$il8n.t('m.m182'),
+        ico: require('@/assets/flow/node/icon_content.png'),
         groupType: 2,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "multimedia_template",
-        type: "multimedia",
+        id: 'multimedia_template',
+        type: 'multimedia',
         // name: '多媒体',
-        name: Vue.prototype.$il8n.t("m.m183"),
-        ico: require("@/assets/flow/node/icon_multimedia.png"),
+        name: Vue.prototype.$il8n.t('m.m183'),
+        ico: require('@/assets/flow/node/icon_multimedia.png'),
         groupType: 2,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "picture_template",
-        type: "picture",
+        id: 'picture_template',
+        type: 'picture',
         // name: '图片',
-        name: Vue.prototype.$il8n.t("m.m184"),
-        ico: require("@/assets/flow/node/icon_picture.png"),
+        name: Vue.prototype.$il8n.t('m.m184'),
+        ico: require('@/assets/flow/node/icon_picture.png'),
         groupType: 2,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "videotape_template",
-        type: "videotape",
+        id: 'videotape_template',
+        type: 'videotape',
         // name: '视频',
-        name: Vue.prototype.$il8n.t("m.m185"),
-        ico: require("@/assets/flow/node/icon_videotape.png"),
+        name: Vue.prototype.$il8n.t('m.m185'),
+        ico: require('@/assets/flow/node/icon_videotape.png'),
         groupType: 2,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "content_multimedia_template",
-        type: "content_multimedia",
+        id: 'content_multimedia_template',
+        type: 'content_multimedia',
         // name: '内容+多媒体',
-        name: Vue.prototype.$il8n.t("m.m186"),
-        ico: require("@/assets/flow/node/icon_content_multimedia.png"),
+        name: Vue.prototype.$il8n.t('m.m186'),
+        ico: require('@/assets/flow/node/icon_content_multimedia.png'),
         groupType: 2,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "content_picture_template",
-        type: "content_picture",
+        id: 'content_picture_template',
+        type: 'content_picture',
         // name: '内容+图片',
-        name: Vue.prototype.$il8n.t("m.m187"),
-        ico: require("@/assets/flow/node/icon_content_picture.png"),
+        name: Vue.prototype.$il8n.t('m.m187'),
+        ico: require('@/assets/flow/node/icon_content_picture.png'),
         groupType: 2,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "content_video_template",
-        type: "content_video",
+        id: 'content_video_template',
+        type: 'content_video',
         // name: '内容+视频',
-        name: Vue.prototype.$il8n.t("m.m188"),
-        ico: require("@/assets/flow/node/icon_content_videotape.png"),
+        name: Vue.prototype.$il8n.t('m.m188'),
+        ico: require('@/assets/flow/node/icon_content_videotape.png'),
         groupType: 2,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "pdf_template",
-        type: "pdf",
-        name: "PDF",
-        ico: require("@/assets/flow/node/icon_pdf.png"),
+        id: 'pdf_template',
+        type: 'pdf',
+        name: 'PDF',
+        ico: require('@/assets/flow/node/icon_pdf.png'),
         groupType: 2,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "iot_template",
-        type: "iot",
-        name: Vue.prototype.$il8n.t("m.m312"),
-        ico: require("@/assets/flow/node/icon_iot.png"),
+        id: 'iot_template',
+        type: 'iot',
+        name: Vue.prototype.$il8n.t('m.m312'),
+        ico: require('@/assets/flow/node/icon_iot.png'),
         groupType: 2,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "implant_sop_template",
-        type: "implant_sop",
-        name: Vue.prototype.$il8n.t("m.m472"),
-        ico: require("@/assets/flow/node/icon_implant_sop.png"),
+        id: 'implant_sop_template',
+        type: 'implant_sop',
+        name: Vue.prototype.$il8n.t('m.m472'),
+        ico: require('@/assets/flow/node/icon_implant_sop.png'),
         groupType: 2,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "audio_template",
-        type: "audio",
+        id: 'audio_template',
+        type: 'audio',
         // name: '文本(语音)',
-        name: Vue.prototype.$il8n.t("m.m190"),
-        ico: require("@/assets/flow/node/icon_audio.png"),
+        name: Vue.prototype.$il8n.t('m.m190'),
+        ico: require('@/assets/flow/node/icon_audio.png'),
         groupType: 3,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "num_input_template",
-        type: "num_input",
+        id: 'num_input_template',
+        type: 'num_input',
         // name: '数字',
-        name: Vue.prototype.$il8n.t("m.m191"),
-        ico: require("@/assets/flow/node/icon_num_input.png"),
+        name: Vue.prototype.$il8n.t('m.m191'),
+        ico: require('@/assets/flow/node/icon_num_input.png'),
         groupType: 3,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "single_option_template",
-        type: "single_option",
+        id: 'single_option_template',
+        type: 'single_option',
         // name: '单选',
-        name: Vue.prototype.$il8n.t("m.m192"),
-        ico: require("@/assets/flow/node/icon_single_option.png"),
+        name: Vue.prototype.$il8n.t('m.m192'),
+        ico: require('@/assets/flow/node/icon_single_option.png'),
         groupType: 3,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "multi_option_template",
-        type: "multi_option",
+        id: 'multi_option_template',
+        type: 'multi_option',
         // name: '多选',
-        name: Vue.prototype.$il8n.t("m.m193"),
-        ico: require("@/assets/flow/node/icon_multi_option.png"),
+        name: Vue.prototype.$il8n.t('m.m193'),
+        ico: require('@/assets/flow/node/icon_multi_option.png'),
         groupType: 3,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "yes_or_no_template",
-        type: "yes_or_no",
+        id: 'yes_or_no_template',
+        type: 'yes_or_no',
         // name: '判断',
-        name: Vue.prototype.$il8n.t("m.m194"),
-        ico: require("@/assets/flow/node/icon_yes_or_no.png"),
+        name: Vue.prototype.$il8n.t('m.m194'),
+        ico: require('@/assets/flow/node/icon_yes_or_no.png'),
         groupType: 3,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
 
       {
-        id: "photo_template",
-        type: "photo",
+        id: 'photo_template',
+        type: 'photo',
         // name: '拍照',
-        name: Vue.prototype.$il8n.t("m.m195"),
-        ico: require("@/assets/flow/node/icon_photo.png"),
+        name: Vue.prototype.$il8n.t('m.m195'),
+        ico: require('@/assets/flow/node/icon_photo.png'),
         groupType: 3,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "video_template",
-        type: "video",
+        id: 'video_template',
+        type: 'video',
         // name: '录像',
-        name: Vue.prototype.$il8n.t("m.m196"),
-        ico: require("@/assets/flow/node/icon_video.png"),
+        name: Vue.prototype.$il8n.t('m.m196'),
+        ico: require('@/assets/flow/node/icon_video.png'),
         groupType: 3,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "location_report_template",
-        type: "location_report",
+        id: 'location_report_template',
+        type: 'location_report',
         // name: '位置上报',
-        name: Vue.prototype.$il8n.t("m.m197"),
-        ico: require("@/assets/flow/node/location_report.png"),
+        name: Vue.prototype.$il8n.t('m.m197'),
+        ico: require('@/assets/flow/node/location_report.png'),
         groupType: 3,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "location_map_template",
-        type: "location_map",
+        id: 'location_map_template',
+        type: 'location_map',
         // name: '位置映射',
-        name: Vue.prototype.$il8n.t("m.m444"),
-        ico: require("@/assets/flow/node/location_map.png"),
+        name: Vue.prototype.$il8n.t('m.m444'),
+        ico: require('@/assets/flow/node/location_map.png'),
         groupType: 3,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       // {
       //   id: "temperature_collect_template",
@@ -602,85 +602,85 @@ const actions = {
       //   style: {},
       // },
       {
-        id: "brand_recognition_template",
-        type: "brand_recognition",
+        id: 'brand_recognition_template',
+        type: 'brand_recognition',
         // name: '铭牌识别',
-        name: Vue.prototype.$il8n.t("m.m199"),
-        ico: require("@/assets/flow/node/icon_brand_recognition.png"),
+        name: Vue.prototype.$il8n.t('m.m199'),
+        ico: require('@/assets/flow/node/icon_brand_recognition.png'),
         groupType: 4,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "scan_code_template",
-        type: "scan_code",
-        name: Vue.prototype.$il8n.t("m.m337"),
-        ico: require("@/assets/flow/node/icon_scan_code.png"),
+        id: 'scan_code_template',
+        type: 'scan_code',
+        name: Vue.prototype.$il8n.t('m.m337'),
+        ico: require('@/assets/flow/node/icon_scan_code.png'),
         groupType: 4,
         // 自定义覆盖样式
-        style: {},
+        style: {}
       },
       {
-        id: "ar_recognition_template",
-        type: "ar_recognition",
-        name: Vue.prototype.$il8n.t("m.m338"),
-        ico: require("@/assets/flow/node/icon_ar_recognition.png"),
+        id: 'ar_recognition_template',
+        type: 'ar_recognition',
+        name: Vue.prototype.$il8n.t('m.m338'),
+        ico: require('@/assets/flow/node/icon_ar_recognition.png'),
         groupType: 4,
         // 自定义覆盖样式
-        style: {},
-      },
+        style: {}
+      }
     ];
     let res = null;
-    if (params.type == "all") {
+    if (params.type == 'all') {
       res = [
         {
-          id: "1",
-          type: "group",
+          id: '1',
+          type: 'group',
           // name: '通用组件',
-          name: Vue.prototype.$il8n.t("m.m175"),
-          ico: "",
+          name: Vue.prototype.$il8n.t('m.m175'),
+          ico: '',
           open: true,
           children: list.filter((item) => {
             return item.groupType == 1;
-          }),
+          })
         },
         {
-          id: "2",
-          type: "group",
+          id: '2',
+          type: 'group',
           // name: '展示组件',
-          name: Vue.prototype.$il8n.t("m.m178"),
-          ico: "",
+          name: Vue.prototype.$il8n.t('m.m178'),
+          ico: '',
           open: true,
           children: list.filter((item) => {
             return item.groupType == 2;
-          }),
+          })
         },
         {
-          id: "3",
-          type: "group",
+          id: '3',
+          type: 'group',
           // name: '输入组件',
-          name: Vue.prototype.$il8n.t("m.m189"),
-          ico: "",
+          name: Vue.prototype.$il8n.t('m.m189'),
+          ico: '',
           open: true,
           children: list.filter((item) => {
             return item.groupType == 3;
-          }),
+          })
         },
         {
-          id: "4",
-          type: "group",
+          id: '4',
+          type: 'group',
           // name: 'AI组件',
-          name: Vue.prototype.$il8n.t("m.m198"),
-          ico: "",
+          name: Vue.prototype.$il8n.t('m.m198'),
+          ico: '',
           open: true,
           children: list.filter((item) => {
             return item.groupType == 4;
-          }),
-        },
+          })
+        }
       ];
-    } else if (params.type == "transform") {
+    } else if (params.type == 'transform') {
       const fList = list.filter((item) => {
-        return item.id != "start_template" && item.id != "end_template";
+        return item.id != 'start_template' && item.id != 'end_template';
       });
       if (!params.condition) {
         res = fList.filter((item) => {
@@ -797,11 +797,11 @@ const actions = {
           reject(error);
         });
     });
-  },
+  }
 };
 export default {
   namespaced: true,
   state,
   mutations,
-  actions,
+  actions
 };

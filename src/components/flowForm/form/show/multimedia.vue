@@ -76,7 +76,7 @@ export default {
     return {
       viewProps: this.$store.getters.flow.flowFormData,
       tabActive: 1,
-      uploadLoadingVisible: false,
+      uploadLoadingVisible: false
     };
   },
   watch: {
@@ -84,19 +84,19 @@ export default {
       handler(val) {
         this.viewProps = val;
       },
-      deep: true,
+      deep: true
     },
     viewProps: {
       handler(val) {
         this.$store.getters.flow.flowFormData = val;
       },
-      deep: true,
-    },
+      deep: true
+    }
   },
   components: {
     TabMain,
     DynamicInstruction,
-    AttachmentMain,
+    AttachmentMain
   },
   mounted() { },
   methods: {

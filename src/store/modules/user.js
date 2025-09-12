@@ -5,25 +5,25 @@ import {
   getCOSParams,
   uploadFileMinio,
   companySetMeal,
-  getPlatformInfo,
-} from "@/api/user";
+  getPlatformInfo
+} from '@/api/user';
 
 const state = {
-  userInfo: localStorage.getItem("userInfo")
-    ? JSON.parse(localStorage.getItem("userInfo"))
+  userInfo: localStorage.getItem('userInfo')
+    ? JSON.parse(localStorage.getItem('userInfo'))
     : {},
-  aiPermission: localStorage.getItem("aiPermission")
-    ? JSON.parse(localStorage.getItem("aiPermission"))
+  aiPermission: localStorage.getItem('aiPermission')
+    ? JSON.parse(localStorage.getItem('aiPermission'))
     : {},
-  companyMeal: localStorage.getItem("companyMeal")
-    ? JSON.parse(localStorage.getItem("companyMeal"))
-    : {},
+  companyMeal: localStorage.getItem('companyMeal')
+    ? JSON.parse(localStorage.getItem('companyMeal'))
+    : {}
 };
 
 const mutations = {
   SET_USERINFO: (state, userInfo) => {
     state.userInfo = userInfo;
-  },
+  }
 };
 
 const actions = {
@@ -103,12 +103,12 @@ const actions = {
           reject(err);
         });
     });
-  },
+  }
 };
 
 export default {
   namespaced: true,
   state,
   mutations,
-  actions,
+  actions
 };

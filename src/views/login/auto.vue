@@ -3,9 +3,9 @@
 </template>
 
 <script>
-import { MessageBox } from "element-ui";
-import { getTokenByCode } from "@/api/login";
-import { setRefreshToken, setToken, setTokenHead } from "@/utils/auth";
+import { MessageBox } from 'element-ui';
+import { getTokenByCode } from '@/api/login';
+import { setRefreshToken, setToken, setTokenHead } from '@/utils/auth';
 
 export default {
   data() {
@@ -17,13 +17,13 @@ export default {
       if (this.$route.query.code) {
         // 获取access_token
         const res = await getTokenByCode({
-          code: that.$route.query.code,
+          code: that.$route.query.code
         });
         if (res.code !== 200 && res.code !== 401) {
-          MessageBox.confirm(res.msg, that.$t("m.m468"), {
-            confirmButtonText: that.$t("m.m468"),
-            cancelButtonText: that.$t("m.m57"),
-            type: "error",
+          MessageBox.confirm(res.msg, that.$t('m.m468'), {
+            confirmButtonText: that.$t('m.m468'),
+            cancelButtonText: that.$t('m.m57'),
+            type: 'error'
           })
             .then(() => {
               window.location.reload();
@@ -36,15 +36,15 @@ export default {
           setToken(res.data.token);
           setRefreshToken(res.data.refreshToken);
           that.$router.push({
-            name: "Home",
+            name: 'Home'
           });
         }
       }
-    },
+    }
   },
   mounted() {
     this.handleInitLogin();
-  },
+  }
 };
 </script>
 

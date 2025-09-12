@@ -6,7 +6,7 @@
 <script>
 import { getQueryObject } from '@/utils/index';
 import { setToken, setTokenHead, getToken, setUserInfo } from '@/utils/auth';
-import { isWujie } from "@/utils/wujie";
+import { isWujie } from '@/utils/wujie';
 export default {
   data() {
     return {};

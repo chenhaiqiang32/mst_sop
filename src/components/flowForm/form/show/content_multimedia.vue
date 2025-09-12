@@ -94,40 +94,40 @@
 </template>
 
 <script>
-import TabMain from "../common/tab.vue";
-import DynamicInstruction from "../common/dynamic_instruction.vue";
-import AttachmentMain from "../common/attachment.vue";
-import { ObjectTrans, checkHasWholeAngle } from "@/utils";
-import { COSUpload } from "@/utils/upload";
-import { uploadFileMinio } from "@/api/user";
+import TabMain from '../common/tab.vue';
+import DynamicInstruction from '../common/dynamic_instruction.vue';
+import AttachmentMain from '../common/attachment.vue';
+import { ObjectTrans, checkHasWholeAngle } from '@/utils';
+import { COSUpload } from '@/utils/upload';
+import { uploadFileMinio } from '@/api/user';
 export default {
-  name: "multiFormView",
-  props: ["lf"],
+  name: 'multiFormView',
+  props: ['lf'],
   data() {
     return {
       viewProps: this.$store.getters.flow.flowFormData,
       tabActive: 1,
-      uploadLoadingVisible: false,
+      uploadLoadingVisible: false
     };
   },
   watch: {
-    "$store.getters.flow.flowFormData": {
+    '$store.getters.flow.flowFormData': {
       handler(val) {
         this.viewProps = val;
       },
-      deep: true,
+      deep: true
     },
     viewProps: {
       handler(val) {
         this.$store.getters.flow.flowFormData = val;
       },
-      deep: true,
-    },
+      deep: true
+    }
   },
   components: {
     TabMain,
     DynamicInstruction,
-    AttachmentMain,
+    AttachmentMain
   },
   mounted() { },
   methods: {

@@ -16,13 +16,13 @@ export default function registerImplantSop(lf) {
             return h(registerImplant, {
               props: {
                 ...properties,
-                id: model.id,
+                id: model.id
               },
               on: {
-                "select-button": (type) => {
-                  console.log("select-button", type);
-                },
-              },
+                'select-button': (type) => {
+                  console.log('select-button', type);
+                }
+              }
             });
           }
         })

@@ -97,21 +97,21 @@ import {
   objToArrForKey,
   findChildrenById,
   findNodeById,
-  findByKeyNodePath,
-} from "@/utils";
-import { NavBar, SideBar, RightPanel } from "@/views/Layout/components";
-import unpublishedVue from "@/views/Files/components/unpublished.vue";
-import publishedVue from "@/views/Files/components/published.vue";
-import folderMenuDropdown from "@/components/folderDropdown/dropdown.vue";
-import aeFolderFormVue from "@/views/Files/components/AeFolder.vue";
+  findByKeyNodePath
+} from '@/utils';
+import { NavBar, SideBar, RightPanel } from '@/views/Layout/components';
+import unpublishedVue from '@/views/Files/components/unpublished.vue';
+import publishedVue from '@/views/Files/components/published.vue';
+import folderMenuDropdown from '@/components/folderDropdown/dropdown.vue';
+import aeFolderFormVue from '@/views/Files/components/AeFolder.vue';
 export default {
-  name: "FilesMain",
+  name: 'FilesMain',
   components: {
     NavBar,
     unpublishedVue,
     publishedVue,
     folderMenuDropdown,
-    aeFolderFormVue,
+    aeFolderFormVue
   },
   props: [],
   data() {
@@ -119,19 +119,19 @@ export default {
       defaultProps: {},
       filesTreeData: [
         {
-          dirName: this.$t("m.sideBar.d2"),
-          dirId: "published",
-          icon: "",
+          dirName: this.$t('m.sideBar.d2'),
+          dirId: 'published',
+          icon: '',
           disDrag: true,
-          children: [],
-        },
+          children: []
+        }
       ],
       propsParams: null,
       currentNode: null,
       publishedPaths: null,
       // new folder
       folderVisible: false,
-      folderFormTitle: null,
+      folderFormTitle: null
     };
   },
   created() {},
@@ -148,7 +148,7 @@ export default {
       const levelLength = 1.2;
       if (node.level > 1) {
         return treeLabel.length > allLength - levelLength * node.level
-          ? treeLabel.substring(0, allLength - levelLength * node.level) + "..."
+          ? treeLabel.substring(0, allLength - levelLength * node.level) + '...'
           : treeLabel;
       }
       return treeLabel;
@@ -160,13 +160,13 @@ export default {
       });
     },
     handleLoadTreeData: async function () {
-      const res = await this.$store.dispatch("files/getDirTreeData");
+      const res = await this.$store.dispatch('files/getDirTreeData');
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
       }
       const filesTreeData = ObjectTrans(this.filesTreeData);
-      this.$set(filesTreeData[0], "children", res.data);
+      this.$set(filesTreeData[0], 'children', res.data);
       this.filesTreeData = filesTreeData;
     },
     handleIsAllowDrag: function (node) {
@@ -178,8 +178,8 @@ export default {
     },
     handleCanDropIn: function (draggingNode, dropNode, dropType) {
       if (
-        dropNode.data.dirId != "unpublished" &&
-        dropNode.data.dirId != "published"
+        dropNode.data.dirId != 'unpublished' &&
+        dropNode.data.dirId != 'published'
       ) {
         return true;
       }
@@ -190,18 +190,18 @@ export default {
         return false;
       }
       let sortType;
-      if (dropType == "inner") {
+      if (dropType == 'inner') {
         sortType = 2;
-      } else if (dropType == "before") {
+      } else if (dropType == 'before') {
         sortType = 0;
-      } else if (dropType == "after") {
+      } else if (dropType == 'after') {
         sortType = 1;
       }
-      const res = await this.$store.dispatch("files/dropDirSort", {
+      const res = await this.$store.dispatch('files/dropDirSort', {
         srcDirId: draggingNode.data.dirId,
         targetDirId:
-          dropNode.data.dirId === "published" ? null : dropNode.data.dirId,
-        sortType,
+          dropNode.data.dirId === 'published' ? null : dropNode.data.dirId,
+        sortType
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
@@ -209,7 +209,7 @@ export default {
       this.handleUpdateTreeNodeData();
     },
     handleNodeClick: function (node) {
-      const path = findNodeById(node.dirId, this.filesTreeData, "dirId", []);
+      const path = findNodeById(node.dirId, this.filesTreeData, 'dirId', []);
       this.$nextTick(() => {
         this.currentNode = ObjectTrans(node);
         this.publishedPaths = path;
@@ -217,31 +217,31 @@ export default {
     },
     // 文件夹菜单操作事项
     handleTreeFolderMenuSelect: function (command, data) {
-      if (command == "edit") {
+      if (command == 'edit') {
         this.handleEditFolder(data);
-      } else if (command == "delete") {
+      } else if (command == 'delete') {
         if (data.dirId == this.currentNode.dirId) {
           this.handleNodeClick(this.filesTreeData[0]);
         }
         this.handleUpdateTreeNodeData();
       } else if (
-        command == "up" ||
-        command == "down" ||
-        command == "top" ||
-        command == "bottom"
+        command == 'up' ||
+        command == 'down' ||
+        command == 'top' ||
+        command == 'bottom'
       ) {
         this.handleUpdateTreeNodeData();
       }
     },
     handleEditFolder: function (row) {
       console.log(row);
-      this.folderFormTitle = this.$t("m.m343");
+      this.folderFormTitle = this.$t('m.m343');
       this.propsParams = row;
       this.folderVisible = true;
     },
     // 新增文件夹
     handleAddFolder: function () {
-      this.folderFormTitle = this.$t("m.m342");
+      this.folderFormTitle = this.$t('m.m342');
       this.folderVisible = true;
     },
     // 关闭文件夹
@@ -256,12 +256,12 @@ export default {
       await this.handleLoadTreeData();
       this.$nextTick(() => {
         this.$refs.filesTree.setCurrentKey(this.currentNode.dirId);
-        if (this.currentNode.dirId != "unpublished") {
+        if (this.currentNode.dirId != 'unpublished') {
           this.$refs.publishedRef.handleInitLoadSopAndFolderList();
         }
       });
-    },
-  },
+    }
+  }
 };
 </script>
 <style lang="scss" scoped>

@@ -212,17 +212,17 @@
                 <span>{{ $t("m.m330") }}</span>
               </div>
               <!-- 测试发布 -->
-              <!-- <div
+              <div
                 class="b_m_li btn_blue"
                 v-if="sopTestPublishBtnVisible"
                 @click="handleBMTestPublish"
               >
                 <span>{{ $t('m.m14') }}</span>
-              </div> -->
-              <!-- 正式发布 -->
+              </div>
+              <!-- 正式发布
               <div class="b_m_li btn_blue" v-if="sopPublishBtnVisible" @click="handleBMPublish">
                 <span>{{ $t("m.m15") }}</span>
-              </div>
+              </div> -->
               <!-- 复制流程 -->
               <div class="b_m_li btn_blue" v-if="sopCopyBtnVisible" @click="handleBMSopCopy">
                 <span>{{ $t("m.m16") }}</span>
@@ -285,27 +285,27 @@ import {
   ObjectTrans,
   objToArrForKey,
   sleep,
-  formatTYBTimestamp,
-} from "@/utils";
-import flowEdit from "@/views/flow/components/flowEdit.vue";
-import flowOperator from "@/views/flow/components/flowOperator.vue";
-import flowArPic from "@/views/flow/components/flowAr.vue";
-import flowPermission from "@/views/flow/components/flowPermission.vue";
-import flowMenuDropdown from "@/components/flowMenuDropdown/dropdown.vue";
-import flowPermissionMoveVue from "@/views/flow/components/flowPermissionMove.vue";
-import { setToken, setTokenHead, getToken, getUserInfo } from "@/utils/auth";
-import {getWujieWindow, isWujie, openWujieWindow} from "@/utils/wujie";
+  formatTYBTimestamp
+} from '@/utils';
+import flowEdit from '@/views/flow/components/flowEdit.vue';
+import flowOperator from '@/views/flow/components/flowOperator.vue';
+import flowArPic from '@/views/flow/components/flowAr.vue';
+import flowPermission from '@/views/flow/components/flowPermission.vue';
+import flowMenuDropdown from '@/components/flowMenuDropdown/dropdown.vue';
+import flowPermissionMoveVue from '@/views/flow/components/flowPermissionMove.vue';
+import { setToken, setTokenHead, getToken, getUserInfo } from '@/utils/auth';
+import { getWujieWindow, isWujie, openWujieWindow } from '@/utils/wujie';
 export default {
-  name: "unPublished",
+  name: 'unPublished',
   data() {
     return {
       tableSpin: false,
       flowSearchParams: {
         pageNum: 1,
         pageSize: 20,
-        condition: "",
+        condition: ''
       },
-      flowStatusActive: "0",
+      flowStatusActive: '0',
       flowListData: {},
       propsParams: null,
       editVisible: false,
@@ -317,7 +317,7 @@ export default {
       mouseActive: false,
       tableHeight: 0,
       tableCellMouseRow: null,
-      multipleSelection: [],
+      multipleSelection: []
     };
   },
   components: {
@@ -326,15 +326,15 @@ export default {
     flowArPic,
     flowPermission,
     flowMenuDropdown,
-    flowPermissionMoveVue,
+    flowPermissionMoveVue
   },
   computed: {
     flowStatusList() {
       return [
         {
-          label: this.$t("m.m7"),
-          value: "0",
-        },
+          label: this.$t('m.m7'),
+          value: '0'
+        }
         // 如果以后需要添加更多状态：
         // {
         //   label: this.$t("m.m8"),
@@ -458,7 +458,7 @@ export default {
         }
       }
       return false;
-    },
+    }
   },
   watch: {
     multipleSelection: {
@@ -467,16 +467,16 @@ export default {
           this.setTableHeight();
         });
       },
-      immediate: true,
-    },
+      immediate: true
+    }
   },
   created() { },
   async mounted() {
     // 监听窗口大小变化，动态调整 el-table 的高度
-    window.addEventListener("resize", this.setTableHeight);
+    window.addEventListener('resize', this.setTableHeight);
     await sleep(1000 * 1);
     const token = getToken();
-    console.log("unpublished", token);
+    console.log('unpublished', token);
     if (!token) {
       return;
     }
@@ -486,24 +486,24 @@ export default {
   methods: {
     showIcon: function (row) {
       if (row.businessType === 0 || row.businessType == 1) {
-        return require("@/assets/permission/dept.png");
+        return require('@/assets/permission/dept.png');
       } else {
         return !row.iconUrl
-          ? require("@/assets/image/layout/psn_default_icon.png")
+          ? require('@/assets/image/layout/psn_default_icon.png')
           : row.iconUrl;
       }
     },
     showPermissionUserLabel: function (row) {
       if (row.permissionType == -1) {
-        return `${row.relationName} ${this.$t("m.m22")}`;
+        return `${row.relationName} ${this.$t('m.m22')}`;
       } else if (row.permissionType === 0) {
-        return `${row.relationName} ${this.$t("m.m359")}`;
+        return `${row.relationName} ${this.$t('m.m359')}`;
       } else if (row.permissionType === 1) {
-        return `${row.relationName} ${this.$t("m.m360")}`;
+        return `${row.relationName} ${this.$t('m.m360')}`;
       } else if (row.permissionType === 2) {
-        return `${row.relationName} ${this.$t("m.m361")}`;
+        return `${row.relationName} ${this.$t('m.m361')}`;
       } else {
-        return "";
+        return '';
       }
     },
     setTableHeight() {
@@ -523,17 +523,17 @@ export default {
     },
     handleShowDateTime: function (date) {
       if (!date) {
-        return "-";
+        return '-';
       }
       return formatTYBTimestamp(
         Date.parse(date),
-        this.$t("m.m355"),
-        this.$t("m.m356"),
-        this.$t("m.m357")
+        this.$t('m.m355'),
+        this.$t('m.m356'),
+        this.$t('m.m357')
       );
     },
     handleSearchUnpublishFlowData: function () {
-      this.$set(this.flowSearchParams, "pageNum", 1);
+      this.$set(this.flowSearchParams, 'pageNum', 1);
       this.handleCheckFlowList();
     },
     handleInitLoadData: function () {
@@ -543,29 +543,29 @@ export default {
     handleCheckFlowList: async function () {
       this.tableSpin = true;
       const that = this;
-      const res = await this.$store.dispatch("flow/getFlowList", {
+      const res = await this.$store.dispatch('flow/getFlowList', {
         pageNum: this.flowSearchParams.pageNum,
         pageSize: this.flowSearchParams.pageSize,
-        menuType: "0",
+        menuType: '0',
         sopStatus: this.flowStatusActive,
         sopName: this.flowSearchParams.condition,
-        masterId: "",
+        masterId: ''
       });
       if (res.code == 200) {
-        this.$set(this.flowListData, "data", res.data.data);
-        this.$set(this.flowListData, "total", res.data.total);
+        this.$set(this.flowListData, 'data', res.data.data);
+        this.$set(this.flowListData, 'total', res.data.total);
       } else {
         this.$message.error(res.msg);
       }
       this.tableSpin = false;
     },
     handleSizeSopChange: function (pageSize) {
-      this.$set(this.flowSearchParams, "pageNum", 1);
-      this.$set(this.flowSearchParams, "pageSize", pageSize);
+      this.$set(this.flowSearchParams, 'pageNum', 1);
+      this.$set(this.flowSearchParams, 'pageSize', pageSize);
       this.handleCheckFlowList();
     },
     handleCurrentSopChange: function (pageNum) {
-      this.$set(this.flowSearchParams, "pageNum", pageNum);
+      this.$set(this.flowSearchParams, 'pageNum', pageNum);
       this.handleCheckFlowList();
     },
     // 未发布-选择流程状态
@@ -575,45 +575,45 @@ export default {
     },
     // 流程下拉进行
     handleDropdownSelect: function (command, data) {
-      if (command == "stars") {
+      if (command == 'stars') {
         this.handleCheckFlowList();
-      } else if (command == "cancelStars") {
+      } else if (command == 'cancelStars') {
         this.handleCheckFlowList();
-      } else if (command == "edit") {
+      } else if (command == 'edit') {
         this.handleSopEdit(data);
-      } else if (command == "permission") {
+      } else if (command == 'permission') {
         this.handleSharePermission(data);
-      } else if (command == "ar_pic") {
+      } else if (command == 'ar_pic') {
         this.handleArPic(command, data);
-      } else if (command == "test_publish") {
+      } else if (command == 'test_publish') {
         this.handleTestPublish(data);
-      } else if (command == "publish") {
+      } else if (command == 'publish') {
         this.handlePublish(data);
-      } else if (command == "del" || command == "destroy") {
+      } else if (command == 'del' || command == 'destroy') {
         this.handleCheckFlowList(data);
       }
     },
     handleSetCollect: async function (content) {
-      const res = await this.$store.dispatch("flow/updateCollect", {
-        sopId: content.sopId,
+      const res = await this.$store.dispatch('flow/updateCollect', {
+        sopId: content.sopId
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
       }
-      this.$message(this.$t("m.m36"));
+      this.$message(this.$t('m.m36'));
       this.handleInitLoadData();
     },
     // 取消星标
     handleCancelSetCollect: async function (content) {
-      const res = await this.$store.dispatch("flow/cancelCollect", {
-        sopId: content.sopId,
+      const res = await this.$store.dispatch('flow/cancelCollect', {
+        sopId: content.sopId
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
       }
-      this.$message(this.$t("m.m37"));
+      this.$message(this.$t('m.m37'));
       this.handleInitLoadData();
     },
     handleSopEdit: function (data) {
@@ -635,9 +635,9 @@ export default {
       this.handleInitLoadData();
     },
     handleSelectAllRow: function (eType) {
-      if (eType == "clear") {
+      if (eType == 'clear') {
         this.$refs.multipleTable.clearSelection();
-      } else if (eType == "all") {
+      } else if (eType == 'all') {
         this.$refs.multipleTable.toggleAllSelection();
       }
     },
@@ -648,7 +648,7 @@ export default {
       this.handleSopEdit(this.multipleSelection[0]);
     },
     handleBMSopArMarker: function () {
-      this.handleArPic("ar_pic", this.multipleSelection[0]);
+      this.handleArPic('ar_pic', this.multipleSelection[0]);
     },
     handleBMTestPublish: function () {
       this.handleTestPublish(this.multipleSelection[0]);
@@ -657,10 +657,10 @@ export default {
       this.handlePublish(this.multipleSelection[0]);
     },
     handleBMSopCopy: function () {
-      this.$confirm(this.$t("m.m29"), this.$t("m.m30"), {
-        confirmButtonText: this.$t("m.m260"),
-        cancelButtonText: this.$t("m.m129"),
-        type: "warning",
+      this.$confirm(this.$t('m.m29'), this.$t('m.m30'), {
+        confirmButtonText: this.$t('m.m260'),
+        cancelButtonText: this.$t('m.m129'),
+        type: 'warning'
       })
         .then(() => {
           this.handleCopyFlow(this.multipleSelection[0]);
@@ -669,11 +669,11 @@ export default {
     },
     // 复制流程
     handleCopyFlow: async function (content) {
-      const res = await this.$store.dispatch("flow/copyFlow", {
-        id: content.sopId,
+      const res = await this.$store.dispatch('flow/copyFlow', {
+        id: content.sopId
       });
       if (res.code == 200) {
-        this.$message(this.$t("m.m33"));
+        this.$message(this.$t('m.m33'));
         this.handleInitLoadData();
       } else {
         this.$message.error(res.msg);
@@ -684,23 +684,23 @@ export default {
       this.arPicVisible = true;
       this.propsParams = {
         command,
-        params: content,
+        params: content
       };
     },
     // 测试发布
     handleTestPublish: function (content) {
       this.operatorVisible = true;
       this.propsParams = {
-        type: "test",
-        params: content,
+        type: 'test',
+        params: content
       };
     },
     // 正式发布
     handlePublish: function (content) {
       this.operatorVisible = true;
       this.propsParams = {
-        type: "publish",
-        params: content,
+        type: 'publish',
+        params: content
       };
     },
     handleCloseEdit: function () {
@@ -732,10 +732,10 @@ export default {
       this.handleInitLoadData();
     },
     handleConfirmBatchDelSop: function () {
-      this.$confirm(this.$t("m.m63"), this.$t("m.m30"), {
-        confirmButtonText: this.$t("m.m260"),
-        cancelButtonText: this.$t("m.m129"),
-        type: "warning",
+      this.$confirm(this.$t('m.m63'), this.$t('m.m30'), {
+        confirmButtonText: this.$t('m.m260'),
+        cancelButtonText: this.$t('m.m129'),
+        type: 'warning'
       })
         .then(() => {
           this.handleBatchDelSop();
@@ -743,22 +743,22 @@ export default {
         .catch(() => { });
     },
     handleBatchDelSop: async function () {
-      const ids = objToArrForKey(this.multipleSelection, "sopId");
-      const res = await this.$store.dispatch("flow/batchDelSop", {
-        ids,
+      const ids = objToArrForKey(this.multipleSelection, 'sopId');
+      const res = await this.$store.dispatch('flow/batchDelSop', {
+        ids
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
       }
-      this.$message(this.$t("m.m81"));
+      this.$message(this.$t('m.m81'));
       this.handleInitLoadData();
     },
     handleConfirmDelSop: function () {
-      this.$confirm(this.$t("m.m63"), this.$t("m.m30"), {
-        confirmButtonText: this.$t("m.m260"),
-        cancelButtonText: this.$t("m.m129"),
-        type: "warning",
+      this.$confirm(this.$t('m.m63'), this.$t('m.m30'), {
+        confirmButtonText: this.$t('m.m260'),
+        cancelButtonText: this.$t('m.m129'),
+        type: 'warning'
       })
         .then(() => {
           this.handleDelSop();
@@ -766,10 +766,10 @@ export default {
         .catch(() => { });
     },
     handleConfirmUnpublishSop: async function () {
-      this.$confirm(this.$t("m.m380"), this.$t("m.m30"), {
-        confirmButtonText: this.$t("m.m260"),
-        cancelButtonText: this.$t("m.m129"),
-        type: "warning",
+      this.$confirm(this.$t('m.m380'), this.$t('m.m30'), {
+        confirmButtonText: this.$t('m.m260'),
+        cancelButtonText: this.$t('m.m129'),
+        type: 'warning'
       })
         .then(() => {
           this.handleUnpublishSop();
@@ -777,23 +777,23 @@ export default {
         .catch(() => { });
     },
     handleUnpublishSop: async function () {
-      const ids = objToArrForKey(this.multipleSelection, "sopId");
-      const res = await this.$store.dispatch("flow/sopBatchDestroyFolder", {
-        ids,
+      const ids = objToArrForKey(this.multipleSelection, 'sopId');
+      const res = await this.$store.dispatch('flow/sopBatchDestroyFolder', {
+        ids
       });
       if (res.code == 200) {
-        this.$message(this.$t("m.m34"));
+        this.$message(this.$t('m.m34'));
         this.handleInitLoadData();
       } else {
         this.$message.error(res.msg);
       }
     },
     handleDelSop: async function () {
-      const res = await this.$store.dispatch("flow/delFlow", {
-        id: this.multipleSelection[0].sopId,
+      const res = await this.$store.dispatch('flow/delFlow', {
+        id: this.multipleSelection[0].sopId
       });
       if (res.code == 200) {
-        this.$message(this.$t("m.m35"));
+        this.$message(this.$t('m.m35'));
         this.handleInitLoadData();
       } else {
         this.$message.error(res.msg);
@@ -812,13 +812,13 @@ export default {
     },
     showUserPermission: function (permissionType) {
       if (permissionType == -1) {
-        return this.$t("m.m22");
+        return this.$t('m.m22');
       } else if (permissionType === 0) {
-        return this.$t("m.m359");
+        return this.$t('m.m359');
       } else if (permissionType === 1) {
-        return this.$t("m.m360");
+        return this.$t('m.m360');
       } else if (permissionType === 2) {
-        return this.$t("m.m361");
+        return this.$t('m.m361');
       }
     },
     handleOpenSopDetail: async function (row) {
@@ -826,9 +826,9 @@ export default {
         if (row.permissionType == 2) {
           this.handleLookSop(row);
         } else {
-          const res = await this.$store.dispatch("sop/checkSopIsCanEdit", {
+          const res = await this.$store.dispatch('sop/checkSopIsCanEdit', {
             sopCode: row.sopCode,
-            type: 0,
+            type: 0
           });
           if (res.code != 200) {
             this.$message.error(res.msg);
@@ -867,10 +867,10 @@ export default {
       // }
       // this.$store.commit('flow/SET_FLOWDATA', res.data)
       const routeUrl = this.$router.resolve({
-        path: "/FlowLook",
+        path: '/FlowLook',
         query: {
-          type: "sop_look",
-          id: content.sopId,
+          type: 'sop_look',
+          id: content.sopId
         }
       });
       if (isWujie()) {
@@ -880,7 +880,7 @@ export default {
           target: '_blank'
         })
       } else {
-        window.open(routeUrl.href, "_blank");
+        window.open(routeUrl.href, '_blank');
       }
     },
     // 流程设计
@@ -906,13 +906,13 @@ export default {
         })
       } else {
         const routeUrl = this.$router.resolve({
-          path: "/FlowAdd",
+          path: '/FlowAdd',
           query: {
-            type: "sop_edit",
-            id: content.sopId,
-          },
+            type: 'sop_edit',
+            id: content.sopId
+          }
         });
-        window.open(routeUrl.href, "_self");
+        window.open(routeUrl.href, '_self');
       }
     },
     handleOpenCheckARImage: function (url) {
@@ -920,9 +920,9 @@ export default {
         return false;
       }
       const globalWindows = getWujieWindow();
-      globalWindows.open(url, "_blank");
-    },
-  },
+      globalWindows.open(url, '_blank');
+    }
+  }
 };
 </script>
 

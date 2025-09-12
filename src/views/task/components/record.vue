@@ -139,9 +139,9 @@
   </div>
 </template>
 <script>
-import { getToken } from "@/utils/auth";
+import { getToken } from '@/utils/auth';
 export default {
-  name: "myTaskRecord",
+  name: 'myTaskRecord',
   components: {},
   data() {
     return {
@@ -150,28 +150,28 @@ export default {
         {
           value: 0,
           // label: '今日任务'
-          label: this.$t("m.m93"),
+          label: this.$t('m.m93')
         },
         {
           value: 1,
           // label: '全部任务'
-          label: this.$t("m.m164"),
-        },
+          label: this.$t('m.m164')
+        }
       ],
       searchOptions: {
         pageNum: 1,
         pageSize: 20,
-        recordType: "0",
-        taskName: "",
-        sopName: "",
-        taskStatus: "",
-        rangeDate: "",
+        recordType: '0',
+        taskName: '',
+        sopName: '',
+        taskStatus: '',
+        rangeDate: ''
       },
       taskStatusList: [],
       taskRecordListData: {
         data: [],
-        total: 0,
-      },
+        total: 0
+      }
     };
   },
   computed: {},
@@ -188,7 +188,7 @@ export default {
       if (!type) {
         return false;
       }
-      const res = await this.$store.dispatch("task/getTaskStatusList");
+      const res = await this.$store.dispatch('task/getTaskStatusList');
       if (res.code != 200) {
         this.$message.error(res.msg);
         return false;
@@ -197,11 +197,11 @@ export default {
     },
     handleTabActive: function (record) {
       this.tabActive = record.value;
-      this.$set(this.searchOptions, "rangeDate", "");
+      this.$set(this.searchOptions, 'rangeDate', '');
       this.handelSearchTaskRecord();
     },
     handelSearchTaskRecord: function () {
-      this.$set(this.searchOptions, "pageNum", 1);
+      this.$set(this.searchOptions, 'pageNum', 1);
       this.handleGetTaskRecordList();
     },
     handleGetTaskRecordList: async function () {
@@ -214,7 +214,7 @@ export default {
         startDate = this.searchOptions.rangeDate[0];
         endDate = this.searchOptions.rangeDate[1];
       }
-      const res = await this.$store.dispatch("task/getTaskRecordList", {
+      const res = await this.$store.dispatch('task/getTaskRecordList', {
         pageNum: this.searchOptions.pageNum,
         pageSize: this.searchOptions.pageSize,
         planId: this.searchOptions.planId,
@@ -223,7 +223,7 @@ export default {
         recordType: this.tabActive,
         taskStatus: this.searchOptions.taskStatus,
         startDate,
-        endDate,
+        endDate
       });
       if (res.code != 200) {
         this.$message.error(res.msg);
@@ -232,59 +232,59 @@ export default {
       this.taskRecordListData = res.data;
     },
     handleSizeChange: function (pageSize) {
-      this.$set(this.searchOptions, "pageNum", 1);
-      this.$set(this.searchOptions, "pageSize", pageSize);
+      this.$set(this.searchOptions, 'pageNum', 1);
+      this.$set(this.searchOptions, 'pageSize', pageSize);
       this.handleGetTaskRecordList();
     },
     handleCurrentChange: function (pageNum) {
-      this.$set(this.searchOptions, "pageNum", pageNum);
+      this.$set(this.searchOptions, 'pageNum', pageNum);
       this.handleGetTaskRecordList();
     },
     showExecStatusLabel: function (record) {
-      let label = "";
+      let label = '';
       switch (record.execStatus) {
         case -1:
           // label = '延期'
-          label = this.$t("m.m166");
+          label = this.$t('m.m166');
           break;
         case 0:
           // label = '正常'
-          label = this.$t("m.m167");
+          label = this.$t('m.m167');
           break;
         case 1:
           // label = '提前'
-          label = this.$t("m.m168");
+          label = this.$t('m.m168');
           break;
         default:
-          label = "";
+          label = '';
       }
       return label;
     },
     handleCheckDetail: function (record) {
-      const noTypeToken = localStorage.getItem("tokenSop");
-      console.log("noTypeToken", noTypeToken);
+      const noTypeToken = localStorage.getItem('tokenSop');
+      console.log('noTypeToken', noTypeToken);
       const routeUrl = this.$router.resolve({
-        path: "/TaskRecord",
+        path: '/TaskRecord',
         query: {
           recordId: record.taskId,
-          token: noTypeToken,
-        },
+          token: noTypeToken
+        }
       });
-      window.open(routeUrl.href, "_blank");
+      window.open(routeUrl.href, '_blank');
     },
     handleAerialView: async function (record) {
-      const noTypeToken = localStorage.getItem("tokenSop");
+      const noTypeToken = localStorage.getItem('tokenSop');
       const routeUrl = this.$router.resolve({
-        path: "/FlowLook",
+        path: '/FlowLook',
         query: {
-          type: "sop_record_task",
+          type: 'sop_record_task',
           taskId: record.taskId,
-          token: noTypeToken,
-        },
+          token: noTypeToken
+        }
       });
-      window.open(routeUrl.href, "_blank");
-    },
-  },
+      window.open(routeUrl.href, '_blank');
+    }
+  }
 };
 </script>
 <style lang="scss" scoped>

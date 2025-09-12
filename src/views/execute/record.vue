@@ -164,7 +164,7 @@ export default {
           label: this.$t('m.m94')
         }
       ]
-    },
+    }
   },
   mounted() {
     this.handleInit()

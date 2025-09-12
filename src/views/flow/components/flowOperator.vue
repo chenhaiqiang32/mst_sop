@@ -53,22 +53,22 @@
 </template>
 
 <script>
-import { COSUpload } from "@/utils/upload";
-import { ObjectTrans } from "@/utils";
-import { uploadFileMinio } from "@/api/user";
+import { COSUpload } from '@/utils/upload';
+import { ObjectTrans } from '@/utils';
+import { uploadFileMinio } from '@/api/user';
 export default {
-  props: ["propsParams"],
+  props: ['propsParams'],
   data() {
     return {
       iconLoading: false,
-      leftLabel: "left",
-      formType: "",
+      leftLabel: 'left',
+      formType: '',
       flowFrom: {
-        sopName: "",
-        iconUrl: "",
+        sopName: '',
+        iconUrl: '',
         keyWords: [],
         performRange: 0,
-        operatorData: [],
+        operatorData: []
       },
       keywordsList: [],
       operatorData: [],
@@ -79,22 +79,22 @@ export default {
           {
             required: true,
             // message: '请选择执行人'
-            message: this.$t("m.m116"),
-          },
-        ],
-      },
+            message: this.$t('m.m116')
+          }
+        ]
+      }
     };
   },
   computed: {
     menuLabel: function () {
-      if (this.propsParams.type == "test") {
-        return this.$t("m.m14");
-      } else if (this.propsParams.type == "publish") {
-        return this.$t("m.m15");
+      if (this.propsParams.type == 'test') {
+        return this.$t('m.m14');
+      } else if (this.propsParams.type == 'publish') {
+        return this.$t('m.m15');
       } else {
-        return this.$t("m.m50");
+        return this.$t('m.m50');
       }
-    },
+    }
   },
   created() {
     this.handleInitData();
@@ -117,12 +117,12 @@ export default {
       } else {
         operatorData = [];
       }
-      this.$set(this.flowFrom, "operatorData", operatorData);
-      this.$set(this.flowFrom, "performRange", data.performRange.toString());
+      this.$set(this.flowFrom, 'operatorData', operatorData);
+      this.$set(this.flowFrom, 'performRange', data.performRange.toString());
     },
     handleGetExecutorList: async function () {
-      const res = await this.$store.dispatch("common/getExecutorList", {
-        condition: "",
+      const res = await this.$store.dispatch('common/getExecutorList', {
+        condition: ''
       });
       if (res.code == 200) {
         this.executorList = res.data;
@@ -140,27 +140,27 @@ export default {
       this.iconLoading = true;
       const file = uploadData.file;
       const isImg =
-        file.type === "image/bmp" ||
-        file.type === "image/png" ||
-        file.type === "image/jpeg" ||
-        file.type === "image/gif";
+        file.type === 'image/bmp' ||
+        file.type === 'image/png' ||
+        file.type === 'image/jpeg' ||
+        file.type === 'image/gif';
       if (!isImg) {
         this.iconLoading = false;
-        this.$message.warning(this.$t("m.m52"));
+        this.$message.warning(this.$t('m.m52'));
         uploadData.onError();
         return;
       }
       const userInfo = this.$store.getters.user.userInfo;
       const path = `/${userInfo.companyId}/sop/${this.flowFrom.sopId}/${file.name}`;
-      const res = await that.$store.dispatch("user/getCOSParams", {
+      const res = await that.$store.dispatch('user/getCOSParams', {
         isTmp: 0,
         name: file.name,
         path,
-        size: file.size,
+        size: file.size
       });
       if (res.code == 200) {
         if (!res.data.region) {
-          that.handlePrivateUpload(uploadData, res.data.sessionToken,res.data.basicPath);
+          that.handlePrivateUpload(uploadData, res.data.sessionToken, res.data.basicPath);
           return;
         }
         const cosRes = await COSUpload(
@@ -170,7 +170,7 @@ export default {
           `${res.data.basicPath}sop/${this.flowFrom.sopId}/${file.name}`
         );
         if (cosRes.statusCode == 200) {
-          this.$set(this.flowFrom, "iconUrl", "https://" + cosRes.Location);
+          this.$set(this.flowFrom, 'iconUrl', 'https://' + cosRes.Location);
         } else {
           uploadData.onError();
           this.iconLoading = false;
@@ -183,29 +183,29 @@ export default {
       }
       this.iconLoading = false;
     },
-    handlePrivateUpload: async function (uploadData, token,basicPath) {
+    handlePrivateUpload: async function (uploadData, token, basicPath) {
       const that = this;
       this.iconLoading = true;
       const file = uploadData.file;
       const isImg =
-        file.type === "image/bmp" ||
-        file.type === "image/png" ||
-        file.type === "image/jpeg" ||
-        file.type === "image/gif";
+        file.type === 'image/bmp' ||
+        file.type === 'image/png' ||
+        file.type === 'image/jpeg' ||
+        file.type === 'image/gif';
       if (!isImg) {
         this.iconLoading = false;
-        this.$message.warning(this.$t("m.m52"));
+        this.$message.warning(this.$t('m.m52'));
         uploadData.onError();
         return;
       }
       const formData = new FormData();
-      formData.append("file", uploadData.file);
+      formData.append('file', uploadData.file);
       formData.append(
-        "path",
+        'path',
         `/${basicPath}/sop/${this.flowFrom.sopId}/${uploadData.file.name}`
       );
       const res = await uploadFileMinio(formData, {
-        token,
+        token
       });
       if (res.code != 200) {
         this.uploadLoadingVisible = false;
@@ -213,7 +213,7 @@ export default {
         uploadData.onError();
         return false;
       }
-      this.$set(this.flowFrom, "iconUrl", res.data.url);
+      this.$set(this.flowFrom, 'iconUrl', res.data.url);
       this.iconLoading = false;
     },
     handleGetOperator: function () {
@@ -228,7 +228,7 @@ export default {
             newOperator.push({
               operatorId: eItem.userCompanyId,
               operatorMobile: eItem.mobile,
-              operatorName: eItem.name,
+              operatorName: eItem.name
             });
           }
         }
@@ -237,30 +237,30 @@ export default {
     },
     handleSave: async function () {
       const that = this;
-      if (this.propsParams.type != "operator") {
+      if (this.propsParams.type != 'operator') {
         if (!this.flowFrom.iconUrl) {
-          this.$message.error(this.$t("m.m293"));
+          this.$message.error(this.$t('m.m293'));
           return false;
         }
       }
       const users = this.handleGetOperator();
-      if (this.propsParams.type == "operator") {
+      if (this.propsParams.type == 'operator') {
         this.handleExecutorSave(users);
-      } else if (this.propsParams.type == "test") {
-        this.$confirm(this.$t("m.m53"), this.$t("m.m180"), {
-          confirmButtonText: this.$t("m.m260"),
-          cancelButtonText: this.$t("m.m129"),
-          type: "warning",
+      } else if (this.propsParams.type == 'test') {
+        this.$confirm(this.$t('m.m53'), this.$t('m.m180'), {
+          confirmButtonText: this.$t('m.m260'),
+          cancelButtonText: this.$t('m.m129'),
+          type: 'warning'
         })
           .then(() => {
             that.handleTestPublish(users);
           })
           .catch(() => {});
-      } else if (this.propsParams.type == "publish") {
-        this.$confirm(this.$t("m.m54"), this.$t("m.m180"), {
-          confirmButtonText: this.$t("m.m260"),
-          cancelButtonText: this.$t("m.m129"),
-          type: "warning",
+      } else if (this.propsParams.type == 'publish') {
+        this.$confirm(this.$t('m.m54'), this.$t('m.m180'), {
+          confirmButtonText: this.$t('m.m260'),
+          cancelButtonText: this.$t('m.m129'),
+          type: 'warning'
         })
           .then(() => {
             that.handlePublish(users);
@@ -270,13 +270,13 @@ export default {
     },
     // 执行人保存
     handleExecutorSave: async function (users) {
-      const res = await this.$store.dispatch("common/updateExecutor", {
+      const res = await this.$store.dispatch('common/updateExecutor', {
         sopId: this.flowFrom.sopId,
-        users: users,
+        users: users
       });
       if (res.code == 200) {
-        this.$message(this.$t("m.m55"));
-        this.$emit("handleOperatorClose");
+        this.$message(this.$t('m.m55'));
+        this.$emit('handleOperatorClose');
       } else {
         this.$message.error(res.msg);
       }
@@ -291,17 +291,17 @@ export default {
     },
     // 处理发布
     handlePublishEvent: async function (users, type) {
-      const res = await this.$store.dispatch("flow/publishFlow", {
+      const res = await this.$store.dispatch('flow/publishFlow', {
         informality: type,
         sopId: this.flowFrom.sopId,
         iconUrl: this.flowFrom.iconUrl,
         keyWords: this.flowFrom.keyWords,
         performRange: this.flowFrom.performRange,
-        users,
+        users
       });
       if (res.code == 200) {
-        this.$message(this.$t("m.m294"));
-        this.$emit("handleOperatorClose");
+        this.$message(this.$t('m.m294'));
+        this.$emit('handleOperatorClose');
       } else {
         this.$message.error(res.msg);
       }
@@ -310,12 +310,12 @@ export default {
       if (val == 1) {
         return false;
       }
-      this.$set(this.flowFrom, "operatorData", []);
-    },
+      this.$set(this.flowFrom, 'operatorData', []);
+    }
   },
   beforeDestroy() {
     this.flowFrom = {};
-  },
+  }
 };
 </script>
 

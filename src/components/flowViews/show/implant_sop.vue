@@ -68,7 +68,7 @@ export default {
       white-space: pre-line;
       background: #282929;
       padding: 20px;
-      
+
       .nested-process {
         .process-title {
           font-weight: bold;

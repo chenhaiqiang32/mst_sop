@@ -76,7 +76,8 @@
         "error",
         "single",
         {
-          "allowTemplateLiterals": true
+          "allowTemplateLiterals": true,
+          "avoidEscape": true
         }
       ],
       "space-before-function-paren": "off",

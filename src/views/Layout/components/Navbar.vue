@@ -188,6 +188,8 @@ export default {
       if (res.code === 200) {
         this.userInfo = res.data;
         setUserInfo(res.data);
+        // 同时更新 store 中的用户信息，使菜单能够响应式更新
+        this.$store.dispatch('user/updateUserInfo', res.data);
       }
     }
   },

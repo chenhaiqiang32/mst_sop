@@ -19,7 +19,6 @@
 
 <script>
 import { isWujie } from '@/utils/wujie';
-import { getUserInfo } from '@/utils/auth';
 
 export default {
   name: 'SideBar',
@@ -34,8 +33,7 @@ export default {
   computed: {
     // 获取过滤后的菜单
     filteredMenus() {
-      const userInfoStr = getUserInfo();
-      const userInfo = userInfoStr ? JSON.parse(userInfoStr) : null;
+      const userInfo = this.$store.getters['user/userInfo'];
       return this.$store.getters['sideBar/filteredMenus'](userInfo);
     }
   },

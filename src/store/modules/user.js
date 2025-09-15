@@ -9,8 +9,8 @@ import {
 } from '@/api/user';
 
 const state = {
-  userInfo: localStorage.getItem('userInfo')
-    ? JSON.parse(localStorage.getItem('userInfo'))
+  userInfo: sessionStorage.getItem('userInfo')
+    ? JSON.parse(sessionStorage.getItem('userInfo'))
     : {},
   aiPermission: localStorage.getItem('aiPermission')
     ? JSON.parse(localStorage.getItem('aiPermission'))
@@ -20,6 +20,10 @@ const state = {
     : {}
 };
 
+const getters = {
+  userInfo: (state) => state.userInfo
+};
+
 const mutations = {
   SET_USERINFO: (state, userInfo) => {
     state.userInfo = userInfo;
@@ -27,6 +31,9 @@ const mutations = {
 };
 
 const actions = {
+  updateUserInfo: function ({ commit }, userInfo) {
+    commit('SET_USERINFO', userInfo);
+  },
   handleGetUserInfo: function ({ commit }, params) {
     return new Promise((resolve, reject) => {
       handleGetUserInfo()
@@ -109,6 +116,7 @@ const actions = {
 export default {
   namespaced: true,
   state,
+  getters,
   mutations,
   actions
 };

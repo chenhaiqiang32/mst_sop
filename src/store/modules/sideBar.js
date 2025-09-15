@@ -148,7 +148,10 @@ const state = {
 const getters = {
   // 根据用户权限过滤菜单
   filteredMenus: (state) => (userInfo) => {
-    if (!userInfo) return state.menus;
+    // 当没有用户信息或用户信息为空对象时，只返回不需要管理员权限的菜单
+    if (!userInfo || Object.keys(userInfo).length === 0) {
+      return state.menus.filter(menu => !menu.meta.requireAdmin);
+    }
 
     const isAdmin = userInfo.master === true;
 

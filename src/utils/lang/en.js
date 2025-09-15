@@ -19,7 +19,8 @@ export const m = {
     d7: 'Task record',
     d8: 'Design',
     d9: 'Recycle Bin',
-    d10: 'Execute report'
+    d10: 'Execute report',
+    d11: 'Audit'
   },
   navBar: {
     d1: 'Quit'
@@ -516,5 +517,36 @@ export const m = {
   m469: 'Quick entry',
   m470: 'AR device scan login',
   m471: 'Glasses login QR code',
-  m472: 'Nested Process'
+  m472: 'Nested Process',
+  m473: 'Under Review',
+  m474: 'Approve',
+  m475: 'Reject',
+  m476: 'Audit Approval',
+  m477: 'Audit Rejection',
+  m478: 'Audit Comment',
+  m479: 'Please enter audit comment',
+  m480: 'Reject Reason',
+  m481: 'Please select reject reason',
+  m482: 'Reject Comment',
+  m483: 'Please enter reject comment',
+  m484: 'Please select reject reason',
+  m485: 'Please enter reject comment',
+  m486: 'Content Issue',
+  m487: 'Format Issue',
+  m488: 'Permission Issue',
+  m489: 'Other',
+  m490: 'Audit rejection successful',
+  m491: 'Audit',
+  m492: 'Confirm batch approve audit?',
+  m493: 'Confirm batch reject audit?',
+  m494: 'Batch approve successful',
+  m495: 'Batch reject successful',
+  m496: 'Audit approval successful',
+  m497: 'Audit',
+  m498: 'Audit Remark',
+  m499: 'Please enter audit remark',
+  m500: 'Reject',
+  m501: 'Approve',
+  m502: 'Status',
+  m503: 'Audit Failure Reason'
 };

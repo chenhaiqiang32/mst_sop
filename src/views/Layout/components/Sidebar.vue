@@ -1,7 +1,7 @@
 <template>
   <div class="sidebar wsl-scroll">
     <div class="menu-content">
-      <template v-for="item in $store.getters.sideBar.menus">
+      <template v-for="item in filteredMenus">
         <div class="menu-item" :class="defaultKey == item.meta.key ? 'active' : ''" v-if="item.meta.isMenu"
           :key="item.meta.key" @click="skipPage(item)">
           <div class="menu-i-i">
@@ -19,6 +19,7 @@
 
 <script>
 import { isWujie } from '@/utils/wujie';
+import { getUserInfo } from '@/utils/auth';
 
 export default {
   name: 'SideBar',
@@ -28,6 +29,14 @@ export default {
       defaultKey: this.$store.getters.common.currentKey
         ? this.$store.getters.common.currentKey
         : '1'
+    }
+  },
+  computed: {
+    // 获取过滤后的菜单
+    filteredMenus() {
+      const userInfoStr = getUserInfo();
+      const userInfo = userInfoStr ? JSON.parse(userInfoStr) : null;
+      return this.$store.getters['sideBar/filteredMenus'](userInfo);
     }
   },
   watch: {
@@ -100,6 +109,9 @@ export default {
             this.$store.commit('layout/SET_RIGHTPLANETITLE', this.$t('m.m64'))
             this.$store.commit('sop/SET_TYPEACTIVE', 0)
             break
+          case '/Audit':
+            this.$store.commit('layout/SET_RIGHTPLANETITLE', this.$t('m.m491'))
+            break
           default:
             this.$store.commit(
               'layout/SET_RIGHTPLANETITLE',
@@ -170,17 +182,17 @@ export default {
       }
 
       &.active {
-        background-color: rgb(242, 248, 255);
+        background-color: rgba(255, 140, 0, 0.1);
 
         .menu-i-i {
           i {
-            color: rgb(41, 141, 248);
+            color: rgb(255, 140, 0);
           }
         }
 
         .menu-i-l {
           span {
-            color: rgb(41, 141, 248);
+            color: rgb(255, 140, 0);
           }
         }
       }

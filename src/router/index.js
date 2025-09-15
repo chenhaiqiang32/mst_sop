@@ -118,6 +118,17 @@ export const constantRoutes = [
         },
         hidden: false,
         component: recycleBin
+      },
+      {
+        path: '/Audit',
+        name: 'Audit',
+        meta: {
+          key: '12',
+          title: '审核',
+          icon: 'el-icon-check',
+          isMenu: true
+        },
+        component: () => import('@/views/Audit/index.vue')
       }
     ]
   },

@@ -32,7 +32,8 @@ import {
   sopAiGenerate,
   getAiGenerateSop,
   sopAiTextGenerate,
-  importLocalMapData
+  importLocalMapData,
+  approvalFlow
 } from '@/api/flow';
 import { param } from '@/utils';
 const state = {
@@ -482,15 +483,15 @@ const actions = {
         // 自定义覆盖样式
         style: {}
       },
-      {
-        id: 'iot_template',
-        type: 'iot',
-        name: Vue.prototype.$il8n.t('m.m312'),
-        ico: require('@/assets/flow/node/icon_iot.png'),
-        groupType: 2,
-        // 自定义覆盖样式
-        style: {}
-      },
+      // {
+      //   id: 'iot_template',
+      //   type: 'iot',
+      //   name: Vue.prototype.$il8n.t('m.m312'),
+      //   ico: require('@/assets/flow/node/icon_iot.png'),
+      //   groupType: 2,
+      //   // 自定义覆盖样式
+      //   style: {}
+      // },
       {
         id: 'implant_sop_template',
         type: 'implant_sop',
@@ -620,15 +621,15 @@ const actions = {
         // 自定义覆盖样式
         style: {}
       },
-      {
-        id: 'ar_recognition_template',
-        type: 'ar_recognition',
-        name: Vue.prototype.$il8n.t('m.m338'),
-        ico: require('@/assets/flow/node/icon_ar_recognition.png'),
-        groupType: 4,
-        // 自定义覆盖样式
-        style: {}
-      }
+      // {
+      //   id: 'ar_recognition_template',
+      //   type: 'ar_recognition',
+      //   name: Vue.prototype.$il8n.t('m.m338'),
+      //   ico: require('@/assets/flow/node/icon_ar_recognition.png'),
+      //   groupType: 4,
+      //   // 自定义覆盖样式
+      //   style: {}
+      // }
     ];
     let res = null;
     if (params.type == 'all') {
@@ -790,6 +791,17 @@ const actions = {
   sopAiTextGenerate({ commit }, params) {
     return new Promise((resolve, reject) => {
       sopAiTextGenerate(params)
+        .then((response) => {
+          resolve(response);
+        })
+        .catch((error) => {
+          reject(error);
+        });
+    });
+  },
+  approvalFlow({ commit }, params) {
+    return new Promise((resolve, reject) => {
+      approvalFlow(params)
         .then((response) => {
           resolve(response);
         })

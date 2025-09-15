@@ -301,3 +301,13 @@ export function getChildFlow(params) {
     needToken: true
   })
 }
+
+// 审核流程
+export function approvalFlow(data) {
+  return request({
+    url: '/api/sop/main/approval',
+    method: 'put',
+    needToken: true,
+    data
+  })
+}

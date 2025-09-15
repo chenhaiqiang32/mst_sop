@@ -9,7 +9,8 @@ const state = {
         sign: 'm.sideBar.d1',
         icon: 'el-icon-plus',
         activeIcon: 'el-icon-plus',
-        isMenu: true
+        isMenu: true,
+        requireAdmin: false // 新增菜单项，所有用户可见
       }
     },
     {
@@ -21,7 +22,21 @@ const state = {
         sign: 'm.sideBar.d8',
         icon: 'el-icon-house',
         activeIcon: 'el-icon-house',
-        isMenu: true
+        isMenu: true,
+        requireAdmin: false // 新增菜单项，所有用户可见
+      }
+    },
+    {
+      path: '/Audit',
+      name: 'Audit',
+      meta: {
+        key: '12',
+        title: '审核',
+        sign: 'm.sideBar.d11',
+        icon: 'el-icon-check',
+        activeIcon: 'el-icon-check',
+        isMenu: true,
+        requireAdmin: true // 新增菜单项，仅管理员可见
       }
     },
     {
@@ -33,7 +48,8 @@ const state = {
         sign: 'm.sideBar.d2',
         icon: 'el-icon-folder',
         activeIcon: 'el-icon-folder',
-        isMenu: true
+        isMenu: true,
+        requireAdmin: false // 新增菜单项，所有用户可见
       }
     },
     {
@@ -45,7 +61,8 @@ const state = {
         sign: 'm.sideBar.d4',
         icon: 'el-icon-news',
         activeIcon: 'el-icon-news',
-        isMenu: true
+        isMenu: true,
+        requireAdmin: false // 新增菜单项，所有用户可见
       }
     },
     {
@@ -57,7 +74,8 @@ const state = {
         sign: 'm.sideBar.d3',
         icon: 'el-icon-tickets',
         activeIcon: 'el-icon-tickets',
-        isMenu: true
+        isMenu: true,
+        requireAdmin: false // 新增菜单项，所有用户可见
       }
     },
     // {
@@ -81,7 +99,8 @@ const state = {
         sign: 'm.sideBar.d5',
         icon: 'el-icon-time',
         activeIcon: 'el-icon-time',
-        isMenu: true
+        isMenu: true,
+        requireAdmin: false // 新增菜单项，所有用户可见
       }
     },
     {
@@ -93,7 +112,8 @@ const state = {
         sign: 'm.sideBar.d9',
         icon: 'el-icon-delete',
         activeIcon: 'el-icon-delete',
-        isMenu: true
+        isMenu: true,
+        requireAdmin: false // 新增菜单项，所有用户可见
       }
     },
     {
@@ -105,7 +125,8 @@ const state = {
         sign: 'm.sideBar.d6',
         icon: 'el-icon-document',
         activeIcon: 'el-icon-document',
-        isMenu: false
+        isMenu: false,
+        requireAdmin: false // 新增菜单项，所有用户可见
       }
     },
     {
@@ -117,10 +138,28 @@ const state = {
         sign: 'm.sideBar.d7',
         icon: 'el-icon-document',
         activeIcon: 'el-icon-document',
-        isMenu: false
+        isMenu: false,
+        requireAdmin: false // 新增菜单项，所有用户可见
       }
     }
   ]
+};
+
+const getters = {
+  // 根据用户权限过滤菜单
+  filteredMenus: (state) => (userInfo) => {
+    if (!userInfo) return state.menus;
+
+    const isAdmin = userInfo.master === true;
+
+    return state.menus.filter(menu => {
+      // 如果菜单需要管理员权限，但用户不是管理员，则过滤掉
+      if (menu.meta.requireAdmin && !isAdmin) {
+        return false;
+      }
+      return true;
+    });
+  }
 };
 
 const mutations = {};
@@ -128,6 +167,7 @@ const actions = {};
 export default {
   namespaced: true,
   state,
+  getters,
   mutations,
   actions
 };

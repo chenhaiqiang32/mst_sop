@@ -92,6 +92,21 @@
           </el-table-column>
           <el-table-column prop="masterName" :label="$t('m.m22')" width="120">
           </el-table-column>
+          <el-table-column :label="$t('m.m502')" width="100">
+            <template slot-scope="scope">
+              <span :class="getStatusClass(scope.row.sopStatus)">
+                {{ getStatusText(scope.row.sopStatus) }}
+              </span>
+            </template>
+          </el-table-column>
+          <el-table-column :label="$t('m.m503')" width="200" v-if="hasApprovalRemark">
+            <template slot-scope="scope">
+              <span v-if="scope.row.sopStatus === 3 && scope.row.approvalRemark">
+                {{ scope.row.approvalRemark }}
+              </span>
+              <span v-else>-</span>
+            </template>
+          </el-table-column>
           <el-table-column :label="$t('m.m373')" width="120">
             <template slot-scope="scope">
               <span>{{ showUserPermission(scope.row.permissionType) }}</span>
@@ -357,7 +372,7 @@ export default {
       if (this.multipleSelection && this.multipleSelection.length == 1) {
         if (
           this.multipleSelection[0].permissionType != 2 &&
-          this.multipleSelection[0].sopStatus === 0
+          (this.multipleSelection[0].sopStatus === 0 || this.multipleSelection[0].sopStatus === 3)
         ) {
           return true;
         }
@@ -375,7 +390,7 @@ export default {
     sopTestPublishBtnVisible: function () {
       if (this.multipleSelection && this.multipleSelection.length == 1) {
         if (
-          this.multipleSelection[0].sopStatus === 0 &&
+          (this.multipleSelection[0].sopStatus === 0 || this.multipleSelection[0].sopStatus === 3) &&
           this.multipleSelection[0].permissionType != 2
         ) {
           return true;
@@ -386,7 +401,7 @@ export default {
     sopPublishBtnVisible: function () {
       if (this.multipleSelection && this.multipleSelection.length == 1) {
         if (
-          this.multipleSelection[0].sopStatus === 0 &&
+          (this.multipleSelection[0].sopStatus === 0 || this.multipleSelection[0].sopStatus === 3) &&
           this.multipleSelection[0].permissionType != 2
         ) {
           return true;
@@ -423,7 +438,7 @@ export default {
     batchDelVisible: function () {
       if (this.multipleSelection && this.multipleSelection.length > 1) {
         const noEditPermission = this.multipleSelection.filter((item) => {
-          return item.permissionType == 2 || item.sopStatus !== 0;
+          return item.permissionType == 2 || (item.sopStatus !== 0 && item.sopStatus !== 3);
         });
         if (noEditPermission && noEditPermission.length > 0) {
           return false;
@@ -437,7 +452,7 @@ export default {
       if (this.multipleSelection && this.multipleSelection.length == 1) {
         if (
           this.multipleSelection[0].permissionType != 2 &&
-          this.multipleSelection[0].sopStatus === 0
+          (this.multipleSelection[0].sopStatus === 0 || this.multipleSelection[0].sopStatus === 3)
         ) {
           return true;
         }
@@ -448,7 +463,7 @@ export default {
       if (this.multipleSelection && this.multipleSelection.length > 0) {
         const noPermission = ObjectTrans(this.multipleSelection).filter(
           (item) => {
-            return item.permissionType == 2 || item.sopStatus === 0;
+            return item.permissionType == 2 || (item.sopStatus === 0 || item.sopStatus === 3);
           }
         );
         if (noPermission && noPermission.length > 0) {
@@ -458,6 +473,9 @@ export default {
         }
       }
       return false;
+    },
+    hasApprovalRemark: function () {
+      return this.flowListData.data && this.flowListData.data.some(item => item.sopStatus === 3 && item.approvalRemark);
     }
   },
   watch: {
@@ -821,8 +839,20 @@ export default {
         return this.$t('m.m361');
       }
     },
+    getStatusText: function (sopStatus) {
+      if (sopStatus === 0) {
+        return '草稿';
+      } else if (sopStatus === 3) {
+        return '审核失败';
+      }
+      return '-';
+    },
+    getStatusClass: function (sopStatus) {
+      // 返回空字符串，使用默认颜色
+      return '';
+    },
     handleOpenSopDetail: async function (row) {
-      if (row.sopStatus === 0) {
+      if (row.sopStatus === 0 || row.sopStatus === 3) {
         if (row.permissionType == 2) {
           this.handleLookSop(row);
         } else {
@@ -870,7 +900,8 @@ export default {
         path: '/FlowLook',
         query: {
           type: 'sop_look',
-          id: content.sopId
+          id: content.sopId,
+          sopStatus: content.sopStatus
         }
       });
       if (isWujie()) {
@@ -1025,6 +1056,23 @@ export default {
 
       .published {
         color: #19c12a;
+      }
+
+      .status-draft {
+        color: #df720e;
+        font-weight: 500;
+      }
+
+      .status-failed {
+        color: #f56c6c;
+        font-weight: 500;
+      }
+
+      .approval-remark {
+        color: #f56c6c;
+        font-size: 0.75rem;
+        line-height: 1.2;
+        word-break: break-all;
       }
 
       .table-name {

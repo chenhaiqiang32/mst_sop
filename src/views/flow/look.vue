@@ -15,38 +15,52 @@
           $store.getters.flow.flowData.sopName
         }}</span>
             </div>
-            <div class="ef-tooltar-m">
-              <!-- 切换按钮 -->
-              <el-button
-                type="primary"
-                size="small"
-                @click="handleToggleFlowDetail"
-                :loading="loadingImplant"
-              >
-                {{ isImplantMode ? '收起嵌套流程' : '展开嵌套流程' }}
-              </el-button>
-              <!-- 保存位置按钮 - 只在植入模式下显示 -->
-              <el-button
-                v-if="isImplantMode"
-                type="warning"
-                size="small"
-                @click="handleSaveNestedFlowPosition"
-                :loading="loadingSavePosition"
-                style="margin-left: 10px;"
-              >
-                保存位置
-              </el-button>
-              <!-- 上传pdf按钮 - 只在植入模式下显示 -->
-              <el-button
-                v-if="isImplantMode"
-                type="success"
-                size="small"
-                @click="handleSaveFlowChart"
-                :loading="loadingSave"
-                style="margin-left: 10px;"
-              >
-                上传pdf
-              </el-button>
+            <div class="ef-tooltar-m" v-if="$route.query.sopStatus != 2">
+              <!-- 当存在嵌套流程时，显示切换按钮和保存位置按钮 -->
+              <template v-if="hasNestedFlow">
+                <!-- 切换按钮 -->
+                <el-button
+                  type="primary"
+                  size="small"
+                  @click="handleToggleFlowDetail"
+                  :loading="loadingImplant"
+                >
+                  {{ isImplantMode ? '收起嵌套流程' : '展开嵌套流程' }}
+                </el-button>
+                <!-- 保存位置按钮 - 只在植入模式下显示 -->
+                <el-button
+                  v-if="isImplantMode"
+                  type="warning"
+                  size="small"
+                  @click="handleSaveNestedFlowPosition"
+                  :loading="loadingSavePosition"
+                  style="margin-left: 10px;"
+                >
+                  保存位置
+                </el-button>
+                <!-- 上传pdf按钮 - 只在植入模式下显示 -->
+                <el-button
+                  v-if="isImplantMode"
+                  type="success"
+                  size="small"
+                  @click="handleSaveFlowChart"
+                  :loading="loadingSave"
+                  style="margin-left: 10px;"
+                >
+                  上传pdf
+                </el-button>
+              </template>
+              <!-- 当不存在嵌套流程时，只显示上传pdf按钮 -->
+              <template v-else>
+                <el-button
+                  type="success"
+                  size="small"
+                  @click="handleSaveFlowChart"
+                  :loading="loadingSave"
+                >
+                  上传pdf
+                </el-button>
+              </template>
             </div>
             <div class="ef-tooltar-r">
               <div class="ef-tooltar-rl">
@@ -119,7 +133,8 @@ export default {
       loadingImplant: false,
       loadingSave: false,
       loadingSavePosition: false, // 新增：保存位置的加载状态
-      isImplantMode: false // 新增：标识当前是否为植入模式
+      isImplantMode: false, // 新增：标识当前是否为植入模式
+      hasNestedFlow: false // 新增：标识是否存在嵌套流程
     }
   },
   created() { },
@@ -133,7 +148,7 @@ export default {
       await this.handleGetTaskRecordDetail()
       this.handleIntervalGetTaskRecordDetail()
     } else if (this.$route.query.type == 'sop_look') {
-      await this.handleToggleFlowDetail()
+      await this.handleInitialFlowDetail()
     }
     if (this.$route.query.type != 'sop_record_task') {
       this.handleGetPermissionList(this.$store.getters.flow.flowData.sopCode)
@@ -166,6 +181,8 @@ export default {
       }
       this.$store.commit('flow/SET_FLOWDATA', res.data)
       this.initData = res.data.templateContent
+
+      // 注意：这里不检测嵌套流程，只在初始化时检测一次
       if (this.$refs.logicFlowLookRef) {
         this.$refs.logicFlowLookRef.handleRenderFlowView(this.initData)
       }
@@ -187,8 +204,48 @@ export default {
       }
       this.$store.commit('flow/SET_FLOWDATA', res.data)
       this.initData = res.data.templateContent
+
+      // 注意：这里不检测嵌套流程，只在初始化时检测一次
       if (this.$refs.logicFlowLookRef) {
         this.$refs.logicFlowLookRef.handleRenderFlowView(this.initData)
+      }
+    },
+    // 初始化获取流程详情（不切换模式状态）
+    handleInitialFlowDetail: async function () {
+      if (!this.$route.query.id) {
+        this.$message.error('缺少必要参数')
+        return false
+      }
+
+      this.loadingImplant = true
+      try {
+        // 初始化时获取普通详情，保持 isImplantMode 为 false
+        const res = await this.$store.dispatch('flow/getFlowDetail', {
+          id: this.$route.query.id
+        })
+
+        if (res.code != 200) {
+          this.$message.error(res.msg)
+          return false
+        }
+
+        // 处理返回的数据
+        this.$store.commit('flow/SET_FLOWDATA', res.data)
+        this.initData = res.data.templateContent
+
+        // 检测是否存在嵌套流程
+        this.checkNestedFlow(res.data.templateContent)
+
+        if (this.$refs.logicFlowLookRef) {
+          this.$refs.logicFlowLookRef.handleRenderFlowView(this.initData)
+        }
+
+        // 注意：这里不切换 isImplantMode 状态，保持初始的 false 状态
+      } catch (error) {
+        this.$message.error('获取流程详情失败')
+        console.error('获取流程详情失败:', error)
+      } finally {
+        this.loadingImplant = false
       }
     },
     // 合并后的方法：切换获取流程详情
@@ -201,14 +258,14 @@ export default {
       this.loadingImplant = true
       try {
         let res
-        if (this.isImplantMode) {
+        if (!this.isImplantMode) {
           // 获取普通详情
-          res = await this.$store.dispatch('flow/getFlowDetail', {
+          res = await this.$store.dispatch('flow/getFlowDetailWithImplant', {
             id: this.$route.query.id
           })
         } else {
           // 获取植入详情
-          res = await this.$store.dispatch('flow/getFlowDetailWithImplant', {
+          res = await this.$store.dispatch('flow/getFlowDetail', {
             id: this.$route.query.id
           })
         }
@@ -221,6 +278,8 @@ export default {
         // 处理返回的数据
         this.$store.commit('flow/SET_FLOWDATA', res.data)
         this.initData = res.data.templateContent
+
+        // 注意：这里不重新检测嵌套流程，保持初始化时的检测结果
         if (this.$refs.logicFlowLookRef) {
           this.$refs.logicFlowLookRef.handleRenderFlowView(this.initData)
         }
@@ -234,6 +293,16 @@ export default {
       } finally {
         this.loadingImplant = false
       }
+    },
+    // 检测是否存在嵌套流程
+    checkNestedFlow: function (templateContent) {
+      if (!templateContent || !templateContent.nodes) {
+        this.hasNestedFlow = false
+        return
+      }
+
+      // 遍历所有节点，检查是否有 type 为 "implant_sop" 的节点
+      this.hasNestedFlow = templateContent.nodes.some(node => node.type === 'implant_sop')
     },
     showIcon: function (row) {
       if (row.businessType === 0 || row.businessType == 1) {

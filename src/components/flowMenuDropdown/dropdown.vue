@@ -8,7 +8,7 @@
       <el-dropdown-item
         v-if="
           listPermission.includes('design') &&
-          option.sopStatus === 0 &&
+          (option.sopStatus === 0 || option.sopStatus === 3) &&
           option.permissionType != 2
         "
         :command="handleInitSopCommand('design', option)"
@@ -17,7 +17,7 @@
       <el-dropdown-item
         v-if="
           listPermission.includes('edit') &&
-          option.sopStatus === 0 &&
+          (option.sopStatus === 0 || option.sopStatus === 3) &&
           option.permissionType != 2
         "
         :command="handleInitSopCommand('edit', option)"
@@ -56,7 +56,7 @@
       <el-dropdown-item
         v-if="
           listPermission.includes('test_publish') &&
-          option.sopStatus == 0 &&
+          (option.sopStatus == 0 || option.sopStatus == 3) &&
           option.permissionType != 2
         "
         :command="handleInitSopCommand('test_publish', option)"
@@ -109,7 +109,7 @@
       <el-dropdown-item
         v-if="
           listPermission.includes('del') &&
-          option.sopStatus == 0 &&
+          (option.sopStatus == 0 || option.sopStatus == 3) &&
           option.permissionType != 2
         "
         :command="handleInitSopCommand('del', option)"

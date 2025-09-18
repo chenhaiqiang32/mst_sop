@@ -118,6 +118,7 @@
 <script>
 import FlowPanel from '@/components/logicflow/look'
 import html2canvas from 'html2canvas'
+import FileUploadUtil from '@/utils/fileUpload'
 export default {
   name: 'FlowAddView',
   components: {
@@ -282,6 +283,19 @@ export default {
         // 注意：这里不重新检测嵌套流程，保持初始化时的检测结果
         if (this.$refs.logicFlowLookRef) {
           this.$refs.logicFlowLookRef.handleRenderFlowView(this.initData)
+
+          // 调用流程自适应方法
+          this.$nextTick(() => {
+            // 根据 beautifyStatus 决定使用哪种自适应方法
+            const beautifyStatus = res.data.beautifyStatus == 1 ? 0 : 1
+            if (beautifyStatus != 1) {
+              // 使用一键美化方法
+              this.$refs.logicFlowLookRef.handleBeautifyNode()
+            } else {
+              // 使用适应方法
+              this.$refs.logicFlowLookRef.handleTranslateCenter()
+            }
+          })
         }
 
         // 切换模式状态
@@ -373,54 +387,30 @@ export default {
         }
         // 获取 SVG 中 <g> 标签的实际尺寸
         const svgElement = flowContainer.querySelector('svg')
-        let svgWidth = 800
-        let svgHeight = 600
+        let width = 800 // 默认宽度
+        let height = 600 // 默认高度
 
         if (svgElement) {
           const gElement = svgElement.querySelector('g')
           if (gElement) {
-            // 获取 <g> 标签的变换矩阵来获取实际尺寸
-            const transform = gElement.getAttribute('transform')
-            if (transform) {
-              // 解析 transform 中的 scale 和 translate
-              const scaleMatch = transform.match(/scale\(([^)]+)\)/)
-              const translateMatch = transform.match(/translate\(([^,)]+),\s*([^)]+)\)/)
-
-              if (scaleMatch) {
-                const scale = parseFloat(scaleMatch[1])
-                svgWidth = svgElement.clientWidth * scale
-                svgHeight = svgElement.clientHeight * scale
-              }
-
-              if (translateMatch) {
-                const translateX = parseFloat(translateMatch[1])
-                const translateY = parseFloat(translateMatch[2])
-                // 调整尺寸以包含平移的内容
-                svgWidth = Math.max(svgWidth, Math.abs(translateX) + svgWidth)
-                svgHeight = Math.max(svgHeight, Math.abs(translateY) + svgHeight)
-              }
-            }
-
             // 获取 <g> 标签的边界框
             const bbox = gElement.getBBox()
             if (bbox && bbox.width > 0 && bbox.height > 0) {
-              svgWidth = Math.max(svgWidth, bbox.width + 100) // 添加边距
-              svgHeight = Math.max(svgHeight, bbox.height + 100) // 添加边距
+              // 严格按照 <g> 标签的边界框尺寸，添加边距
+              width = bbox.width + 100
+              height = bbox.height + 100
+              console.log('使用<g>标签边界框尺寸:', { width, height, bbox })
+            } else {
+              console.warn('无法获取<g>标签边界框，使用默认尺寸')
             }
+          } else {
+            console.warn('未找到<g>标签，使用默认尺寸')
           }
+        } else {
+          console.warn('未找到SVG元素，使用默认尺寸')
         }
 
-        // 获取容器的实际尺寸作为备选
-        const rect = flowContainer.getBoundingClientRect()
-        const scrollWidth = flowContainer.scrollWidth
-        const scrollHeight = flowContainer.scrollHeight
-
-        // 使用 SVG 尺寸或容器尺寸中的较大值
-        const width = Math.max(svgWidth, scrollWidth, rect.width, 800)
-        const height = Math.max(svgHeight, scrollHeight, rect.height, 600)
-
-        console.log('SVG尺寸:', { svgWidth, svgHeight })
-        console.log('容器尺寸:', { width, height, scrollWidth, scrollHeight })
+        console.log('最终画布尺寸:', { width, height })
 
         // 临时调整容器样式以确保完整截取
         const originalOverflow = flowContainer.style.overflow
@@ -625,22 +615,39 @@ export default {
           }
         }
 
-        // 创建下载链接
-        const dataURL = canvas.toDataURL('image/png', 1.0) // 最高质量
-        const link = document.createElement('a')
-        link.href = dataURL
-
-        // 生成文件名
+        // 将Canvas转换为File对象
         const flowName = this.$store.getters.flow.flowData?.sopName || '流程'
         const timestamp = new Date().toISOString().slice(0, 19).replace(/[:-]/g, '')
-        link.download = `${flowName}_${timestamp}.png`
+        const filename = `${flowName}_${timestamp}.png`
+
+        const imageFile = await FileUploadUtil.canvasToFile(canvas, filename, 'image/png', 1.0)
+        // 上传图片到文件服务器
+        const imageUrl = await FileUploadUtil.uploadFile(imageFile, this.$route.query.id, this.$store)
+        console.log('图片上传成功，URL:', imageUrl)
+
+        // 调用测试SOP上传接口
+        const uploadRes = await this.$store.dispatch('flow/testSopUpload', {
+          sopId: this.$route.query.id,
+          sopUrl: imageUrl
+        })
+
+        if (uploadRes.code != 200) {
+          this.$message.error(uploadRes.msg || '上传到服务器失败')
+          return false
+        }
+
+        // 同时提供下载功能
+        const dataURL = canvas.toDataURL('image/png', 1.0)
+        const link = document.createElement('a')
+        link.href = dataURL
+        link.download = filename
 
         // 触发下载
         document.body.appendChild(link)
         link.click()
         document.body.removeChild(link)
 
-        this.$message.success('流程图片保存成功')
+        this.$message.success('流程图片保存并上传成功')
       } catch (error) {
         console.error('保存流程图片失败:', error)
         this.$message.error('保存流程图片失败: ' + error.message)
@@ -657,26 +664,29 @@ export default {
 
       this.loadingSavePosition = true
       try {
-        // 获取当前流程数据
-        const currentFlowData = this.$store.getters.flow.flowData
-        if (!currentFlowData || !currentFlowData.templateContent) {
+        // 从 LogicFlow 实例获取最新的节点位置数据
+        if (!this.$refs.logicFlowLookRef || !this.$refs.logicFlowLookRef.lf) {
+          this.$message.error('流程数据未加载完成')
+          return false
+        }
+
+        // 获取最新的图形数据（包含拖动后的位置）
+        const latestGraphData = this.$refs.logicFlowLookRef.lf.getGraphData()
+        console.log('最新位置数据:', latestGraphData.nodes[0]?.type, latestGraphData.nodes[0]?.x, latestGraphData.nodes[0]?.y)
+
+        if (!latestGraphData || !latestGraphData.nodes || latestGraphData.nodes.length === 0) {
           this.$message.error('流程数据不存在')
           return false
         }
 
         // 准备保存的数据
         const saveData = {
-          id: this.$route.query.id,
-          dto: {
-            templateContent: currentFlowData.templateContent,
-            sopName: currentFlowData.sopName,
-            // 可以添加其他需要保存的字段
-            ...currentFlowData
-          }
+          sopId: this.$route.query.id,
+          unfoldTemplateContent: latestGraphData
         }
 
-        // 调用更新流程接口
-        const res = await this.$store.dispatch('flow/updateFlow', saveData)
+        // 调用保存嵌套流程位置接口
+        const res = await this.$store.dispatch('flow/saveUnfoldTemplateContent', saveData)
         if (res.code != 200) {
           this.$message.error(res.msg || '保存失败')
           return false

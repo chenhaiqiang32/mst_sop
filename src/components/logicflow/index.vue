@@ -122,7 +122,7 @@
       <!-- 属性设置 -->
       <div class="flow-desc-r">
         <!-- GPS定位 -->
-        <div class="flow-desc-r-i" @click="handleGPSChange">
+        <!-- <div class="flow-desc-r-i" @click="handleGPSChange">
           <template v-if="$store.getters.flow.flowData.gpsRequire == 1">
             <img :src="require('@/assets/flow/menu/ic_positioning_s.png')" alt="" />
             <div class="flow-desc-r-im active">
@@ -136,7 +136,7 @@
             </div>
           </template>
         </div>
-        <div class="flow-desc-r-l"></div>
+        <div class="flow-desc-r-l"></div> -->
         <!-- 全局录像 -->
         <div class="flow-desc-r-i" @click="handleGlobalRecording">
           <template v-if="$store.getters.flow.flowData.globalVideo == 1">

@@ -311,3 +311,23 @@ export function approvalFlow(data) {
     data
   })
 }
+
+// 保存嵌套流程位置
+export function saveUnfoldTemplateContent(data) {
+  return request({
+    url: '/api/sop/main/save/unfoldTemplateContent',
+    method: 'post',
+    needToken: true,
+    data
+  })
+}
+
+// 测试SOP上传
+export function testSopUpload(data) {
+  return request({
+    url: '/api/sop/testSopUpload',
+    method: 'post',
+    needToken: true,
+    data
+  })
+}

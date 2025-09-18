@@ -16,7 +16,12 @@ import Print from 'vue-print-nb'
 import VueI18n from 'vue-i18n'
 Vue.use(Print)
 Vue.use(VueI18n)
-Vue.use(ElementUI, { size: 'small' })
+Vue.use(ElementUI, { 
+  size: 'small',
+  message: {
+    duration: 500
+  }
+})
 Vue.config.productionTip = false
 const i18n = new VueI18n({
   locale: 'zh-CN', // 语言标识

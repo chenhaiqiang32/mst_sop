@@ -51,7 +51,7 @@
       <div class="flow-desc-m"></div>
       <div class="flow-desc-r">
         <!-- GPS定位 -->
-        <div class="flow-desc-r-i">
+        <!-- <div class="flow-desc-r-i">
           <template v-if="$store.getters.flow.flowData.gpsRequire == 1">
             <img
               :src="require('@/assets/flow/menu/ic_positioning_s.png')"
@@ -70,7 +70,7 @@
               <span>{{ $t("m.m412") }} : {{ $t("m.m409") }}</span>
             </div>
           </template>
-        </div>
+        </div> -->
         <div class="flow-desc-r-l"></div>
         <!-- 全局录像 -->
         <div class="flow-desc-r-i">

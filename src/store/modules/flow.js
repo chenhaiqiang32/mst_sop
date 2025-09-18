@@ -33,7 +33,9 @@ import {
   getAiGenerateSop,
   sopAiTextGenerate,
   importLocalMapData,
-  approvalFlow
+  approvalFlow,
+  saveUnfoldTemplateContent,
+  testSopUpload
 } from '@/api/flow';
 import { param } from '@/utils';
 const state = {
@@ -620,7 +622,7 @@ const actions = {
         groupType: 4,
         // 自定义覆盖样式
         style: {}
-      },
+      }
       // {
       //   id: 'ar_recognition_template',
       //   type: 'ar_recognition',
@@ -802,6 +804,28 @@ const actions = {
   approvalFlow({ commit }, params) {
     return new Promise((resolve, reject) => {
       approvalFlow(params)
+        .then((response) => {
+          resolve(response);
+        })
+        .catch((error) => {
+          reject(error);
+        });
+    });
+  },
+  saveUnfoldTemplateContent({ commit }, params) {
+    return new Promise((resolve, reject) => {
+      saveUnfoldTemplateContent(params)
+        .then((response) => {
+          resolve(response);
+        })
+        .catch((error) => {
+          reject(error);
+        });
+    });
+  },
+  testSopUpload({ commit }, params) {
+    return new Promise((resolve, reject) => {
+      testSopUpload(params)
         .then((response) => {
           resolve(response);
         })

@@ -4,9 +4,9 @@
       <div class="menu-title">
         <img
           src="../../../assets/logo_icon.png"
-          style="height: 16px; margin-right: 8px"
+          style="height: 32px; margin-right: 8px"
         />
-        SOP流程设计平台
+        <!-- SOP流程设计平台 -->
       </div>
       <!-- <span v-if="$route.name == 'Home'">{{ $t("m.sideBar.d8") }}</span>
       <span v-if="$route.name == 'Files'">{{ $t("m.sideBar.d2") }}</span>

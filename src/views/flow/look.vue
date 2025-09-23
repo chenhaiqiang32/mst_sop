@@ -181,6 +181,23 @@ export default {
         this.handleClearInterval()
       }
       this.$store.commit('flow/SET_FLOWDATA', res.data)
+
+      // 验证和修复 templateContent 数据结构
+      if (!res.data.templateContent) {
+        res.data.templateContent = {
+          nodes: [],
+          edges: []
+        }
+      } else {
+        // 确保 nodes 和 edges 数组存在
+        if (!Array.isArray(res.data.templateContent.nodes)) {
+          res.data.templateContent.nodes = []
+        }
+        if (!Array.isArray(res.data.templateContent.edges)) {
+          res.data.templateContent.edges = []
+        }
+      }
+
       this.initData = res.data.templateContent
 
       // 注意：这里不检测嵌套流程，只在初始化时检测一次
@@ -204,6 +221,23 @@ export default {
         this.handleClearInterval()
       }
       this.$store.commit('flow/SET_FLOWDATA', res.data)
+
+      // 验证和修复 templateContent 数据结构
+      if (!res.data.templateContent) {
+        res.data.templateContent = {
+          nodes: [],
+          edges: []
+        }
+      } else {
+        // 确保 nodes 和 edges 数组存在
+        if (!Array.isArray(res.data.templateContent.nodes)) {
+          res.data.templateContent.nodes = []
+        }
+        if (!Array.isArray(res.data.templateContent.edges)) {
+          res.data.templateContent.edges = []
+        }
+      }
+
       this.initData = res.data.templateContent
 
       // 注意：这里不检测嵌套流程，只在初始化时检测一次
@@ -232,6 +266,42 @@ export default {
 
         // 处理返回的数据
         this.$store.commit('flow/SET_FLOWDATA', res.data)
+
+        // 验证和修复 templateContent 数据结构
+        if (!res.data.templateContent) {
+          res.data.templateContent = { nodes: [], edges: [] }
+        } else {
+          // 确保数组类型
+          if (!Array.isArray(res.data.templateContent.nodes)) {
+            res.data.templateContent.nodes = []
+          }
+          if (!Array.isArray(res.data.templateContent.edges)) {
+            res.data.templateContent.edges = []
+          }
+
+          // 过滤无效的边
+          res.data.templateContent.edges = res.data.templateContent.edges.filter(edge => {
+            if (!edge?.sourceNodeId || !edge?.targetNodeId) {
+              console.warn('发现无效的边数据，已过滤:', edge)
+              return false
+            }
+
+            const sourceNode = res.data.templateContent.nodes.find(node => node.id === edge.sourceNodeId)
+            const targetNode = res.data.templateContent.nodes.find(node => node.id === edge.targetNodeId)
+
+            if (!sourceNode || !targetNode) {
+              console.warn('边的源节点或目标节点不存在，已过滤:', {
+                edge,
+                sourceNode: !!sourceNode,
+                targetNode: !!targetNode
+              })
+              return false
+            }
+
+            return true
+          })
+        }
+
         this.initData = res.data.templateContent
 
         // 检测是否存在嵌套流程
@@ -278,6 +348,42 @@ export default {
 
         // 处理返回的数据
         this.$store.commit('flow/SET_FLOWDATA', res.data)
+
+        // 验证和修复 templateContent 数据结构
+        if (!res.data.templateContent) {
+          res.data.templateContent = { nodes: [], edges: [] }
+        } else {
+          // 确保数组类型
+          if (!Array.isArray(res.data.templateContent.nodes)) {
+            res.data.templateContent.nodes = []
+          }
+          if (!Array.isArray(res.data.templateContent.edges)) {
+            res.data.templateContent.edges = []
+          }
+
+          // 过滤无效的边
+          res.data.templateContent.edges = res.data.templateContent.edges.filter(edge => {
+            if (!edge?.sourceNodeId || !edge?.targetNodeId) {
+              console.warn('发现无效的边数据，已过滤:', edge)
+              return false
+            }
+
+            const sourceNode = res.data.templateContent.nodes.find(node => node.id === edge.sourceNodeId)
+            const targetNode = res.data.templateContent.nodes.find(node => node.id === edge.targetNodeId)
+
+            if (!sourceNode || !targetNode) {
+              console.warn('边的源节点或目标节点不存在，已过滤:', {
+                edge,
+                sourceNode: !!sourceNode,
+                targetNode: !!targetNode
+              })
+              return false
+            }
+
+            return true
+          })
+        }
+
         this.initData = res.data.templateContent
 
         // 注意：这里不重新检测嵌套流程，保持初始化时的检测结果

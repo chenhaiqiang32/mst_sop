@@ -319,22 +319,60 @@ export default {
         },
         plugins: [dagre]
       });
+
       this.handleRegisterNode();
       this.handleSetFlowConfig();
-      this.handleRenderFlowView(this.initData);
-      this.handleFlowMonitor();
 
-      this.beautifyStatus =
-        this.$store.getters.flow.flowData.beautifyStatus == 1 ? 0 : 1;
-      // this.handleBeautifyNode()
-      if (this.beautifyStatus != 1) {
-        this.handleBeautifyNode();
-      } else {
-        this.handleTranslateCenter();
-      }
+      this.$nextTick(() => {
+        this.handleRenderFlowView(this.initData);
+        this.handleFlowMonitor();
+
+        this.beautifyStatus = this.$store.getters.flow.flowData.beautifyStatus == 1 ? 0 : 1;
+        if (this.beautifyStatus != 1) {
+          this.handleBeautifyNode();
+        } else {
+          this.handleTranslateCenter();
+        }
+      });
     },
     handleRenderFlowView: function (data) {
-      this.lf.render(data);
+      // 验证数据结构
+      if (!data) {
+        data = { nodes: [], edges: [] };
+      } else {
+        // 确保数组类型
+        if (!Array.isArray(data.nodes)) data.nodes = [];
+        if (!Array.isArray(data.edges)) data.edges = [];
+
+        // 过滤无效的边
+        data.edges = data.edges.filter(edge => {
+          if (!edge?.sourceNodeId || !edge?.targetNodeId) {
+            console.warn('发现无效的边数据，已过滤:', edge);
+            return false;
+          }
+
+          const sourceNode = data.nodes.find(node => node.id === edge.sourceNodeId);
+          const targetNode = data.nodes.find(node => node.id === edge.targetNodeId);
+
+          if (!sourceNode || !targetNode) {
+            console.warn('边的源节点或目标节点不存在，已过滤:', {
+              edge,
+              sourceNode: !!sourceNode,
+              targetNode: !!targetNode
+            });
+            return false;
+          }
+
+          return true;
+        });
+      }
+
+      try {
+        this.lf.render(data);
+      } catch (error) {
+        console.error('LogicFlow 渲染失败:', error);
+        this.lf.render({ nodes: [], edges: [] });
+      }
     },
     handleRegisterNode: function () {
       registerStart(this.lf);

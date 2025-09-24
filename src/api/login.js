@@ -52,3 +52,12 @@ export function getArLoginQrCode() {
     needToken: true
   });
 }
+// 第三方免登录获取access_token
+export function getAccessTokenByCode(data) {
+  return request({
+    url: '/api/manage/workOrder/oauth/token',
+    method: 'post',
+    needToken: false,
+    data
+  });
+}

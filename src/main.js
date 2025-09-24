@@ -14,6 +14,8 @@ import zhLocale from 'element-ui/lib/locale/lang/zh-CN'
 import ElementLocale from 'element-ui/lib/locale'
 import Print from 'vue-print-nb'
 import VueI18n from 'vue-i18n'
+// 引入iframe通讯功能
+import iframeCommunication from '@/utils/iframe-communication'
 Vue.use(Print)
 Vue.use(VueI18n)
 Vue.use(ElementUI, { 
@@ -40,9 +42,13 @@ Vue.prototype.$il8n = i18n
 Vue.prototype.$bus = bus;
 ElementLocale.i18n((key, value) => i18n.t(key, value))
 
-new Vue({
+// 将Vue实例挂载到全局，供iframe通讯使用
+const app = new Vue({
   router,
   i18n,
   store,
   render: h => h(App)
 }).$mount('#app')
+
+// 将Vue实例挂载到window对象，供iframe通讯使用
+window.Vue = app;

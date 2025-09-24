@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>iframe通讯演示页面</title>
+    <title>第三方免登录测试页面</title>
     <style>
         * {
             margin: 0;
@@ -19,7 +19,7 @@
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 800px;
             margin: 0 auto;
             background: rgba(255, 255, 255, 0.95);
             border-radius: 15px;
@@ -40,9 +40,23 @@
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
         }
 
-        .header p {
-            font-size: 1.2em;
-            opacity: 0.9;
+        .status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .status.connected {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .status.disconnected {
+            background: #e74c3c;
+            color: white;
         }
 
         .content {
@@ -74,9 +88,7 @@
             color: #555;
         }
 
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
+        .form-group input {
             width: 100%;
             padding: 12px;
             border: 2px solid #e1e5e9;
@@ -85,17 +97,10 @@
             transition: border-color 0.3s ease;
         }
 
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
+        .form-group input:focus {
             outline: none;
             border-color: #4facfe;
             box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 100px;
         }
 
         .button-group {
@@ -136,16 +141,6 @@
             box-shadow: 0 8px 20px rgba(86, 171, 47, 0.3);
         }
 
-        .btn-warning {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-        }
-
-        .btn-warning:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(240, 147, 251, 0.3);
-        }
-
         .btn-info {
             background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
             color: white;
@@ -154,26 +149,6 @@
         .btn-info:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(79, 172, 254, 0.3);
-        }
-
-
-        .status {
-            display: inline-block;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: bold;
-            margin-left: 10px;
-        }
-
-        .status.connected {
-            background: #2ecc71;
-            color: white;
-        }
-
-        .status.disconnected {
-            background: #e74c3c;
-            color: white;
         }
 
         .iframe-container {
@@ -216,8 +191,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>🚀 iframe通讯演示</h1>
-           
+            <h1>🔐 第三方免登录测试</h1>
             <span class="status disconnected" id="connectionStatus">未连接</span>
         </div>
 
@@ -227,31 +201,32 @@
                 <h2>⚙️ iframe配置</h2>
                 <div class="form-group">
                     <label for="iframeUrl">iframe地址:</label>
-                    <input type="url" id="iframeUrl" placeholder="https://sopplatdev.sungrow.cn/sop" value="https://sopplatdev.sungrow.cn/sop">
+                    <input type="url" id="iframeUrl" placeholder="http://localhost:5173" value="http://localhost:7002/">
                 </div>
                 <div class="button-group">
                     <button class="btn btn-info" onclick="updateIframeFromInput()">更新iframe地址</button>
-                    <button class="btn btn-warning" onclick="resetIframeConfig()">重置为默认地址</button>
+                    <button class="btn btn-info" onclick="resetIframeConfig()">重置为默认地址</button>
                 </div>
             </div>
 
-            <!-- 多设备数据发送区域 -->
+            <!-- 第三方免登录测试区域 -->
             <div class="section">
-                <h2>数据发送</h2>
+                <h2>🔐 第三方免登录测试</h2>
                 <div class="form-group">
-                    <label for="deviceData">数据 (JSON格式):</label>
-                    <textarea id="deviceData" placeholder=''>{"deviceid": "Mesh_equipment_mtl"}</textarea>
+                    <label for="tokenCode">Token Code:</label>
+                    <input type="text" id="tokenCode" placeholder="输入token code" value="234234">
                 </div>
                 <div class="button-group">
-                    <button class="btn btn-primary" onclick="sendDeviceData()">发送数据</button>
+                    <button class="btn btn-primary" onclick="sendSystemLoadMessage()">发送免登录消息</button>
+                    <button class="btn btn-success" onclick="simulateOnLoadResponse()">模拟onLoad响应</button>
                 </div>
             </div>
 
-            <!-- 3D场景iframe -->
+            <!-- iframe显示区域 -->
             <div class="section">
-                <h2>子系统</h2>
+                <h2>📱 项目预览</h2>
                 <div class="iframe-container">
-                    <iframe id="sceneFrame" src="" title="3D场景"></iframe>
+                    <iframe id="sceneFrame" src="" title="项目iframe"></iframe>
                 </div>
             </div>
         </div>
@@ -260,7 +235,7 @@
     <script>
         // 配置对象 - 集中管理iframe地址
         const CONFIG = {
-            iframeUrl: 'http://localhost:5173'
+            iframeUrl: 'http://localhost:7002/'
         };
 
         // 更新iframe配置的函数
@@ -315,16 +290,43 @@
             if (event.origin !== CONFIG.iframeUrl) {
                 return;
             }
+            
+            console.log('📨 收到iframe消息:', event.data);
+            
+            // 处理onLoad消息
+            if (event.data.cmd === 'onLoad') {
+                sendMessage('systemLoad', 'eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJNYWdpYyIsImxvZ2luX3VzZXJfa2V5IjoiZmIzYjcxMjMtMmE5Yy00OGJlLWE5YzktOTc1YmQ5ODg3NGI5In0.DDoceEk0oUZO8jHBByo63yGTuTk9Eq141P7G1pC1otmzL-OOSqsOPfc2CRrTiZqXIMu-Y7li3KJGOfcjxv76Iw');
+            }
         });
 
-        // 发送多设备数据
-        function sendDeviceData() {
+        // 发送第三方免登录消息
+        function sendSystemLoadMessage() {
+            const tokenCode = document.getElementById('tokenCode').value.trim();
+            if (!tokenCode) {
+                alert('请输入token code');
+                return;
+            }
+            
+            const messageData = {
+                token: tokenCode
+            };
+            
+            sendMessage('systemLoad', messageData);
+            showMessage('已发送第三方免登录消息', 'info');
+        }
+        
+        // 模拟onLoad响应
+        function simulateOnLoadResponse() {
+            const message = {
+                type: 'onLoad',
+                timestamp: Date.now()
+            };
+            
             try {
-                const deviceDataText = document.getElementById('deviceData').value;
-                const deviceData = JSON.parse(deviceDataText);
-                sendMessage('systemLoad', deviceData);
+                sceneFrame.contentWindow.postMessage(message, CONFIG.iframeUrl);
+                showMessage('已模拟发送onLoad消息', 'info');
             } catch (error) {
-                alert('数据格式错误: ' + error.message);
+                alert('发送onLoad消息失败: ' + error.message);
             }
         }
 

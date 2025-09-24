@@ -3,6 +3,19 @@ import { bus } from '@/utils/event-bus';
 import { getToken, removeToken } from '@/utils/auth';
 import router from '@/router';
 import { isWujie } from '@/utils/wujie';
+
+// 全局语言状态管理
+let globalLanguage = 'zh-CN';
+
+// 设置全局语言的函数
+export const setGlobalLanguage = (language) => {
+  globalLanguage = language;
+};
+
+// 获取全局语言的函数
+export const getGlobalLanguage = () => {
+  return globalLanguage;
+};
 // create an axios instance
 const service = axios.create({
   baseURL: process.env.NODE_ENV == 'development' ? '/api' : '', // url = base url + request url
@@ -13,10 +26,10 @@ const service = axios.create({
 // request interceptor
 service.interceptors.request.use(
   (config) => {
-    const lang = localStorage.getItem('arco-locale');
-    if (lang == 'zh-CH') {
+    // 根据全局语言状态设置 Language 头部
+    if (globalLanguage === 'zh-CN') {
       config.headers.Language = 'zh';
-    } else if (lang == 'en-US') {
+    } else if (globalLanguage === 'en-US') {
       config.headers.Language = 'en';
     } else {
       config.headers.Language = 'zh';
@@ -26,6 +39,9 @@ service.interceptors.request.use(
       config.headers.Authorization = token;
     }
     config.headers['User-Client'] = '3';
+    // 动态设置语言头部
+    config.headers['Accept-Language'] = globalLanguage;
+    console.log('请求头部设置 - Accept-Language:', globalLanguage, 'Language:', config.headers.Language, 'URL:', config.url);
     return config;
   },
   (error) => {

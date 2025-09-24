@@ -61,6 +61,13 @@
                   上传pdf
                 </el-button>
               </template>
+              <el-button
+                  size="small"
+                  @click="handleToggleLanguage"
+                  :loading="loadingLanguage"
+                >
+                  {{ currentLanguage === 'zh-CN' ? '切换成英文' : '切换成中文' }}
+                </el-button>
             </div>
             <div class="ef-tooltar-r">
               <div class="ef-tooltar-rl">
@@ -119,6 +126,8 @@
 import FlowPanel from '@/components/logicflow/look'
 import html2canvas from 'html2canvas'
 import FileUploadUtil from '@/utils/fileUpload'
+import { TemplateTrans } from '@/utils'
+import { setGlobalLanguage, getGlobalLanguage } from '@/utils/request'
 export default {
   name: 'FlowAddView',
   components: {
@@ -135,10 +144,15 @@ export default {
       loadingSave: false,
       loadingSavePosition: false, // 新增：保存位置的加载状态
       isImplantMode: false, // 新增：标识当前是否为植入模式
-      hasNestedFlow: false // 新增：标识是否存在嵌套流程
+      hasNestedFlow: false, // 新增：标识是否存在嵌套流程
+      currentLanguage: 'zh-CN', // 当前语言状态
+      loadingLanguage: false // 语言切换加载状态
     }
   },
-  created() { },
+  created() {
+    // 初始化语言设置
+    this.currentLanguage = getGlobalLanguage()
+  },
   async mounted() {
     if (this.$route.query.type == 'sop_record') {
       this.handleClearInterval()
@@ -804,6 +818,52 @@ export default {
         this.$message.error('保存嵌套流程位置失败: ' + (error.message || '未知错误'))
       } finally {
         this.loadingSavePosition = false
+      }
+    },
+    // 切换语言
+    handleToggleLanguage: async function () {
+      this.loadingLanguage = true
+      try {
+        // 切换语言状态
+        this.currentLanguage = this.currentLanguage === 'zh-CN' ? 'en-US' : 'zh-CN'
+
+        // 更新全局语言设置
+        setGlobalLanguage(this.currentLanguage)
+        console.log('语言已切换为:', this.currentLanguage)
+
+        // 重新获取流程详情并渲染
+        await this.handleInitialFlowDetail()
+
+        // 如果当前有选中的节点，重新获取节点数据
+        const activeElement = this.$store.getters.flow.activeElement
+        if (activeElement && activeElement.type !== 'sequence') {
+          await this.handleRefreshNodeData(activeElement)
+        }
+      } catch (error) {
+        console.error('切换语言失败:', error)
+        // 如果失败，恢复原语言状态
+        this.currentLanguage = this.currentLanguage === 'zh-CN' ? 'en-US' : 'zh-CN'
+      } finally {
+        this.loadingLanguage = false
+      }
+    },
+    // 重新获取节点数据
+    handleRefreshNodeData: async function (node) {
+      try {
+        const res = await this.$store.dispatch('step/getNode', {
+          id: node.id
+        })
+        if (res.code != 200) {
+          this.$message.error(res.msg)
+          return false
+        }
+        this.$nextTick(() => {
+          const nodeFormData = TemplateTrans(node.type + '_template', res.data)
+          this.$store.commit('flow/SET_FLOWFORMDATA', nodeFormData)
+          this.$store.commit('flow/SET_FLOWTEMPLATEDATA', res.data.stepContent)
+        })
+      } catch (error) {
+        console.error('重新获取节点数据失败:', error)
       }
     }
   },

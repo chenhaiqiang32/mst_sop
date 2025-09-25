@@ -45,6 +45,16 @@ export function uploadFileMinio(data, headers) {
     headers
   });
 }
+
+export function getAwsParams(params) {
+  return request({
+    url: `/api/sop/file/upload-url`,
+    method: 'get',
+    needToken: true,
+    params
+  });
+}
+
 // 获取当前人员套餐
 export function companySetMeal(params) {
   return request({

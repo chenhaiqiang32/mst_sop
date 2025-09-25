@@ -98,8 +98,7 @@ import TabMain from '../common/tab.vue';
 import DynamicInstruction from '../common/dynamic_instruction.vue';
 import AttachmentMain from '../common/attachment.vue';
 import { ObjectTrans, checkHasWholeAngle } from '@/utils';
-import { COSUpload } from '@/utils/upload';
-import { uploadFileMinio } from '@/api/user';
+import FileUploadUtilNew from '@/utils/fileUploadNew';
 export default {
   name: 'multiFormView',
   props: ['lf'],
@@ -143,74 +142,30 @@ export default {
     handleUpload: async function (uploadData) {
       try {
         this.uploadLoadingVisible = true;
-        const that = this;
         const file = uploadData.file;
-        const filename = file.name;
-        const userInfo = this.$store.getters.user.userInfo;
-        const nowTime = new Date().getTime();
-        const path = `company_${userInfo.companyId}/sop_${this.$store.getters.flow.flowData.sopId}/step_${this.$store.getters.flow.flowFormData.stepId}/${nowTime}-${file.name}`;
-        const res = await that.$store.dispatch('user/getCOSParams', {
-          isTmp: 0,
-          name: filename,
-          path,
-          size: file.size
-        });
-        if (res.code !== 200) {
-          that.$message.error(res.msg);
-          return false;
-        }
-        if (!res.data.region) {
-          // 私有化上传
-          this.handlePrivateUpload(uploadData, res.data, `${res.data.basicPath}${path}`)
-        } else {
-          // 公有化上传
-          this.handlePublicUpload(uploadData, res.data, `${res.data.basicPath}${path}`)
-        }
-      } catch (error) {
+        const sopId = this.$store.getters.flow.flowData.sopId;
+        const stepId = this.$store.getters.flow.flowFormData.stepId;
 
-      } finally {
-        this.uploadLoadingVisible = false;
-      }
-    },
-    handlePublicUpload: async function (uploadData, uploadConfig, path) {
-      const cosRes = await COSUpload(uploadData.file, uploadConfig, path);
-      if (cosRes.statusCode == 200) {
+        console.log('上传文件名称:content_multimedia');
+        // 使用新的上传方法
+        const result = await FileUploadUtilNew.uploadFile(file, sopId, stepId, 'multimedia');
+
+        // 添加到多媒体列表
         const resArr = this.viewProps.multimedia
           ? ObjectTrans(this.viewProps.multimedia)
           : [];
         resArr.push({
-          url: `${uploadConfig.bucketUrl}${path}`,
-          type: uploadData.file.type.split('/')[0]
+          url: result.objectKey,
+          type: FileUploadUtilNew.getFileType(file)
         });
         this.$set(this.viewProps, 'multimedia', resArr);
-        this.uploadLoadingVisible = false;
-      } else {
+      } catch (error) {
+        console.error('上传失败:', error);
+        this.$message.error(error.message || '上传失败');
         uploadData.onError();
+      } finally {
         this.uploadLoadingVisible = false;
       }
-    },
-    handlePrivateUpload: async function (uploadData, uploadConfig, path) {
-      const formData = new FormData();
-      formData.append('file', uploadData.file);
-      formData.append('path', path);
-      const res = await uploadFileMinio(formData, {
-        token: uploadConfig.sessionToken
-      });
-      if (res.code != 200) {
-        this.uploadLoadingVisible = false;
-        this.$message.error(res.msg);
-        uploadData.onError();
-        return false;
-      }
-      const resArr = this.viewProps.multimedia
-        ? ObjectTrans(this.viewProps.multimedia)
-        : [];
-      resArr.push({
-        url: res.data.url,
-        type: uploadData.file.type.split('/')[0]
-      });
-      this.$set(this.viewProps, 'multimedia', resArr);
-      this.uploadLoadingVisible = false;
     },
     handleShowMulti: function (item) {
       window.open(item.url, '_blank');

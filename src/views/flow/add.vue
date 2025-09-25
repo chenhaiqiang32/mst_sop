@@ -398,8 +398,7 @@
 import flowPermission from '@/views/flow/components/flowPermission.vue'
 import FlowPanel from '@/components/logicflow/index'
 import { ObjectTrans, TemplateTrans, sleep } from '@/utils/index'
-import { COSUpload } from '@/utils/upload'
-import { uploadFileMinio } from '@/api/user'
+import FileUploadUtilNew from '@/utils/fileUploadNew'
 import { getUserInfo } from '@/utils/auth'
 export default {
   name: 'FlowAddView',
@@ -613,73 +612,39 @@ export default {
     handleUploadIcon: async function (uploadData) {
       try {
         this.flowFormData = ObjectTrans(this.$store.getters.flow.flowData)
-        const that = this
         this.iconLoading = true
         const file = uploadData.file
-        const filename = file.name
-        const isImg =
-          file.type === 'image/bmp' ||
-          file.type === 'image/png' ||
-          file.type === 'image/jpeg' ||
-          file.type === 'image/gif'
+        
+        // 验证文件类型
+        const isImg = FileUploadUtilNew.validateFileType(file, [
+          'image/bmp',
+          'image/png', 
+          'image/jpeg',
+          'image/gif'
+        ])
         if (!isImg) {
           this.iconLoading = false
           this.$message.warning(this.$t('m.m52'))
           uploadData.onError()
           return
         }
-        const userInfo = this.$store.getters.user.userInfo
-        const nowTime = new Date().getTime()
-        const path = `company_${userInfo.companyId}/sop_${this.$store.getters.flow.flowData.sopId}/icon/${nowTime}-${file.name}`
-        const res = await that.$store.dispatch('user/getCOSParams', {
-          isTmp: 0,
-          name: filename,
-          path,
-          size: file.size
-        })
-        if (res.code !== 200) {
-          that.$message.error(res.msg)
-          return false
-        }
-        if (!res.data.region) {
-          // 私有化上传
-          this.handlePrivateUploadIcon(uploadData, res.data, `${res.data.basicPath}${path}`)
-        } else {
-          // 公有化上传
-          this.handlePublicUploadIcon(uploadData, res.data, `${res.data.basicPath}${path}`)
-        }
+        
+        const sopId = this.$store.getters.flow.flowData.sopId
+        
+        // 使用新的上传方法
+        console.log('上传文件名称:add.vue');
+        const result = await FileUploadUtilNew.uploadFile(file, sopId, '', 'icon')
+        
+        // 更新图标URL
+        this.$set(this.flowFormData, 'iconUrl', result.objectKey)
+        this.handleGlobalPropertiesChange()
       } catch (error) {
-        console.log(error)
+        console.error('图标上传失败:', error)
+        this.$message.error(error.message || '图标上传失败')
+        uploadData.onError()
       } finally {
         this.iconLoading = false
       }
-    },
-    handlePublicUploadIcon: async function (uploadData, uploadConfig, path) {
-      const cosRes = await COSUpload(uploadData.file, uploadConfig, path)
-      if (cosRes.statusCode == 200) {
-        this.$set(this.flowFormData, 'iconUrl', `${uploadConfig.bucketUrl}${path}`)
-        this.handleGlobalPropertiesChange()
-        this.iconLoading = false
-      } else {
-        uploadData.onError()
-        this.iconLoading = false
-      }
-    },
-    handlePrivateUploadIcon: async function (uploadData, uploadConfig, path) {
-      const formData = new FormData()
-      formData.append('file', uploadData.file)
-      formData.append('path', path)
-      const res = await uploadFileMinio(formData, {
-        token: uploadConfig.sessionToken
-      })
-      if (res.code != 200) {
-        this.iconLoading = false
-        this.$message.error(res.msg)
-        uploadData.onError()
-        return false
-      }
-      this.iconLoading = false
-      this.handleGlobalPropertiesChange()
     },
     // 全局属性
     handleGlobalPropertiesChange: async function () {
@@ -812,67 +777,26 @@ export default {
     // AI上传视频
     handleAIUpload: async function (uploadData) {
       this.aiFileList = []
-      let url
       this.loadingText = this.$t('m.m384_2')
       this.aiUploadVisible = true
-      const that = this
-      const file = uploadData.file
-      const filename = file.name
-      const userInfo = this.$store.getters.user.userInfo
-      const nowTime = new Date().getTime()
-      const path = `company_${userInfo.companyId}/sop_${this.$store.getters.flow.flowData.sopId}/ai/${nowTime}-${file.name}`
-      const res = await that.$store.dispatch('user/getCOSParams', {
-        isTmp: 0,
-        name: filename,
-        path,
-        size: file.size
-      })
-      if (res.code !== 200) {
-        that.$message.error(res.msg)
+      
+      try {
+        const file = uploadData.file
+        const sopId = this.$store.getters.flow.flowData.sopId
+        
+        // 使用新的上传方法
+        const result = await FileUploadUtilNew.uploadFile(file, sopId, '', 'ai')
+        
+        this.aiVideoValue = result.objectKey
         this.aiUploadVisible = false
         this.uploadLoadingVisible = false
-      }
-      if (!res.data.region) {
-        // 私有化上传
-        url = await this.handlePrivateUploadAI(uploadData, res.data, `${res.data.basicPath}${path}`)
-      } else {
-        // 公有化上传
-        url = await this.handlePublicUploadAI(uploadData, res.data, `${res.data.basicPath}${path}`)
-      }
-      if (!url) {
+      } catch (error) {
+        console.error('AI视频上传失败:', error)
+        this.$message.error(error.message || 'AI视频上传失败')
         this.aiUploadVisible = false
         this.uploadLoadingVisible = false
-        return false
+        uploadData.onError()
       }
-      this.aiVideoValue = url
-    },
-    handlePublicUploadAI: async function (uploadData, uploadConfig, path) {
-      const cosRes = await COSUpload(uploadData.file, uploadConfig, path)
-      if (cosRes.statusCode == 200) {
-        this.aiUploadVisible = false
-        this.uploadLoadingVisible = false
-        return `${uploadConfig.bucketUrl}${path}`
-      } else {
-        this.aiUploadVisible = false
-        this.uploadLoadingVisible = false
-        return false
-      }
-    },
-    handlePrivateUploadAI: async function (uploadData, uploadConfig, path) {
-      const formData = new FormData()
-      formData.append('file', uploadData.file)
-      formData.append('path', path)
-      const res = await uploadFileMinio(formData, {
-        token: uploadConfig.sessionToken
-      })
-      if (res.code != 200) {
-        this.aiUploadVisible = false
-        this.uploadLoadingVisible = false
-        return false
-      }
-      this.aiUploadVisible = false
-      this.uploadLoadingVisible = false
-      return `${uploadConfig.bucketUrl}${path}`
     },
     handleIntervalAIGenerateRes: function () {
       const that = this

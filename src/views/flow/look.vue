@@ -125,7 +125,7 @@
 <script>
 import FlowPanel from '@/components/logicflow/look'
 import html2canvas from 'html2canvas'
-import FileUploadUtil from '@/utils/fileUpload'
+import FileUploadUtilNew from '@/utils/fileUploadNew'
 import { TemplateTrans } from '@/utils'
 import { setGlobalLanguage, getGlobalLanguage } from '@/utils/request'
 export default {
@@ -740,10 +740,13 @@ export default {
         const timestamp = new Date().toISOString().slice(0, 19).replace(/[:-]/g, '')
         const filename = `${flowName}_${timestamp}.png`
 
-        const imageFile = await FileUploadUtil.canvasToFile(canvas, filename, 'image/png', 1.0)
-        // 上传图片到文件服务器
-        const imageUrl = await FileUploadUtil.uploadFile(imageFile, this.$route.query.id, this.$store)
-        console.log('图片上传成功，URL:', imageUrl)
+        // 将Canvas转换为File对象
+        const imageFile = await this.canvasToFile(canvas, filename, 'image/png', 1.0)
+        // 使用新的上传方法上传图片到文件服务器
+        console.log('上传文件名称:look.vue');
+        const result = await FileUploadUtilNew.uploadFile(imageFile, this.$route.query.id, '', 'flowchart')
+        const imageUrl = result.objectKey
+        console.log('图片上传成功，ObjectKey:', imageUrl)
 
         // 调用测试SOP上传接口
         const uploadRes = await this.$store.dispatch('flow/testSopUpload', {
@@ -865,6 +868,19 @@ export default {
       } catch (error) {
         console.error('重新获取节点数据失败:', error)
       }
+    },
+    // 将Canvas转换为File对象
+    canvasToFile: function (canvas, filename = 'image.png', type = 'image/png', quality = 1.0) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) {
+            const file = new File([blob], filename, { type })
+            resolve(file)
+          } else {
+            reject(new Error('Canvas转换失败'))
+          }
+        }, type, quality)
+      })
     }
   },
   beforeDestroy() {

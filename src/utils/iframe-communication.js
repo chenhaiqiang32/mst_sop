@@ -61,17 +61,17 @@ class IframeCommunication {
     try {
       const { cmd, params } = event.data;
 
-      console.log('📨 收到父窗口消息:', { cmd, params });
+      // console.log('📨 收到父窗口消息:', { cmd, params });
 
       switch (cmd) {
         case 'systemLoad':
           await this.handleSystemLoad(params);
           break;
         default:
-          console.log('⚠️ 未知命令:', cmd);
+          // console.log('⚠️ 未知命令:', cmd);
       }
     } catch (error) {
-      console.error('❌ 处理消息失败:', error);
+      // console.error('❌ 处理消息失败:', error);
     }
   }
 

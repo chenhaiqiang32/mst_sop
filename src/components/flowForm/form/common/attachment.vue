@@ -59,9 +59,8 @@
 </template>
 <script>
 import { ObjectTrans, checkHasWholeAngle } from '@/utils';
-import { COSUpload } from '@/utils/upload';
 import CloudDocumentView from '../common/cloud_document.vue';
-import { uploadFileMinio } from '@/api/user';
+import FileUploadUtilNew from '@/utils/fileUploadNew';
 export default {
   name: 'nodeAttachment',
   props: ['attachmentProps'],
@@ -128,84 +127,32 @@ export default {
     handleUpload: async function (uploadData) {
       try {
         this.attachmentLoading = true;
-        const that = this;
         const file = uploadData.file;
-        const filename = file.name;
-        const userInfo = this.$store.getters.user.userInfo;
-        const nowTime = new Date().getTime();
-        const path = `company_${userInfo.companyId}/sop_${this.$store.getters.flow.flowData.sopId}/step_${this.$store.getters.flow.flowFormData.stepId}/${nowTime}-${file.name}`;
-        const res = await that.$store.dispatch('user/getCOSParams', {
-          isTmp: 0,
-          name: filename,
-          path,
-          size: file.size
-        });
-        if (res.code !== 200) {
-          that.$message.error(res.msg);
-          return false;
-        }
-        if (!res.data.region) {
-          // 私有化上传
-          this.handlePrivateUpload(uploadData, res.data, `${res.data.basicPath}${path}`)
-        } else {
-          // 公有化上传
-          this.handlePublicUpload(uploadData, res.data, `${res.data.basicPath}${path}`)
-        }
-      } catch (error) {
+        const sopId = this.$store.getters.flow.flowData.sopId;
+        const stepId = this.$store.getters.flow.flowFormData.stepId;
 
-      } finally {
-        this.attachmentLoading = false;
-      }
-    },
-    handlePublicUpload: async function (uploadData, uploadConfig, path) {
-      const cosRes = await COSUpload(uploadData.file, uploadConfig, path);
-      if (cosRes.statusCode == 200) {
+        // 使用新的上传方法
+        console.log('上传文件名称:attachment');
+        const result = await FileUploadUtilNew.uploadFile(file, sopId, stepId, 'attachment');
+
+        // 添加到附件列表
         const resArr = this.viewProps.attachmentUpload
           ? ObjectTrans(this.viewProps.attachmentUpload)
           : [];
         resArr.push({
-          url: `${uploadConfig.bucketUrl}${path}`,
-          type:
-            uploadData.file.type.split('/')[0] == 'application'
-              ? 'pdf'
-              : uploadData.file.type.split('/')[0],
-          name: uploadData.file.name
+          url: result.objectKey,
+          type: FileUploadUtilNew.getFileType(file) === 'application' ? 'pdf' : FileUploadUtilNew.getFileType(file),
+          name: file.name
         });
         this.$set(this.viewProps, 'attachmentUpload', resArr);
-        this.attachmentLoading = false;
-      } else {
+      } catch (error) {
+        console.error('上传失败:', error);
+        this.$message.error(error.message || '上传失败');
         uploadData.onError();
+      } finally {
         this.attachmentLoading = false;
       }
-    },
-    handlePrivateUpload: async function (uploadData, uploadConfig, path) {
-      const formData = new FormData();
-      formData.append('file', uploadData.file);
-      formData.append('path', path);
-      const res = await uploadFileMinio(formData, {
-        token: uploadConfig.sessionToken
-      });
-      if (res.code != 200) {
-        this.attachmentLoading = false;
-        this.$message.error(res.msg);
-        uploadData.onError();
-        return false;
-      }
-      const resArr = this.viewProps.attachmentUpload
-        ? ObjectTrans(this.viewProps.attachmentUpload)
-        : [];
-      resArr.push({
-        url: res.data.url,
-        type:
-          uploadData.file.type.split('/')[0] == 'application'
-            ? 'pdf'
-            : uploadData.file.type.split('/')[0],
-        name: uploadData.file.name
-      });
-      this.$set(this.viewProps, 'attachmentUpload', resArr);
-      this.attachmentLoading = false;
     }
-
   },
   beforeDestroy() {
     this.attachmentLoading = false;

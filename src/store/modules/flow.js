@@ -584,16 +584,16 @@ const actions = {
         // 自定义覆盖样式
         style: {}
       },
-      {
-        id: 'location_map_template',
-        type: 'location_map',
-        // name: '位置映射',
-        name: Vue.prototype.$il8n.t('m.m444'),
-        ico: require('@/assets/flow/node/location_map.png'),
-        groupType: 3,
-        // 自定义覆盖样式
-        style: {}
-      },
+      // {
+      //   id: 'location_map_template',
+      //   type: 'location_map',
+      //   // name: '位置映射',
+      //   name: Vue.prototype.$il8n.t('m.m444'),
+      //   ico: require('@/assets/flow/node/location_map.png'),
+      //   groupType: 3,
+      //   // 自定义覆盖样式
+      //   style: {}
+      // },
       // {
       //   id: "temperature_collect_template",
       //   type: "temperature_collect",

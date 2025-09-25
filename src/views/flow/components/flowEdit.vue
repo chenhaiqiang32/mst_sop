@@ -73,8 +73,7 @@
 
 <script>
 import { ObjectTrans } from '@/utils';
-import { COSUpload } from '@/utils/upload';
-import { uploadFileMinio } from '@/api/user';
+import FileUploadUtilNew from '@/utils/fileUploadNew';
 export default {
   props: ['propsParams'],
   data() {
@@ -108,91 +107,39 @@ export default {
       this.$set(this.flowFrom, 'gpsRequire', flowFrom.gpsRequire.toString());
     },
     handleUpload: async function (uploadData) {
-      if (this.$store.getters.common.projectVersions == 1) {
-        this.handlePublicUpload(uploadData);
-      } else if (this.$store.getters.common.projectVersions == 2) {
-        this.handlePrivateUpload(uploadData);
-      }
-    },
-    handlePublicUpload: async function (uploadData) {
-      const that = this;
-      this.iconLoading = true;
-      const file = uploadData.file;
-      const isImg =
-        file.type === 'image/bmp' ||
-        file.type === 'image/png' ||
-        file.type === 'image/jpeg' ||
-        file.type === 'image/gif';
-      if (!isImg) {
-        this.iconLoading = false;
-        this.$message.warning(this.$t('m.m52'));
-        uploadData.onError();
-        return;
-      }
-      const userInfo = this.$store.getters.user.userInfo;
-      const path = `/${userInfo.companyId}/sop/${this.flowFrom.sopId}/${file.name}`;
-      const res = await that.$store.dispatch('user/getCOSParams', {
-        isTmp: 0,
-        name: file.name,
-        path,
-        size: file.size
-      });
-      if (res.code == 200) {
-          if (!res.data.region) {
-            that.handlePrivateUpload(uploadData, res.data.sessionToken, res.data.basicPath);
-            return;
-          }
-        const cosRes = await COSUpload(
-          uploadData.file,
-          res.data,
-          `${res.data.basicPath}sop/${this.flowFrom.sopId}/${file.name}`
-        );
-        if (cosRes.statusCode == 200) {
-          this.$set(this.flowFrom, 'iconUrl', 'https://' + cosRes.Location);
-        } else {
-          uploadData.onError();
+      try {
+        this.iconLoading = true;
+        const file = uploadData.file;
+        
+        // 验证文件类型
+        const isImg = FileUploadUtilNew.validateFileType(file, [
+          'image/bmp',
+          'image/png', 
+          'image/jpeg',
+          'image/gif'
+        ]);
+        if (!isImg) {
           this.iconLoading = false;
-          return false;
+          this.$message.warning(this.$t('m.m52'));
+          uploadData.onError();
+          return;
         }
-      } else {
-        that.$message.error(res.msg);
-        this.iconLoading = false;
-        return false;
-      }
-      this.iconLoading = false;
-    },
-    handlePrivateUpload: async function (uploadData, token, basicPath) {
-      const that = this;
-      this.iconLoading = true;
-      const file = uploadData.file;
-      const isImg =
-        file.type === 'image/bmp' ||
-        file.type === 'image/png' ||
-        file.type === 'image/jpeg' ||
-        file.type === 'image/gif';
-      if (!isImg) {
-        this.iconLoading = false;
-        this.$message.warning(this.$t('m.m52'));
+        
+        const sopId = this.flowFrom.sopId;
+        
+        // 使用新的上传方法
+        console.log('上传文件名称:flowEdit.vue');
+        const result = await FileUploadUtilNew.uploadFile(file, sopId, '', 'icon');
+        
+        // 更新图标URL
+        this.$set(this.flowFrom, 'iconUrl', result.objectKey);
+      } catch (error) {
+        console.error('图标上传失败:', error);
+        this.$message.error(error.message || '图标上传失败');
         uploadData.onError();
-        return;
+      } finally {
+        this.iconLoading = false;
       }
-      const formData = new FormData();
-      formData.append('file', uploadData.file);
-      formData.append(
-        'path',
-        `/${basicPath}/sop/${this.flowFrom.sopId}/${uploadData.file.name}`
-      );
-      const res = await uploadFileMinio(formData, {
-        token
-      });
-      if (res.code != 200) {
-        this.uploadLoadingVisible = false;
-        this.$message.error(res.msg);
-        uploadData.onError();
-        return false;
-      }
-      this.$set(this.flowFrom, 'iconUrl', res.data.url);
-      this.iconLoading = false;
     },
     handleSave: function () {
       if (!this.flowFrom.sopName) {

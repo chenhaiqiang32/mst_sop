@@ -61,3 +61,13 @@ export function getAccessTokenByCode(data) {
     data
   });
 }
+
+// 批量获取存储桶预览URL
+export function getBatchPreviewUrls(data) {
+  return request({
+    url: '/api/sop/file/preview-url/batch',
+    method: 'post',
+    needToken: true,
+    data
+  });
+}

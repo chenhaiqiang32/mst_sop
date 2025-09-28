@@ -32,8 +32,8 @@
           <div class="form-node-m-i-res">
             <div class="form-node-m-i-res-i" v-for="(item, index) in viewProps.multimedia" :key="`multi_${index}`"
               @click="handleShowMulti(item)">
-              <video v-if="item.type == 'video'" :src="item.url"></video>
-              <img v-if="item.type == 'image'" :src="item.url" alt="" />
+              <video v-if="item.type == 'video'" :src="getReplacedUrl(item.url)"></video>
+              <img v-if="item.type == 'image'" :src="getReplacedUrl(item.url)" alt="" />
               <div class="img-del" @click.stop="handleDel(index)">
                 <i class="el-icon-remove"></i>
               </div>
@@ -68,8 +68,10 @@ import DynamicInstruction from '../common/dynamic_instruction.vue';
 import AttachmentMain from '../common/attachment.vue';
 import { ObjectTrans, checkHasWholeAngle } from '@/utils';
 import FileUploadUtilNew from '@/utils/fileUploadNew';
+import { bucketKeyMixin } from '@/utils/bucketKeyMixin';
 export default {
   name: 'multimediaFormView',
+  mixins: [bucketKeyMixin],
   props: ['lf'],
   data() {
     return {
@@ -117,11 +119,11 @@ export default {
         const file = uploadData.file;
         const sopId = this.$store.getters.flow.flowData.sopId;
         const stepId = this.$store.getters.flow.flowFormData.stepId;
-        
+
         // 使用新的上传方法
         console.log('上传文件名称:multimedia');
         const result = await FileUploadUtilNew.uploadFile(file, sopId, stepId, 'multimedia');
-        
+
         // 添加到多媒体列表
         const resArr = this.viewProps.multimedia
           ? ObjectTrans(this.viewProps.multimedia)
@@ -138,7 +140,7 @@ export default {
       } finally {
         this.uploadLoadingVisible = false;
       }
-    },
+    }
   }
 };
 </script>

@@ -3,6 +3,7 @@ import { bus } from '@/utils/event-bus';
 import { getToken, removeToken } from '@/utils/auth';
 import router from '@/router';
 import { isWujie } from '@/utils/wujie';
+import { getBatchPreviewUrls } from '@/api/login';
 
 // 全局语言状态管理
 let globalLanguage = 'zh-CN';
@@ -15,6 +16,111 @@ export const setGlobalLanguage = (language) => {
 // 获取全局语言的函数
 export const getGlobalLanguage = () => {
   return globalLanguage;
+};
+
+// 存储桶配置
+const BUCKET_KEYS = ['/sop/company_', 'sop/company_', 'avatar/1.png'];
+const EXCLUDE_URLS = ['/api/sop/file/upload-url'];
+
+// 检查字符串是否为存储桶key
+const isBucketKey = (str) => {
+  if (typeof str !== 'string') return false;
+
+  // 检查是否包含存储桶key模式
+  for (const bucketKey of BUCKET_KEYS) {
+    if (str.includes(bucketKey)) {
+      return true;
+    }
+  }
+
+  // 检查是否匹配存储桶URL模式 (sop/company_数字/...)
+  const bucketPattern = /^sop\/company_\d+\//;
+  if (bucketPattern.test(str)) {
+    return true;
+  }
+
+  return false;
+};
+
+// 递归遍历数据结构，收集存储桶keys
+const collectBucketKeys = (data, bucketKeys = new Set()) => {
+  if (typeof data === 'string') {
+    // 使用新的检测逻辑
+    if (isBucketKey(data)) {
+      bucketKeys.add(data);
+    }
+  } else if (Array.isArray(data)) {
+    data.forEach(item => collectBucketKeys(item, bucketKeys));
+  } else if (data && typeof data === 'object') {
+    Object.values(data).forEach(value => collectBucketKeys(value, bucketKeys));
+  }
+  return bucketKeys;
+};
+
+// 递归替换数据结构中的存储桶keys
+const replaceBucketKeys = (data, urlMap) => {
+  if (typeof data === 'string') {
+    // 使用新的检测逻辑
+    if (isBucketKey(data)) {
+      const previewUrl = urlMap[data];
+      if (previewUrl) {
+        return previewUrl;
+      }
+    }
+    return data;
+  } else if (Array.isArray(data)) {
+    return data.map(item => replaceBucketKeys(item, urlMap));
+  } else if (data && typeof data === 'object') {
+    const result = {};
+    for (const [key, value] of Object.entries(data)) {
+      result[key] = replaceBucketKeys(value, urlMap);
+    }
+    return result;
+  }
+  return data;
+};
+
+// 处理存储桶key替换
+const handleBucketKeyReplacement = async (data, requestUrl) => {
+  try {
+    // 检查是否需要处理存储桶key替换
+    const isGetRequest = true; // 这里假设是GET请求，实际应该从config中获取
+    const shouldExclude = EXCLUDE_URLS.some(url => requestUrl.includes(url));
+
+    if (shouldExclude) {
+      return data;
+    }
+
+    // 收集所有存储桶keys
+    const bucketKeys = collectBucketKeys(data);
+
+    if (bucketKeys.size === 0) {
+      return data;
+    }
+
+    // 调用批量获取预览URL接口
+    const response = await getBatchPreviewUrls({
+      objectKeys: Array.from(bucketKeys)
+    });
+
+    if (response && response.data) {
+      // 构建URL映射对象
+      const urlMap = {};
+      for (const [key, value] of Object.entries(response.data)) {
+        if (value && value.previewUrl) {
+          urlMap[key] = value.previewUrl;
+        }
+      }
+
+      // 替换数据中的存储桶keys
+      return replaceBucketKeys(data, urlMap);
+    }
+
+    return data;
+  } catch (error) {
+    console.error('处理存储桶key替换时出错:', error);
+    return data;
+  }
 };
 // create an axios instance
 const service = axios.create({
@@ -63,7 +169,7 @@ service.interceptors.response.use(
    * Here is just an example
    * You can also judge the status by HTTP Status Code
    */
-  (response) => {
+  async (response) => {
     const res = response.data;
     // if the custom code is not 20000, it is judged as an error.
     if ([401].includes(res.code)) {
@@ -87,6 +193,22 @@ service.interceptors.response.use(
       }
       return res;
     }
+
+    // 处理存储桶key替换（仅对GET请求且不在排除列表中的接口）
+    if (response.config.method === 'get') {
+      const requestUrl = response.config.url;
+      const shouldExclude = EXCLUDE_URLS.some(url => requestUrl.includes(url));
+      if (!shouldExclude) {
+        try {
+          const processedData = await handleBucketKeyReplacement(res, requestUrl);
+          return processedData;
+        } catch (error) {
+          console.error('处理存储桶key替换时出错:', error);
+          return res;
+        }
+      }
+    }
+
     return res;
   },
   (error) => {

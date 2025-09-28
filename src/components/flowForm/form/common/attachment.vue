@@ -20,11 +20,11 @@
       attachmentLoading ||
       (viewProps.attachmentUpload && viewProps.attachmentUpload.length > 0)
     ">
-      <div class="form-node-a-mi" v-for="(item, index) in viewProps.attachmentUpload" :key="`attach_${index}`"
+        <div class="form-node-a-mi" v-for="(item, index) in viewProps.attachmentUpload" :key="`attach_${index}`"
         @click="handleShowMulti(item)">
         <div class="form-node-a-mit">
-          <video v-if="item.type == 'video'" :src="item.url" :controls="false"></video>
-          <img v-if="item.type == 'image'" :src="item.url" alt="" />
+          <video v-if="item.type == 'video'" :src="getReplacedUrl(item.url)" :controls="false"></video>
+          <img v-if="item.type == 'image'" :src="getReplacedUrl(item.url)" alt="" />
           <img v-if="item.type == 'pdf'" :src="require('@/assets/image/icon/icon_pdf.png')" alt="" />
         </div>
         <el-tooltip class="item" effect="dark" :content="item.name" placement="top">
@@ -61,8 +61,10 @@
 import { ObjectTrans, checkHasWholeAngle } from '@/utils';
 import CloudDocumentView from '../common/cloud_document.vue';
 import FileUploadUtilNew from '@/utils/fileUploadNew';
+import { bucketKeyMixin } from '@/utils/bucketKeyMixin';
 export default {
   name: 'nodeAttachment',
+  mixins: [bucketKeyMixin],
   props: ['attachmentProps'],
   data() {
     return {

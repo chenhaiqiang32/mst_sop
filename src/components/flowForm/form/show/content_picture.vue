@@ -71,8 +71,8 @@
           <div class="form-node-m-i-res">
             <div class="form-node-m-i-res-i" v-for="(item, index) in viewProps.pictures" :key="`multi_${index}`"
               @click="handleShowMulti(item)">
-              <video v-if="item.type == 'video'" :src="item.url"></video>
-              <img v-if="item.type == 'image'" :src="item.url" alt="" />
+              <video v-if="item.type == 'video'" :src="getReplacedUrl(item.url)"></video>
+              <img v-if="item.type == 'image'" :src="getReplacedUrl(item.url)" alt="" />
               <div class="img-del" @click.stop="handleDel(index)">
                 <i class="el-icon-remove"></i>
               </div>
@@ -106,8 +106,10 @@ import DynamicInstruction from '../common/dynamic_instruction.vue';
 import AttachmentMain from '../common/attachment.vue';
 import { ObjectTrans } from '@/utils';
 import FileUploadUtilNew from '@/utils/fileUploadNew';
+import { bucketKeyMixin } from '@/utils/bucketKeyMixin';
 export default {
   name: 'contentPictureView',
+  mixins: [bucketKeyMixin],
   props: ['lf'],
   data() {
     return {
@@ -158,7 +160,7 @@ export default {
         console.log('上传文件名称:content_picture');
         // 使用新的上传方法
         const result = await FileUploadUtilNew.uploadFile(file, sopId, stepId, 'picture');
-        
+
         // 添加到图片列表
         const resArr = this.viewProps.pictures
           ? ObjectTrans(this.viewProps.pictures)
@@ -175,7 +177,7 @@ export default {
       } finally {
         this.uploadLoadingVisible = false;
       }
-    },
+    }
   }
 };
 </script>

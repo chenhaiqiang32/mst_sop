@@ -23,7 +23,7 @@
           :show-file-list="false"
           :http-request="handleUpload"
         >
-          <img v-if="flowFrom.iconUrl" :src="flowFrom.iconUrl" class="avatar" />
+          <img v-if="flowFrom.iconUrl" :src="getReplacedUrl(flowFrom.iconUrl)" class="avatar" />
           <i v-else class="el-icon-plus avatar-uploader-icon"></i>
         </el-upload>
       </el-form-item>
@@ -55,7 +55,9 @@
 <script>
 import { ObjectTrans } from '@/utils';
 import FileUploadUtilNew from '@/utils/fileUploadNew';
+import { bucketKeyMixin } from '@/utils/bucketKeyMixin';
 export default {
+  mixins: [bucketKeyMixin],
   props: ['propsParams'],
   data() {
     return {

@@ -64,8 +64,8 @@
           <div class="form-node-m-i-res">
             <div class="form-node-m-i-res-i" v-for="(item, index) in viewProps.multimedia" :key="`multi_${index}`"
               @click="handleShowMulti(item)">
-              <video v-if="item.type == 'video'" :src="item.url"></video>
-              <img v-if="item.type == 'image'" :src="item.url" alt="" />
+              <video v-if="item.type == 'video'" :src="getReplacedUrl(item.url)"></video>
+              <img v-if="item.type == 'image'" :src="getReplacedUrl(item.url)" alt="" />
               <div class="img-del" @click.stop="handleDel(index)">
                 <i class="el-icon-remove"></i>
               </div>
@@ -99,8 +99,10 @@ import DynamicInstruction from '../common/dynamic_instruction.vue';
 import AttachmentMain from '../common/attachment.vue';
 import { ObjectTrans, checkHasWholeAngle } from '@/utils';
 import FileUploadUtilNew from '@/utils/fileUploadNew';
+import { bucketKeyMixin } from '@/utils/bucketKeyMixin';
 export default {
   name: 'multiFormView',
+  mixins: [bucketKeyMixin],
   props: ['lf'],
   data() {
     return {

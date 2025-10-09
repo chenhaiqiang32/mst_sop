@@ -19,16 +19,16 @@ export const getGlobalLanguage = () => {
 };
 
 // 存储桶配置
-const BUCKET_KEYS = ['/sop/company_', 'sop/company_', 'avatar/1.png'];
+const BUCKET_KEYS = ['sop/company_', 'avatar/'];
 const EXCLUDE_URLS = ['/api/sop/file/upload-url'];
 
 // 检查字符串是否为存储桶key
 const isBucketKey = (str) => {
   if (typeof str !== 'string') return false;
 
-  // 检查是否包含存储桶key模式
+  // 检查字符串是否以存储桶key模式开头
   for (const bucketKey of BUCKET_KEYS) {
-    if (str.includes(bucketKey)) {
+    if (str.startsWith(bucketKey)) {
       return true;
     }
   }

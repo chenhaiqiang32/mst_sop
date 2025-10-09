@@ -151,6 +151,24 @@
             </template>
           </template>
         </el-table-column>
+        <el-table-column label="流程反馈" align="center" width="120">
+          <template slot-scope="scope">
+            <div v-if="scope.row.feedbackContent && scope.row.feedbackContent.length > 0" class="feedback-content">
+              <div v-for="(item, index) in scope.row.feedbackContent" :key="`feedback_${index}`" class="feedback-item">
+                <template v-if="item.type === 'image'">
+                  <img :src="item.url" alt="反馈图片" class="feedback-img" @click="previewImage(item.url)" />
+                </template>
+                <template v-else-if="item.type === 'video'">
+                  <a :href="item.url" target="_blank" class="feedback-link">{{ $t('m.m282') }}</a>
+                </template>
+                <template v-else-if="item.type === 'audio'">
+                  <a :href="item.url" target="_blank" class="feedback-link">{{ $t('m.m283') }}</a>
+                </template>
+              </div>
+            </div>
+            <span v-else>-</span>
+          </template>
+        </el-table-column>
         <el-table-column :label="$t('m.m432')" align="center" width="90">
           <template slot-scope="scope">
             <div class="require-main column" v-if="scope.row.templateKey == 'single_option_template' ||
@@ -262,6 +280,24 @@
               </template>
             </template>
           </el-table-column>
+          <el-table-column label="流程反馈" align="center" width="120">
+            <template slot-scope="scope">
+              <div v-if="scope.row.feedbackContent && scope.row.feedbackContent.length > 0" class="feedback-content">
+                <div v-for="(item, index) in scope.row.feedbackContent" :key="`feedback_${index}`" class="feedback-item">
+                  <template v-if="item.type === 'image'">
+                    <img :src="item.url" alt="反馈图片" class="feedback-img" @click="previewImage(item.url)" />
+                  </template>
+                  <template v-else-if="item.type === 'video'">
+                    <a :href="item.url" target="_blank" class="feedback-link">{{ $t('m.m282') }}</a>
+                  </template>
+                  <template v-else-if="item.type === 'audio'">
+                    <a :href="item.url" target="_blank" class="feedback-link">{{ $t('m.m283') }}</a>
+                  </template>
+                </div>
+              </div>
+              <span v-else>-</span>
+            </template>
+          </el-table-column>
           <el-table-column :label="$t('m.m432')" align="center" width="90">
             <template slot-scope="scope">
               <div class="require-main column" v-if="scope.row.templateKey == 'single_option_template' ||
@@ -356,6 +392,10 @@ export default {
   },
   mounted() { },
   methods: {
+    previewImage: function (url) {
+      // 使用 window.open 在新窗口中预览图片
+      window.open(url, '_blank')
+    },
     showFeedbackCss: function (item) {
       if (item.status === 1) {
         return 'normal'
@@ -553,6 +593,42 @@ export default {
 
       .error {
         color: #FF5858;
+      }
+    }
+  }
+
+  .feedback-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    .feedback-item {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+
+      .feedback-img {
+        max-width: 80px;
+        max-height: 80px;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: transform 0.2s;
+
+        &:hover {
+          transform: scale(1.1);
+        }
+      }
+
+      .feedback-link {
+        color: #409EFF;
+        text-decoration: none;
+        font-size: 14px;
+
+        &:hover {
+          text-decoration: underline;
+        }
       }
     }
   }

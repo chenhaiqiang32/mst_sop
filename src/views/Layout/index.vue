@@ -45,9 +45,9 @@ export default {
           return
         }
         removeToken()
-        this.$router.push({
-          path: '/login'
-        })
+        // this.$router.push({
+        //   path: '/login'
+        // })
       }
     },
     handleMinorTokenRefresh: function () {

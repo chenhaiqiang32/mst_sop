@@ -574,16 +574,16 @@ const actions = {
         // 自定义覆盖样式
         style: {}
       },
-      {
-        id: 'location_report_template',
-        type: 'location_report',
-        // name: '位置上报',
-        name: Vue.prototype.$il8n.t('m.m197'),
-        ico: require('@/assets/flow/node/location_report.png'),
-        groupType: 3,
-        // 自定义覆盖样式
-        style: {}
-      },
+      // {
+      //   id: 'location_report_template',
+      //   type: 'location_report',
+      //   // name: '位置上报',
+      //   name: Vue.prototype.$il8n.t('m.m197'),
+      //   ico: require('@/assets/flow/node/location_report.png'),
+      //   groupType: 3,
+      //   // 自定义覆盖样式
+      //   style: {}
+      // },
       // {
       //   id: 'location_map_template',
       //   type: 'location_map',

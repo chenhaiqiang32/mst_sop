@@ -44,3 +44,12 @@ export function exportRecordExcel(data) {
     responseType: 'arraybuffer'
   })
 }
+
+export function saveImageUrl(data) {
+  return request({
+    url: `/api/sop/record/report/saveImageUrl`,
+    method: 'post',
+    needToken: true,
+    data
+  })
+}

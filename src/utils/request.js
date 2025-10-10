@@ -19,7 +19,7 @@ export const getGlobalLanguage = () => {
 };
 
 // 存储桶配置
-const BUCKET_KEYS = ['sop/company_', 'avatar/'];
+const BUCKET_KEYS = ['sop/company_', 'avatar/', '/prod/sop/company_'];
 const EXCLUDE_URLS = ['/api/sop/file/upload-url'];
 
 // 检查字符串是否为存储桶key

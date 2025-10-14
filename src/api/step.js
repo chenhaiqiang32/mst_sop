@@ -19,10 +19,10 @@ export function addNode(data) {
 // 删除节点
 export function delNode(data) {
   return request({
-    url: `/api/sop/step/${data.id}`,
-    method: 'delete',
+    url: `/api/sop/step/delete/${data.id}`,
+    method: 'post',
     needToken: true
-  })
+  });
 }
 // 复制节点
 export function copyNode(data) {

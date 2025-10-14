@@ -19,10 +19,10 @@ export function addCondition(data) {
 // 删除条件
 export function delCondition(data) {
   return request({
-    url: `/api/sop/step/condition/${data.id}`,
-    method: 'delete',
+    url: `/api/sop/step/condition/delete/${data.id}`,
+    method: 'post',
     needToken: true
-  })
+  });
 }
 // 变更条件
 export function updateCondition(data) {

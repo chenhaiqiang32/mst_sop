@@ -21,10 +21,10 @@ export function updateGroup(data) {
 // 删除组
 export function delGroup(data) {
   return request({
-    url: `/api/sop/team/${data.teamId}`,
-    method: 'delete',
+    url: `/api/sop/team/delete/${data.teamId}`,
+    method: 'post',
     needToken: true
-  })
+  });
 }
 // 组列表
 export function getGroupList(params) {
@@ -72,10 +72,10 @@ export function addGroupSop(data) {
 }
 export function delGroupSop(data) {
   return request({
-    url: `/api/sop/team/sop/relation/${data.relationId}`,
-    method: 'delete',
+    url: `/api/sop/team/sop/relation/delete/${data.relationId}`,
+    method: 'post',
     needToken: true
-  })
+  });
 }
 // 执行人
 export function getGroupExecutorList(params) {
@@ -97,10 +97,10 @@ export function addGroupExecutor(data) {
 // 删除执行人
 export function delGroupExecutor(data) {
   return request({
-    url: `/api/sop/team/permission/${data.permissionId}`,
-    method: 'delete',
+    url: `/api/sop/team/permission/delete/${data.permissionId}`,
+    method: 'post',
     needToken: true
-  })
+  });
 }
 // 流程
 // SOP板块数据接口

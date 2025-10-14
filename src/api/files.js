@@ -86,7 +86,7 @@ export function editSopPermission(data) {
 export function removeSopPermission(data) {
   return request({
     url: `/api/sop/permission/remove/${data.id}`,
-    method: 'delete',
+    method: 'post',
     needToken: true
   })
 }
@@ -103,7 +103,7 @@ export function dropDirSort(data) {
 export function batchDelFolder(data) {
   return request({
     url: `/api/sop/dir/batch`,
-    method: 'delete',
+    method: 'post',
     needToken: true,
     data
   })

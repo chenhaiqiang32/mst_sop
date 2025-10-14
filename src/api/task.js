@@ -57,10 +57,10 @@ export function updateTaskPlanStatus(data) {
 // 删除设计
 export function delTaskPlan(data) {
   return request({
-    url: `/api/sop/task/plan/${data.planId}`,
-    method: 'delete',
+    url: `/api/sop/task/plan/delete/${data.planId}`,
+    method: 'post',
     needToken: true
-  })
+  });
 }
 
 // 任务设计详情
@@ -112,10 +112,10 @@ export function addPlanExecutor(data) {
 // 删除执行人
 export function delPlanExecutor(data) {
   return request({
-    url: `/api/sop/task/permission/${data.permissionId}`,
-    method: 'delete',
+    url: `/api/sop/task/permission/delete/${data.permissionId}`,
+    method: 'post',
     needToken: true
-  })
+  });
 }
 
 // 节假日
@@ -138,10 +138,10 @@ export function saveExclude(data) {
 // 删除节假日
 export function delExclude(data) {
   return request({
-    url: `/api/sop/task/plan/exclude/${data.excludeId}`,
-    method: 'delete',
+    url: `/api/sop/task/plan/exclude/delete/${data.excludeId}`,
+    method: 'post',
     needToken: true
-  })
+  });
 }
 // 追加
 export function getIncludeList(params) {
@@ -163,10 +163,10 @@ export function saveInclude(data) {
 // 删除追加
 export function delInclude(data) {
   return request({
-    url: `/api/sop/task/plan/include/${data.excludeId}`,
-    method: 'delete',
+    url: `/api/sop/task/plan/include/delete/${data.excludeId}`,
+    method: 'post',
     needToken: true
-  })
+  });
 }
 
 // 任务

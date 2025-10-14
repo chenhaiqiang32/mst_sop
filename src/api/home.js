@@ -23,7 +23,7 @@ export function getRecentlySevenSop(params) {
 export function removeSopByLastWeek(params) {
   return request({
     url: `/api/sop/view/ignore`,
-    method: 'delete',
+    method: 'post',
     needToken: true,
     params
   })

@@ -37,24 +37,24 @@ export function publishFlow(data) {
 // 删除流程
 export function delFlow(data) {
   return request({
-    url: `/api/sop/main/${data.id}`,
-    method: 'delete',
+    url: `/api/sop/main/delete/${data.id}`,
+    method: 'post',
     needToken: true
-  })
+  });
 }
 // 强制删除
 export function deleteFlow(data) {
   return request({
-    url: `/api/sop/main/force/${data.id}`,
-    method: 'delete',
+    url: `/api/sop/main/force/delete/${data.id}`,
+    method: 'post',
     needToken: true
-  })
+  });
 }
 // 批量清空
 export function clearFlow(data) {
   return request({
     url: `/api/sop/garbage/clear`,
-    method: 'delete',
+    method: 'post',
     needToken: true,
     data: data.sopIds
   })
@@ -95,10 +95,10 @@ export function updateCollect(data) {
 // 取消星标
 export function cancelCollect(data) {
   return request({
-    url: `/api/sop/collect/${data.sopId}`,
-    method: 'delete',
+    url: `/api/sop/collect/delete/${data.sopId}`,
+    method: 'post',
     needToken: true
-  })
+  });
 }
 // 更新执行人
 export function updateExecUser(data) {
@@ -156,7 +156,7 @@ export function arUploadImg(data) {
 export function arDeleteImg(data) {
   return request({
     url: `/api/sop/step/ar/delete`,
-    method: 'delete',
+    method: 'post',
     needToken: true,
     data: {
       url: data.imageId,
@@ -166,11 +166,11 @@ export function arDeleteImg(data) {
 }
 export function batchDelSop(data) {
   return request({
-    url: `/api/sop/main/batch`,
-    method: 'delete',
+    url: `/api/sop/main/delete/batch`,
+    method: 'post',
     needToken: true,
     data
-  })
+  });
 }
 
 export function setCreatePermission(data) {
@@ -203,7 +203,7 @@ export function sopBatchMoveToFolder(data) {
 export function sopBatchDestroyFolder(data) {
   return request({
     url: `/api/sop/main/destroy/batch`,
-    method: 'delete',
+    method: 'post',
     needToken: true,
     data
   })

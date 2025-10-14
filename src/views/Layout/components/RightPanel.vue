@@ -1,8 +1,8 @@
 <template>
   <div class="right_panel wsl-scroll">
-    <!-- <div class="home-top" v-show="!isWujie">
+    <div class="home-top" v-show="false">
       <nav-bar></nav-bar>
-    </div> -->
+    </div>
     <div style="display: flex; flex: 1; height: 100%;">
       <div class="page-left">
         <side-bar class="sidebar-container" />

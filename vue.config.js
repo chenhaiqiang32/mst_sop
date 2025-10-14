@@ -48,6 +48,7 @@ module.exports = defineConfig({
     proxy: {
       '/api': {
         target: 'https://192.168.1.88:9012',
+        // target: 'http://192.168.1.133:8000',
         // target: 'https://sopplatdev.sungrow.cn',
         // target: 'https://ucenter.teamhelper.cn',
         // target: 'http://localhost:3000', // todo 微前端webpack 需要代理到主基座应用

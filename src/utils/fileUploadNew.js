@@ -77,13 +77,25 @@ export default class FileUploadUtilNew {
    */
   static async uploadToBucket(file, uploadUrl) {
     try {
-      // 处理 uploadUrl：将 /api/storage/ 之前的内容替换成 /api
+      // 处理 uploadUrl：本地环境需要拼接 /api 走代理，线上环境直接使用原地址
       let processedUrl = uploadUrl
       const storageIndex = uploadUrl.indexOf('/api/storage/')
+
       if (storageIndex !== -1) {
-        processedUrl = '/api' + uploadUrl.substring(storageIndex)
-        console.log('原始上传地址:', uploadUrl)
-        console.log('处理后上传地址:', processedUrl)
+        // 判断是否为本地环境
+        const isLocal = process.env.NODE_ENV === 'development' ||
+                       window.location.hostname === 'localhost' ||
+                       window.location.hostname === '127.0.0.1'
+
+        if (isLocal) {
+          // 本地环境：提取 /api/storage/ 之后的路径，拼接 /api 前缀走代理
+          processedUrl = '/api' + uploadUrl.substring(storageIndex)
+          console.log('本地环境 - 原始上传地址:', uploadUrl)
+          console.log('本地环境 - 处理后地址:', processedUrl)
+        } else {
+          // 线上环境：直接使用原地址，不需要代理
+          console.log('线上环境 - 使用原始地址:', uploadUrl)
+        }
       }
 
       const response = await fetch(processedUrl, {

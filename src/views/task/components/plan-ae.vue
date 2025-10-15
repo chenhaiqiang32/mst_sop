@@ -467,6 +467,24 @@ export default {
             // message: '请选择计划日期'
             message: this.$t('m.m139')
           }
+        ],
+        taskTimes: [
+          {
+            required: true,
+            validator: (rule, value, callback) => {
+              if (!value || value.length === 0) {
+                callback(new Error(this.$t('m.m124')));
+              } else {
+                const hasEmpty = value.some(item => !item.startTime || !item.endTime);
+                if (hasEmpty) {
+                  callback(new Error(this.$t('m.m124')));
+                } else {
+                  callback();
+                }
+              }
+            },
+            trigger: 'change'
+          }
         ]
       },
       cycleUnitList: [

@@ -83,13 +83,13 @@
               </el-tooltip>
             </template>
           </el-table-column>
-          <el-table-column prop="voidArImageUrl" :label="$t('m.m330')" width="150">
+          <!-- <el-table-column prop="voidArImageUrl" :label="$t('m.m330')" width="150">
             <template slot-scope="scope" v-if="scope.row.voidArImageUrl">
               <div class="table-m" @click.stop="handleOpenCheckARImage(scope.row.voidArImageUrl)">
                 <img class="table-icon" :src="scope.row.voidArImageUrl" alt="" />
               </div>
             </template>
-          </el-table-column>
+          </el-table-column> -->
           <el-table-column prop="masterName" :label="$t('m.m22')" width="120">
           </el-table-column>
           <el-table-column :label="$t('m.m502')" width="100">
@@ -223,9 +223,9 @@
                 <span>{{ $t("m.m10") }}</span>
               </div>
               <!-- Ar识别图 -->
-              <div class="b_m_li btn_blue" v-if="sopArMarkerBtnVisible" @click="handleBMSopArMarker">
+              <!-- <div class="b_m_li btn_blue" v-if="sopArMarkerBtnVisible" @click="handleBMSopArMarker">
                 <span>{{ $t("m.m330") }}</span>
-              </div>
+              </div> -->
               <!-- 测试发布 -->
               <div
                 class="b_m_li btn_blue"
@@ -278,9 +278,9 @@
       <flow-operator :propsParams="propsParams" @handleOperatorClose="handleOperatorClose"></flow-operator>
     </el-dialog>
     <!-- Ar识别图 -->
-    <el-dialog :title="$t('m.m330')" :visible.sync="arPicVisible" v-if="arPicVisible" :close-on-click-modal="false">
+    <!-- <el-dialog :title="$t('m.m330')" :visible.sync="arPicVisible" v-if="arPicVisible" :close-on-click-modal="false">
       <flow-ar-pic :propsParams="propsParams" @handleARPictureClose="handleARPictureClose"></flow-ar-pic>
-    </el-dialog>
+    </el-dialog> -->
     <!-- 转移权限 -->
     <el-dialog :title="`${$t('m.m366')}`" width="25rem" :visible.sync="permissionMoveDialogVisible"
       v-if="permissionMoveDialogVisible" :close-on-click-modal="false">

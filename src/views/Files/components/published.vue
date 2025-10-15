@@ -133,13 +133,13 @@
                 </el-tooltip>
               </template>
             </el-table-column>
-            <el-table-column prop="voidArImageUrl" :label="$t('m.m330')" width="150">
+            <!-- <el-table-column prop="voidArImageUrl" :label="$t('m.m330')" width="150">
               <template slot-scope="scope" v-if="scope.row.voidArImageUrl">
                 <div class="table-m" @click.stop="handleOpenCheckARImage(scope.row.voidArImageUrl)">
                   <img class="table-icon" :src="scope.row.voidArImageUrl" alt="" />
                 </div>
               </template>
-            </el-table-column>
+            </el-table-column> -->
             <el-table-column prop="masterName" :label="$t('m.m22')" width="120">
             </el-table-column>
             <el-table-column :label="$t('m.m373')" width="120">
@@ -277,9 +277,9 @@
                 <span>{{ $t('m.m353') }}</span>
               </div> -->
                 <!-- Ar识别图 -->
-                <div class="b_m_li btn_blue" v-if="sopArMarkerBtnVisible" @click="handleBMSopArMarker">
+                <!-- <div class="b_m_li btn_blue" v-if="sopArMarkerBtnVisible" @click="handleBMSopArMarker">
                   <span>{{ $t("m.m330") }}</span>
-                </div>
+                </div> -->
                 <!-- 测试发布 -->
                 <!-- <div class="b_m_li btn_blue" v-if="sopTestPublishBtnVisible" @click="handleBMTestPublish">
                   <span>{{ $t('m.m14') }}</span>
@@ -469,9 +469,9 @@
                   <span>{{ $t("m.m375") }}</span>
                 </div>
                 <!-- Ar识别图 -->
-                <div class="b_m_li btn_blue" v-if="sopArMarkerBtnVisible" @click="handleBMSopArMarker">
+                <!-- <div class="b_m_li btn_blue" v-if="sopArMarkerBtnVisible" @click="handleBMSopArMarker">
                   <span>{{ $t("m.m330") }}</span>
-                </div>
+                </div> -->
                 <!-- 测试发布 -->
                 <!-- <div class="b_m_li btn_blue" v-if="sopTestPublishBtnVisible" @click="handleBMTestPublish">
                   <span>{{ $t('m.m14') }}</span>
@@ -546,9 +546,9 @@
       <flow-folder-move-vue :flowFolderParams="propsParams"
         @handleSopMoveClose="handleSopMoveClose"></flow-folder-move-vue>
     </el-dialog>
-    <el-dialog :title="$t('m.m330')" :visible.sync="arPicVisible" v-if="arPicVisible" :close-on-click-modal="false">
+    <!-- <el-dialog :title="$t('m.m330')" :visible.sync="arPicVisible" v-if="arPicVisible" :close-on-click-modal="false">
       <flow-ar-pic :propsParams="propsParams" @handleARPictureClose="handleARPictureClose"></flow-ar-pic>
-    </el-dialog>
+    </el-dialog> -->
   </div>
 </template>
 

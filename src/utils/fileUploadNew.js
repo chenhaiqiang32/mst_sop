@@ -23,10 +23,10 @@ export default class FileUploadUtilNew {
 
       // 2. 获取存储桶信息
       const bucketInfo = await this.getBucketInfo(objectKey);
-      
+
       // 3. 上传文件到存储桶
       await this.uploadToBucket(file, bucketInfo.uploadUrl);
-      
+
       // 4. 返回结果
       return {
         url: bucketInfo.previewUrl,
@@ -46,7 +46,7 @@ export default class FileUploadUtilNew {
   static async getBucketInfo(objectKey) {
     try {
       const response = await getAwsParams({
-        fileName: objectKey,
+        fileName: objectKey
       });
 
       if (response.code !== 200) {
@@ -77,7 +77,16 @@ export default class FileUploadUtilNew {
    */
   static async uploadToBucket(file, uploadUrl) {
     try {
-      const response = await fetch(uploadUrl, {
+      // 处理 uploadUrl：将 /api/storage/ 之前的内容替换成 /api
+      let processedUrl = uploadUrl
+      const storageIndex = uploadUrl.indexOf('/api/storage/')
+      if (storageIndex !== -1) {
+        processedUrl = '/api' + uploadUrl.substring(storageIndex)
+        console.log('原始上传地址:', uploadUrl)
+        console.log('处理后上传地址:', processedUrl)
+      }
+
+      const response = await fetch(processedUrl, {
         method: 'PUT',
         body: file,
         headers: {

@@ -21,6 +21,8 @@ export const getGlobalLanguage = () => {
 // 存储桶配置
 const BUCKET_KEYS = ['sop/company_', 'avatar/', '/prod/sop/company_'];
 const EXCLUDE_URLS = ['/api/sop/file/upload-url'];
+// POST 请求白名单：需要进行存储桶key替换的POST接口
+const POST_INCLUDE_URLS = ['/api/sop/main'];
 
 // 检查字符串是否为存储桶key
 const isBucketKey = (str) => {
@@ -194,18 +196,30 @@ service.interceptors.response.use(
       return res;
     }
 
-    // 处理存储桶key替换（仅对GET请求且不在排除列表中的接口）
-    if (response.config.method === 'get') {
-      const requestUrl = response.config.url;
+    // 处理存储桶key替换
+    const requestUrl = response.config.url;
+    const method = response.config.method;
+    let shouldProcess = false;
+
+    // GET请求：不在排除列表中则处理
+    if (method === 'get') {
       const shouldExclude = EXCLUDE_URLS.some(url => requestUrl.includes(url));
-      if (!shouldExclude) {
-        try {
-          const processedData = await handleBucketKeyReplacement(res, requestUrl);
-          return processedData;
-        } catch (error) {
-          console.error('处理存储桶key替换时出错:', error);
-          return res;
-        }
+      shouldProcess = !shouldExclude;
+    }
+
+    // POST请求：在白名单中则处理
+    if (method === 'post') {
+      console.log('POST请求:', requestUrl);
+      shouldProcess = POST_INCLUDE_URLS.some(url => requestUrl.includes(url));
+    }
+
+    if (shouldProcess) {
+      try {
+        const processedData = await handleBucketKeyReplacement(res, requestUrl);
+        return processedData;
+      } catch (error) {
+        console.error('处理存储桶key替换时出错:', error);
+        return res;
       }
     }
 

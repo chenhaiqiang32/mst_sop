@@ -19,7 +19,14 @@ export const getGlobalLanguage = () => {
 };
 
 // 存储桶配置
-const BUCKET_KEYS = ['sop/company_', 'avatar/', '/prod/sop/company_'];
+const BUCKET_KEYS = [
+  'chat/company_',
+  'sop/company_',
+  'avatar/',
+  'manage/company_',
+  'meeting/company_',
+  'operation/company_'
+];
 const EXCLUDE_URLS = ['/api/sop/file/upload-url'];
 // POST 请求白名单：需要进行存储桶key替换的POST接口
 const POST_INCLUDE_URLS = ['/api/sop/main'];

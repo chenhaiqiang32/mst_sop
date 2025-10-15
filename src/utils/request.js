@@ -29,7 +29,7 @@ const BUCKET_KEYS = [
 ];
 const EXCLUDE_URLS = ['/api/sop/file/upload-url'];
 // POST 请求白名单：需要进行存储桶key替换的POST接口
-const POST_INCLUDE_URLS = ['/api/sop/main'];
+const PUT_INCLUDE_URLS = ['/api/sop/main'];
 
 // 检查字符串是否为存储桶key
 const isBucketKey = (str) => {
@@ -215,9 +215,8 @@ service.interceptors.response.use(
     }
 
     // POST请求：在白名单中则处理
-    if (method === 'post') {
-      console.log('POST请求:', requestUrl);
-      shouldProcess = POST_INCLUDE_URLS.some(url => requestUrl.includes(url));
+    if (method === 'put') {
+      shouldProcess = PUT_INCLUDE_URLS.some((url) => requestUrl.includes(url));
     }
 
     if (shouldProcess) {

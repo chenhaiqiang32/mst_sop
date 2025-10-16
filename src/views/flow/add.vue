@@ -376,7 +376,7 @@
                 </el-upload>
               </template>
               <div class="ai-select-m-tm-m" v-else>
-                <video :src="aiVideoValue"></video>
+                <video :src="aiVideoPreviewUrl"></video>
                 <div class="ai-select-m-tm-mf" @click="handleClearAiTextValue">
                   <i class="el-icon-error"></i>
                 </div>
@@ -400,6 +400,7 @@ import FlowPanel from '@/components/logicflow/index'
 import { ObjectTrans, TemplateTrans, sleep } from '@/utils/index'
 import FileUploadUtilNew from '@/utils/fileUploadNew'
 import { getUserInfo } from '@/utils/auth'
+import { getBatchPreviewUrls } from '@/api/login'
 export default {
   name: 'FlowAddView',
   components: {
@@ -428,7 +429,44 @@ export default {
       aiUploadResourceVisible: false,
       aiTextValue: '',
       aiVideoValue: '',
-      aiFileList: []
+      aiFileList: [],
+      // 存储桶预览URL缓存
+      previewUrlCache: {}
+    }
+  },
+  computed: {
+    // 处理 aiVideoValue 的预览URL
+    aiVideoPreviewUrl() {
+      if (!this.aiVideoValue) return ''
+
+      // 如果已经有缓存的预览URL，直接返回
+      if (this.previewUrlCache[this.aiVideoValue]) {
+        return this.previewUrlCache[this.aiVideoValue]
+      }
+
+      // 如果是完整的URL，直接返回
+      if (this.aiVideoValue.startsWith('http')) {
+        return this.aiVideoValue
+      }
+
+      // 如果是存储桶key，返回原始key（后续会通过watch更新）
+      return this.aiVideoValue
+    }
+  },
+  watch: {
+    // 监听 aiVideoValue 变化，获取预览URL
+    async aiVideoValue(newValue) {
+      if (!newValue) return
+
+      // 如果是完整URL，不需要处理
+      if (newValue.startsWith('http')) {
+        return
+      }
+
+      // 检查是否是存储桶key
+      if (this.isBucketKey(newValue)) {
+        await this.getPreviewUrl(newValue)
+      }
     }
   },
   created() {},
@@ -436,6 +474,65 @@ export default {
     await this.handleInitData()
   },
   methods: {
+    // 检查字符串是否为存储桶key
+    isBucketKey(str) {
+      if (typeof str !== 'string') return false;
+
+      // 存储桶key模式
+      const BUCKET_KEYS = [
+        'chat/company_',
+        'sop/company_',
+        'avatar/',
+        'manage/company_',
+        'meeting/company_',
+        'operation/company_'
+      ];
+
+      // 检查字符串是否以存储桶key模式开头
+      for (const bucketKey of BUCKET_KEYS) {
+        if (str.startsWith(bucketKey)) {
+          return true;
+        }
+      }
+
+      // 检查是否匹配存储桶URL模式 (sop/company_数字/...)
+      const bucketPattern = /^sop\/company_\d+\//;
+      if (bucketPattern.test(str)) {
+        return true;
+      }
+
+      return false;
+    },
+
+    // 获取预览URL
+    async getPreviewUrl(objectKey) {
+      try {
+        // 检查缓存
+        if (this.previewUrlCache[objectKey]) {
+          return this.previewUrlCache[objectKey];
+        }
+
+        // 调用批量获取预览URL接口
+        const response = await getBatchPreviewUrls({
+          objectKeys: [objectKey]
+        });
+
+        if (response && response.data && response.data[objectKey]) {
+          const previewUrl = response.data[objectKey].previewUrl;
+          if (previewUrl) {
+            // 缓存预览URL
+            this.$set(this.previewUrlCache, objectKey, previewUrl);
+            return previewUrl;
+          }
+        }
+
+        return objectKey;
+      } catch (error) {
+        console.error('获取预览URL失败:', error);
+        return objectKey;
+      }
+    },
+
     handleInitData: async function () {
       const userInfoStr = getUserInfo()
       if (userInfoStr) {
@@ -614,11 +711,11 @@ export default {
         this.flowFormData = ObjectTrans(this.$store.getters.flow.flowData)
         this.iconLoading = true
         const file = uploadData.file
-        
+
         // 验证文件类型
         const isImg = FileUploadUtilNew.validateFileType(file, [
           'image/bmp',
-          'image/png', 
+          'image/png',
           'image/jpeg',
           'image/gif'
         ])
@@ -628,13 +725,13 @@ export default {
           uploadData.onError()
           return
         }
-        
+
         const sopId = this.$store.getters.flow.flowData.sopId
-        
+
         // 使用新的上传方法
         console.log('上传文件名称:add.vue');
         const result = await FileUploadUtilNew.uploadFile(file, sopId, '', 'icon')
-        
+
         // 更新图标URL
         this.$set(this.flowFormData, 'iconUrl', result.objectKey)
         this.handleGlobalPropertiesChange()
@@ -730,16 +827,28 @@ export default {
       this.aiUploadResourceVisible = false
       this.aiUploadTabActive = 1
       this.aiTextValue = ''
+      // 清除缓存
+      if (this.aiVideoValue && this.previewUrlCache[this.aiVideoValue]) {
+        this.$delete(this.previewUrlCache, this.aiVideoValue)
+      }
       this.aiVideoValue = ''
     },
     // 改变AI 类型
     handleChangeAiUploadTab: function (type) {
       this.aiUploadTabActive = type
       this.aiTextValue = ''
+      // 清除缓存
+      if (this.aiVideoValue && this.previewUrlCache[this.aiVideoValue]) {
+        this.$delete(this.previewUrlCache, this.aiVideoValue)
+      }
       this.aiVideoValue = ''
     },
     // 清除AI文本
     handleClearAiTextValue: function () {
+      // 清除缓存
+      if (this.aiVideoValue && this.previewUrlCache[this.aiVideoValue]) {
+        this.$delete(this.previewUrlCache, this.aiVideoValue)
+      }
       this.aiVideoValue = ''
     },
     handleAiUploadText: async function () {
@@ -750,6 +859,7 @@ export default {
             this.$message.error(this.$t('m.m384_6'))
             return false
           }
+          this.uploadLoadingVisible = true
           res = await this.$store.dispatch('flow/sopAiTextGenerate', {
             sopId: this.$store.getters.flow.flowData.sopId,
             content: this.aiTextValue
@@ -759,6 +869,7 @@ export default {
             this.$message.error(this.$t('m.m426'))
             return false
           }
+          this.uploadLoadingVisible = true
           res = await this.$store.dispatch('flow/sopAiGenerate', {
             sopId: this.$store.getters.flow.flowData.sopId,
             aiProcessUrl: this.aiVideoValue
@@ -766,11 +877,11 @@ export default {
         }
         if (res.code != 200) {
           this.$message.error(res.msg)
+          this.uploadLoadingVisible = false
           return false
         }
         this.loadingText = this.$t('m.m384_1')
         this.handleCloseAiUpload()
-        this.uploadLoadingVisible = true
         this.handleIntervalAIGenerateRes()
       }
     },
@@ -779,14 +890,14 @@ export default {
       this.aiFileList = []
       this.loadingText = this.$t('m.m384_2')
       this.aiUploadVisible = true
-      
+
       try {
         const file = uploadData.file
         const sopId = this.$store.getters.flow.flowData.sopId
-        
+
         // 使用新的上传方法
         const result = await FileUploadUtilNew.uploadFile(file, sopId, '', 'ai')
-        
+
         this.aiVideoValue = result.objectKey
         this.aiUploadVisible = false
         this.uploadLoadingVisible = false
@@ -1077,7 +1188,7 @@ export default {
 .ai-loading {
   width: 100%;
   height: 100%;
-  z-index: 99;
+  z-index: 4999;
   position: absolute;
   top: 0;
   left: 0;

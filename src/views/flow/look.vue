@@ -39,7 +39,7 @@
                   保存位置
                 </el-button>
                 <!-- 上传pdf按钮 - 只在植入模式下显示 -->
-                <el-button
+                <!-- <el-button
                   v-if="isImplantMode"
                   type="success"
                   size="small"
@@ -48,18 +48,18 @@
                   style="margin-left: 10px;"
                 >
                   上传pdf
-                </el-button>
+                </el-button> -->
               </template>
               <!-- 当不存在嵌套流程时，只显示上传pdf按钮 -->
               <template v-else>
-                <el-button
+                <!-- <el-button
                   type="success"
                   size="small"
                   @click="handleSaveFlowChart"
                   :loading="loadingSave"
                 >
                   上传pdf
-                </el-button>
+                </el-button> -->
               </template>
               <el-button
                   size="small"

@@ -11,9 +11,9 @@
             <span>{{ $t("m.m398") }}</span>
           </div>
         </el-upload>
-        <div class="form-node-a-tri" @click="handleOpenCloudDocument">
+        <!-- <div class="form-node-a-tri" @click="handleOpenCloudDocument">
           <span>{{ $t("m.m399") }}</span>
-        </div>
+        </div> -->
       </div>
     </div>
     <div class="form-node-a-m wsl-hide-scroll" v-if="

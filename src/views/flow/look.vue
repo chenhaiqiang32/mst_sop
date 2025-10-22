@@ -12,8 +12,8 @@
               </div>
               <!-- 名称 -->
               <span v-if="$store.getters.flow.flowData">{{
-          $store.getters.flow.flowData.sopName
-        }}</span>
+                $store.getters.flow.flowData.sopName
+              }}</span>
             </div>
             <div class="ef-tooltar-m" v-if="$route.query.sopStatus != 2">
               <!-- 当存在嵌套流程时，显示切换按钮和保存位置按钮 -->
@@ -69,6 +69,18 @@
                   {{ currentLanguage === 'zh-CN' ? '切换成英文' : '切换成中文' }}
                 </el-button>
             </div>
+            <!-- 审核按钮 - 只在审核状态下显示 -->
+            <div class="ef-tooltar-m" v-if="$route.query.sopStatus == 2">
+              <el-button
+                type="primary"
+                size="small"
+                @click="handleAudit"
+                :loading="auditLoading"
+              >
+                <i class="el-icon-edit-outline"></i>
+                {{ $t('m.m497') }}
+              </el-button>
+            </div>
             <div class="ef-tooltar-r">
               <div class="ef-tooltar-rl">
                 <!-- 权限 -->
@@ -119,6 +131,86 @@
     <div class="flow-main" v-if="initData">
       <flow-panel ref="logicFlowLookRef" :initData="initData"></flow-panel>
     </div>
+
+    <!-- 审核弹窗 -->
+    <el-dialog
+      :title="$t('m.m497')"
+      :visible.sync="auditDialogVisible"
+      width="520px"
+      v-if="auditDialogVisible"
+      :close-on-click-modal="false"
+      @close="handleAuditDialogClose"
+      class="audit-dialog"
+      :show-close="false"
+    >
+      <div class="audit-dialog-content">
+        <!-- 审核信息卡片 -->
+        <div class="audit-info-card" v-if="currentAuditRow">
+          <div class="audit-info-header">
+            <div class="audit-icon">
+              <i class="el-icon-document"></i>
+            </div>
+            <div class="audit-info-text">
+              <h4 class="audit-title">{{ currentAuditRow.sopName }}</h4>
+              <p class="audit-subtitle">{{ $t('m.m22') }}: {{ currentAuditRow.masterName }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 审核表单 -->
+        <div class="audit-form-section">
+          <div class="audit-form-item">
+            <label class="audit-label">
+              <i class="el-icon-edit-outline"></i>
+              {{ $t('m.m498') }}
+            </label>
+            <el-input
+              v-model="auditForm.approvalRemark"
+              type="textarea"
+              :rows="4"
+              :placeholder="$t('m.m499')"
+              maxlength="500"
+              show-word-limit
+              class="audit-textarea"
+            ></el-input>
+          </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="audit-actions">
+          <div class="audit-buttons">
+            <el-button
+              @click="handleAuditDialogClose"
+              size="medium"
+              class="cancel-btn"
+            >
+              <i class="el-icon-close"></i>
+              {{ $t('m.m129') }}
+            </el-button>
+            <el-button
+              type="danger"
+              @click="handleAuditReject"
+              size="medium"
+              :loading="auditLoading"
+              class="reject-btn"
+            >
+              <i class="el-icon-circle-close" v-if="!auditLoading"></i>
+              {{ $t('m.m500') }}
+            </el-button>
+            <el-button
+              type="primary"
+              @click="handleAuditApprove"
+              size="medium"
+              :loading="auditLoading"
+              class="approve-btn"
+            >
+              <i class="el-icon-circle-check" v-if="!auditLoading"></i>
+              {{ $t('m.m501') }}
+            </el-button>
+          </div>
+        </div>
+      </div>
+    </el-dialog>
   </div>
 </template>
 
@@ -146,7 +238,15 @@ export default {
       isImplantMode: false, // 新增：标识当前是否为植入模式
       hasNestedFlow: false, // 新增：标识是否存在嵌套流程
       currentLanguage: 'zh-CN', // 当前语言状态
-      loadingLanguage: false // 语言切换加载状态
+      loadingLanguage: false, // 语言切换加载状态
+      // 审核相关数据
+      auditDialogVisible: false,
+      auditLoading: false,
+      auditForm: {
+        approvalRemark: '',
+        approvalResult: null
+      },
+      currentAuditRow: null
     }
   },
   created() {
@@ -862,6 +962,7 @@ export default {
         }
         this.$nextTick(() => {
           const nodeFormData = TemplateTrans(node.type + '_template', res.data)
+          console.log('nodeFormData-handleRefreshNodeData', nodeFormData)
           this.$store.commit('flow/SET_FLOWFORMDATA', nodeFormData)
           this.$store.commit('flow/SET_FLOWTEMPLATEDATA', res.data.stepContent)
         })
@@ -881,6 +982,62 @@ export default {
           }
         }, type, quality)
       })
+    },
+    // 审核相关方法
+    handleAudit: function () {
+      // 使用当前流程数据作为审核数据
+      this.currentAuditRow = this.$store.getters.flow.flowData
+      this.auditForm.approvalRemark = ''
+      this.auditForm.approvalResult = null
+      this.auditDialogVisible = true
+    },
+    handleAuditDialogClose: function () {
+      this.auditDialogVisible = false
+      this.currentAuditRow = null
+      this.auditForm.approvalRemark = ''
+      this.auditForm.approvalResult = null
+    },
+    handleAuditApprove: function () {
+      this.auditForm.approvalResult = 1
+      this.submitAudit()
+    },
+    handleAuditReject: function () {
+      this.auditForm.approvalResult = 0
+      this.submitAudit()
+    },
+    submitAudit: async function () {
+      if (!this.currentAuditRow) {
+        this.$message.error('审核数据异常')
+        return
+      }
+
+      this.auditLoading = true
+      try {
+        const res = await this.$store.dispatch('flow/approvalFlow', {
+          sopId: this.currentAuditRow.sopId,
+          approvalRemark: this.auditForm.approvalRemark,
+          approvalResult: this.auditForm.approvalResult
+        })
+
+        if (res.code === 200) {
+          this.$message.success(this.auditForm.approvalResult === 1 ? '审核通过' : '审核拒绝')
+          // 审核完成后通知父窗口刷新数据
+          console.log('发送审核完成消息到父窗口')
+          if (window.opener) {
+            window.opener.postMessage({ type: 'audit-completed' }, '*')
+          }
+          this.handleAuditDialogClose()
+          // 关闭当前窗口
+          window.close()
+        } else {
+          this.$message.error(res.msg || '审核失败')
+        }
+      } catch (error) {
+        this.$message.error('审核失败')
+        console.error('审核失败:', error)
+      } finally {
+        this.auditLoading = false
+      }
     }
   },
   beforeDestroy() {
@@ -1103,6 +1260,208 @@ export default {
 
     .bg-color-#{$i} {
       background-color: $color;
+    }
+  }
+}
+
+// 审核弹窗样式
+::v-deep .audit-dialog {
+  .el-dialog {
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }
+
+  .el-dialog__header {
+    background: #409eff;
+    color: white;
+    padding: 20px 24px;
+    margin: 0;
+    border-bottom: none;
+
+    .el-dialog__title {
+      font-size: 18px;
+      font-weight: 600;
+      color: white;
+    }
+  }
+
+  .el-dialog__body {
+    padding: 0;
+  }
+}
+
+.audit-dialog-content {
+  padding: 0;
+
+  // 审核信息卡片
+  .audit-info-card {
+    background: #f8f9fa;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e4e7ed;
+
+    .audit-info-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .audit-icon {
+        width: 48px;
+        height: 48px;
+        background: #409eff;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(64, 158, 255, 0.2);
+
+        i {
+          font-size: 24px;
+          color: white;
+        }
+      }
+
+      .audit-info-text {
+        flex: 1;
+
+        .audit-title {
+          margin: 0 0 4px 0;
+          font-size: 16px;
+          font-weight: 600;
+          color: #303133;
+          line-height: 1.4;
+        }
+
+        .audit-subtitle {
+          margin: 0;
+          font-size: 14px;
+          color: #909399;
+          line-height: 1.4;
+        }
+      }
+    }
+  }
+
+  // 审核表单区域
+  .audit-form-section {
+    padding: 24px;
+    background: white;
+
+    .audit-form-item {
+      margin-bottom: 0;
+
+      .audit-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #303133;
+
+        i {
+          color: #409eff;
+          font-size: 16px;
+        }
+      }
+
+      .audit-textarea {
+        width: 100%;
+
+        ::v-deep .el-textarea__inner {
+          border-radius: 8px;
+          border: 1px solid #dcdfe6;
+          transition: all 0.3s ease;
+          font-size: 14px;
+          line-height: 1.6;
+          padding: 12px 16px;
+          background: white;
+
+          &:focus {
+            border-color: #409eff;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.1);
+          }
+
+          &::placeholder {
+            color: #c0c4cc;
+          }
+        }
+
+        ::v-deep .el-input__count {
+          background: transparent;
+          color: #c0c4cc;
+          font-size: 12px;
+        }
+      }
+    }
+  }
+
+  // 操作按钮区域
+  .audit-actions {
+    background: #f8f9fa;
+    padding: 20px 24px;
+    border-top: 1px solid #e4e7ed;
+
+    .audit-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+
+      .el-button {
+        min-width: 100px;
+        height: 40px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        i {
+          font-size: 16px;
+        }
+
+        &.cancel-btn {
+          background: #f5f7fa;
+          border: 1px solid #dcdfe6;
+          color: #606266;
+
+          &:hover {
+            background: #ecf5ff;
+            border-color: #b3d8ff;
+            color: #409eff;
+          }
+        }
+
+        &.reject-btn {
+          background: #f56c6c;
+          border: 1px solid #f56c6c;
+          color: white;
+
+          &:hover {
+            background: #f78989;
+            border-color: #f78989;
+          }
+        }
+
+        &.approve-btn {
+          background: #67c23a;
+          border: 1px solid #67c23a;
+          color: white;
+
+          &:hover {
+            background: #85ce61;
+            border-color: #85ce61;
+          }
+        }
+
+        &.is-loading {
+          opacity: 0.8;
+          cursor: not-allowed;
+        }
+      }
     }
   }
 }

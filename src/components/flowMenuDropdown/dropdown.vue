@@ -47,12 +47,12 @@
         :command="handleInitSopCommand('permission', option)"
         >{{ $t("m.m375") }}</el-dropdown-item
       >
-      <el-dropdown-item
+      <!-- <el-dropdown-item
         v-if="listPermission.includes('ar_pic') && option.permissionType != 2"
         :command="handleInitSopCommand('ar_pic', option)"
       >
         {{ $t("m.m330") }}
-      </el-dropdown-item>
+      </el-dropdown-item> -->
       <el-dropdown-item
         v-if="
           listPermission.includes('test_publish') &&

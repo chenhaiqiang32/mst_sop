@@ -455,6 +455,9 @@ export default {
   async mounted() {
     // 监听窗口大小变化，动态调整 el-table 的高度
     window.addEventListener('resize', this.setTableHeight);
+    // 监听来自子窗口的审核完成消息
+    console.log('设置审核完成消息监听器')
+    window.addEventListener('message', this.handleAuditCompletedMessage);
     await sleep(1000 * 1);
     const token = getToken();
     console.log('unpublished', token);
@@ -952,7 +955,21 @@ export default {
       } finally {
         this.auditLoading = false;
       }
+    },
+    // 处理来自子窗口的审核完成消息
+    handleAuditCompletedMessage: function (event) {
+      console.log('收到来自子窗口的消息:', event.data);
+      if (event.data && event.data.type === 'audit-completed') {
+        console.log('收到审核完成消息，开始刷新数据');
+        this.handleInitLoadData();
+      }
     }
+  },
+  beforeDestroy() {
+    // 移除消息监听器
+    window.removeEventListener('message', this.handleAuditCompletedMessage);
+    // 移除窗口大小变化监听器
+    window.removeEventListener('resize', this.setTableHeight);
   }
 };
 </script>

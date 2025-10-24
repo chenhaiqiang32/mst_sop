@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阳光储能SOP管理系统 SDK 使用文档</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .nav {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .nav h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .nav ul {
+            list-style: none;
+        }
+
+        .nav li {
+            margin: 8px 0;
+        }
+
+        .nav a {
+            color: #555;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .nav a:hover {
+            background-color: #667eea;
+            color: white;
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 30px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+            font-size: 1.8em;
+        }
+
+        .section h3 {
+            color: #555;
+            margin: 25px 0 15px 0;
+            font-size: 1.3em;
+        }
+
+        .section h4 {
+            color: #666;
+            margin: 20px 0 10px 0;
+            font-size: 1.1em;
+        }
+
+        .code-block {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: attr(data-lang);
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        .code-block.javascript::before {
+            content: "JavaScript";
+        }
+
+        .code-block.html::before {
+            content: "HTML";
+        }
+
+        .code-block.css::before {
+            content: "CSS";
+        }
+
+        .highlight {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .warning {
+            background-color: #f8d7da;
+            padding: 15px;
+            border-left: 4px solid #dc3545;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .info {
+            background-color: #d1ecf1;
+            padding: 15px;
+            border-left: 4px solid #17a2b8;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .method-list {
+            background: #f8f9fa;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .method-item {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+
+        .method-name {
+            font-weight: bold;
+            color: #333;
+            font-family: monospace;
+            font-size: 1.1em;
+        }
+
+        .method-desc {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .method-params {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+        }
+
+        .param-table th,
+        .param-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .param-table th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .param-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .badge-primary {
+            background-color: #667eea;
+            color: white;
+        }
+
+        .badge-success {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .badge-warning {
+            background-color: #ffc107;
+            color: #212529;
+        }
+
+        .badge-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            border-top: 1px solid #eee;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>阳光储能SOP管理系统 SDK</h1>
+            <p>版本 1.0.0 | 南京魔数团出品</p>
+        </div>
+
+        <div class="nav">
+            <h3>📚 目录导航</h3>
+            <ul>
+                <li><a href="#installation">安装与引入</a></li>
+                <li><a href="#initialization">初始化配置</a></li>
+                <li><a href="#authentication">认证管理</a></li>
+                <li><a href="#flow-management">流程管理</a></li>
+                <li><a href="#node-management">节点管理</a></li>
+                <li><a href="#task-management">任务管理</a></li>
+                <li><a href="#record-management">记录管理</a></li>
+                <li><a href="#user-management">用户管理</a></li>
+                <li><a href="#file-management">文件管理</a></li>
+                <li><a href="#ai-features">AI功能</a></li>
+                <li><a href="#import-export">导入导出</a></li>
+                <li><a href="#examples">使用示例</a></li>
+                <li><a href="#api-reference">API参考</a></li>
+            </ul>
+        </div>
+
+        <section id="installation" class="section">
+            <h2>🚀 安装与引入</h2>
+            
+            <h3>CDN引入</h3>
+            <div class="code-block html">
+&lt;!-- 引入axios (必需) --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"&gt;&lt;/script&gt;
+
+&lt;!-- 引入SDK --&gt;
+&lt;script src="./sdk.js"&gt;&lt;/script&gt;
+            </div>
+
+            <h3>NPM安装</h3>
+            <div class="code-block javascript">
+// 安装依赖
+npm install axios
+
+// 引入SDK
+import YGChunengSOP from './sdk.js'
+            </div>
+
+            <div class="info">
+                <strong>注意：</strong>SDK依赖axios库，请确保在使用前已正确引入axios。
+            </div>
+        </section>
+
+        <section id="initialization" class="section">
+            <h2>⚙️ 初始化配置</h2>
+            
+            <h3>基础初始化</h3>
+            <div class="code-block javascript">
+// 创建SDK实例
+const sop = new YGChunengSOP({
+    baseURL: '/api',           // API基础路径
+    token: 'your-token-here',  // 认证token
+    timeout: 50000,           // 请求超时时间(ms)
+    language: 'zh-CN'         // 语言设置
+});
+            </div>
+
+            <h3>配置选项</h3>
+            <table class="param-table">
+                <thead>
+                    <tr>
+                        <th>参数</th>
+                        <th>类型</th>
+                        <th>默认值</th>
+                        <th>说明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>baseURL</td>
+                        <td>string</td>
+                        <td>'/api'</td>
+                        <td>API基础路径</td>
+                    </tr>
+                    <tr>
+                        <td>token</td>
+                        <td>string</td>
+                        <td>null</td>
+                        <td>认证token</td>
+                    </tr>
+                    <tr>
+                        <td>timeout</td>
+                        <td>number</td>
+                        <td>50000</td>
+                        <td>请求超时时间(毫秒)</td>
+                    </tr>
+                    <tr>
+                        <td>language</td>
+                        <td>string</td>
+                        <td>'zh-CN'</td>
+                        <td>语言设置 (zh-CN, en-US)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="authentication" class="section">
+            <h2>🔐 认证管理</h2>
+            
+            <h3>设置认证Token</h3>
+            <div class="code-block javascript">
+// 设置认证token
+sop.setToken('your-jwt-token-here');
+            </div>
+
+            <h3>设置语言</h3>
+            <div class="code-block javascript">
+// 设置语言为中文
+sop.setLanguage('zh-CN');
+
+// 设置语言为英文
+sop.setLanguage('en-US');
+            </div>
+
+            <div class="highlight">
+                <strong>提示：</strong>SDK会自动处理token过期和权限不足的情况，并触发相应的事件。
+            </div>
+        </section>
+
+        <section id="flow-management" class="section">
+            <h2>📋 流程管理</h2>
+            
+            <div class="method-list">
+                <div class="method-item">
+                    <div class="method-name">getFlowList(params)</div>
+                    <div class="method-desc">获取流程列表</div>
+                    <div class="method-params">参数: {Object} params - 查询参数</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">getFlowDetail(id)</div>
+                    <div class="method-desc">获取流程详情</div>
+                    <div class="method-params">参数: {string|number} id - 流程ID</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">createFlow(data)</div>
+                    <div class="method-desc">创建新流程</div>
+                    <div class="method-params">参数: {Object} data - 流程数据</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">updateFlow(id, data)</div>
+                    <div class="method-desc">更新流程</div>
+                    <div class="method-params">参数: {string|number} id - 流程ID, {Object} data - 更新数据</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">deleteFlow(id)</div>
+                    <div class="method-desc">删除流程</div>
+                    <div class="method-params">参数: {string|number} id - 流程ID</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">publishFlow(data)</div>
+                    <div class="method-desc">发布流程</div>
+                    <div class="method-params">参数: {Object} data - 发布数据</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">copyFlow(id)</div>
+                    <div class="method-desc">复制流程</div>
+                    <div class="method-params">参数: {string|number} id - 流程ID</div>
+                </div>
+            </div>
+
+            <h3>使用示例</h3>
+            <div class="code-block javascript">
+// 获取流程列表
+const flows = await sop.getFlowList({
+    page: 1,
+    size: 10,
+    keyword: '搜索关键词'
+});
+
+// 创建新流程
+const newFlow = await sop.createFlow({
+    name: '新流程',
+    description: '流程描述',
+    category: '分类'
+});
+
+// 发布流程
+await sop.publishFlow({
+    id: flowId,
+    version: '1.0.0'
+});
+            </div>
+        </section>
+
+        <section id="node-management" class="section">
+            <h2>🔗 节点管理</h2>
+            
+            <div class="method-list">
+                <div class="method-item">
+                    <div class="method-name">getNode(id)</div>
+                    <div class="method-desc">获取节点详情</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">createNode(data)</div>
+                    <div class="method-desc">创建节点</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">updateNode(id, data)</div>
+                    <div class="method-desc">更新节点</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">deleteNode(id)</div>
+                    <div class="method-desc">删除节点</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">copyNode(data)</div>
+                    <div class="method-desc">复制节点</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">transformNode(data)</div>
+                    <div class="method-desc">转换节点类型</div>
+                </div>
+            </div>
+
+            <h3>使用示例</h3>
+            <div class="code-block javascript">
+// 创建新节点
+const node = await sop.createNode({
+    flowId: 'flow-123',
+    type: 'action',
+    name: '操作节点',
+    description: '节点描述',
+    position: { x: 100, y: 100 }
+});
+
+// 更新节点
+await sop.updateNode(nodeId, {
+    name: '更新后的节点名称',
+    description: '更新后的描述'
+});
+            </div>
+        </section>
+
+        <section id="task-management" class="section">
+            <h2>📝 任务管理</h2>
+            
+            <div class="method-list">
+                <div class="method-item">
+                    <div class="method-name">getTaskList(params)</div>
+                    <div class="method-desc">获取任务列表</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">getTaskRecordList(params)</div>
+                    <div class="method-desc">获取任务记录列表</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">cancelTask(id)</div>
+                    <div class="method-desc">取消任务</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">getTaskStatusList(params)</div>
+                    <div class="method-desc">获取任务状态列表</div>
+                </div>
+            </div>
+
+            <h3>任务设计管理</h3>
+            <div class="method-list">
+                <div class="method-item">
+                    <div class="method-name">createTaskPlan(data)</div>
+                    <div class="method-desc">创建任务设计</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">getTaskPlanList(params)</div>
+                    <div class="method-desc">获取任务设计列表</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">getTaskPlanDetail(planId)</div>
+                    <div class="method-desc">获取任务设计详情</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="record-management" class="section">
+            <h2>📊 记录管理</h2>
+            
+            <div class="method-list">
+                <div class="method-item">
+                    <div class="method-name">getRecordList(params)</div>
+                    <div class="method-desc">获取记录列表</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">getRecordStepList(recordId, params)</div>
+                    <div class="method-desc">获取记录步骤列表</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">getRecordStatistics(params)</div>
+                    <div class="method-desc">获取记录统计</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="user-management" class="section">
+            <h2>👥 用户管理</h2>
+            
+            <div class="method-list">
+                <div class="method-item">
+                    <div class="method-name">getUserInfo()</div>
+                    <div class="method-desc">获取当前用户信息</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">getOrgTree(params)</div>
+                    <div class="method-desc">获取组织架构树</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">getExecutorList(params)</div>
+                    <div class="method-desc">获取执行人列表</div>
+                </div>
+            </div>
+
+            <h3>使用示例</h3>
+            <div class="code-block javascript">
+// 获取用户信息
+const userInfo = await sop.getUserInfo();
+console.log('当前用户:', userInfo.data);
+
+// 获取组织架构
+const orgTree = await sop.getOrgTree();
+console.log('组织架构:', orgTree.data);
+            </div>
+        </section>
+
+        <section id="file-management" class="section">
+            <h2>📁 文件管理</h2>
+            
+            <div class="method-list">
+                <div class="method-item">
+                    <div class="method-name">getCOSParams(params)</div>
+                    <div class="method-desc">获取COS上传参数</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">getFileUploadCredential(params)</div>
+                    <div class="method-desc">获取文件上传凭证</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">uploadFileMinio(data, headers)</div>
+                    <div class="method-desc">上传文件到Minio</div>
+                </div>
+            </div>
+
+            <h3>文件上传示例</h3>
+            <div class="code-block javascript">
+// 获取上传凭证
+const credential = await sop.getFileUploadCredential({
+    fileName: 'example.jpg',
+    fileType: 'image/jpeg'
+});
+
+// 上传文件
+const formData = new FormData();
+formData.append('file', fileInput.files[0]);
+
+const uploadResult = await sop.uploadFileMinio(formData, {
+    'Content-Type': 'multipart/form-data'
+});
+            </div>
+        </section>
+
+        <section id="ai-features" class="section">
+            <h2>🤖 AI功能</h2>
+            
+            <div class="method-list">
+                <div class="method-item">
+                    <div class="method-name">generateFlowWithAI(data)</div>
+                    <div class="method-desc">AI生成流程</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">generateTextWithAI(data)</div>
+                    <div class="method-desc">AI文本生成</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">getAIGenerateResult(sopId)</div>
+                    <div class="method-desc">获取AI生成结果</div>
+                </div>
+            </div>
+
+            <h3>AI生成示例</h3>
+            <div class="code-block javascript">
+// AI生成流程
+const aiResult = await sop.generateFlowWithAI({
+    prompt: '生成一个设备巡检流程',
+    industry: '制造业',
+    complexity: '中等'
+});
+
+// 获取生成结果
+const result = await sop.getAIGenerateResult(aiResult.data.sopId);
+            </div>
+        </section>
+
+        <section id="import-export" class="section">
+            <h2>📤 导入导出</h2>
+            
+            <div class="method-list">
+                <div class="method-item">
+                    <div class="method-name">importFlowJson(data)</div>
+                    <div class="method-desc">导入JSON流程</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">importFlowExcel(data)</div>
+                    <div class="method-desc">导入Excel流程</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">exportRecordPDF(data)</div>
+                    <div class="method-desc">导出记录PDF</div>
+                </div>
+
+                <div class="method-item">
+                    <div class="method-name">exportRecordExcel(data)</div>
+                    <div class="method-desc">导出记录Excel</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="examples" class="section">
+            <h2>💡 使用示例</h2>
+            
+            <h3>完整的工作流程示例</h3>
+            <div class="code-block javascript">
+// 1. 初始化SDK
+const sop = new YGChunengSOP({
+    baseURL: '/api',
+    token: 'your-jwt-token',
+    language: 'zh-CN'
+});
+
+// 2. 获取用户信息
+const userInfo = await sop.getUserInfo();
+console.log('当前用户:', userInfo.data);
+
+// 3. 创建新流程
+const newFlow = await sop.createFlow({
+    name: '设备维护流程',
+    description: '定期设备维护的标准作业程序',
+    category: '维护'
+});
+
+// 4. 添加节点
+const startNode = await sop.createNode({
+    flowId: newFlow.data.id,
+    type: 'start',
+    name: '开始',
+    position: { x: 100, y: 100 }
+});
+
+const actionNode = await sop.createNode({
+    flowId: newFlow.data.id,
+    type: 'action',
+    name: '检查设备状态',
+    position: { x: 300, y: 100 }
+});
+
+// 5. 发布流程
+await sop.publishFlow({
+    id: newFlow.data.id,
+    version: '1.0.0'
+});
+
+// 6. 创建任务设计
+const taskPlan = await sop.createTaskPlan({
+    name: '每日设备检查',
+    flowId: newFlow.data.id,
+    schedule: 'daily',
+    executorIds: ['user1', 'user2']
+});
+
+console.log('流程创建完成:', newFlow.data);
+            </div>
+
+            <h3>错误处理示例</h3>
+            <div class="code-block javascript">
+try {
+    const flows = await sop.getFlowList();
+    console.log('流程列表:', flows.data);
+} catch (error) {
+    if (error.response) {
+        // 服务器返回错误
+        console.error('API错误:', error.response.data);
+    } else if (error.request) {
+        // 网络错误
+        console.error('网络错误:', error.message);
+    } else {
+        // 其他错误
+        console.error('未知错误:', error.message);
+    }
+}
+            </div>
+
+            <h3>事件监听示例</h3>
+            <div class="code-block javascript">
+// 监听token刷新事件
+window.addEventListener('token-refresh', (event) => {
+    console.log('Token需要刷新');
+    // 处理token刷新逻辑
+});
+
+// 监听权限不足事件
+window.addEventListener('no-permission', (event) => {
+    console.log('权限不足');
+    // 跳转到登录页面或显示权限提示
+});
+            </div>
+        </section>
+
+        <section id="api-reference" class="section">
+            <h2>📖 API参考</h2>
+            
+            <h3>响应格式</h3>
+            <div class="code-block javascript">
+// 成功响应
+{
+    "code": 200,
+    "message": "success",
+    "data": {
+        // 具体数据
+    }
+}
+
+// 错误响应
+{
+    "code": 400,
+    "message": "error message",
+    "data": null
+}
+            </div>
+
+            <h3>状态码说明</h3>
+            <table class="param-table">
+                <thead>
+                    <tr>
+                        <th>状态码</th>
+                        <th>说明</th>
+                        <th>处理方式</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>200</td>
+                        <td>请求成功</td>
+                        <td>正常处理</td>
+                    </tr>
+                    <tr>
+                        <td>401</td>
+                        <td>未授权</td>
+                        <td>触发token-refresh事件</td>
+                    </tr>
+                    <tr>
+                        <td>403</td>
+                        <td>权限不足</td>
+                        <td>触发no-permission事件</td>
+                    </tr>
+                    <tr>
+                        <td>400</td>
+                        <td>请求参数错误</td>
+                        <td>检查参数格式</td>
+                    </tr>
+                    <tr>
+                        <td>500</td>
+                        <td>服务器内部错误</td>
+                        <td>联系技术支持</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning">
+                <strong>注意：</strong>所有API调用都是异步的，请使用async/await或Promise.then()来处理响应。
+            </div>
+        </section>
+
+        <div class="footer">
+            <p>© 2024 南京魔数团 | 阳光储能SOP管理系统 SDK v1.0.0</p>
+            <p>如有问题，请联系技术支持团队</p>
+        </div>
+    </div>
+
+    <script>
+        // 简单的页面内导航功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 平滑滚动到锚点
+            const navLinks = document.querySelectorAll('.nav a[href^="#"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // 代码块复制功能
+            const codeBlocks = document.querySelectorAll('.code-block');
+            codeBlocks.forEach(block => {
+                block.addEventListener('click', function() {
+                    const text = this.textContent;
+                    navigator.clipboard.writeText(text).then(() => {
+                        // 简单的提示效果
+                        const originalBg = this.style.backgroundColor;
+                        this.style.backgroundColor = '#d4edda';
+                        setTimeout(() => {
+                            this.style.backgroundColor = originalBg;
+                        }, 200);
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+

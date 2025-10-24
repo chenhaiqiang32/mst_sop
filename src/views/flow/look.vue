@@ -51,16 +51,17 @@
                 </el-button> -->
               </template>
               <!-- 当不存在嵌套流程时，只显示上传pdf按钮 -->
-              <template v-else>
-                <!-- <el-button
+              <!-- <template v-else>
+                
+              </template> -->
+              <el-button
                   type="success"
                   size="small"
                   @click="handleSaveFlowChart"
                   :loading="loadingSave"
                 >
                   上传pdf
-                </el-button> -->
-              </template>
+                </el-button>
               <el-button
                   size="small"
                   @click="handleToggleLanguage"
@@ -851,7 +852,7 @@ export default {
         // 调用测试SOP上传接口
         const uploadRes = await this.$store.dispatch('flow/testSopUpload', {
           sopId: this.$route.query.id,
-          sopUrl: imageUrl
+          imageUrl: imageUrl
         })
 
         if (uploadRes.code != 200) {

@@ -325,9 +325,9 @@ export function saveUnfoldTemplateContent(data) {
 // 测试SOP上传
 export function testSopUpload(data) {
   return request({
-    url: '/api/sop/testSopUpload',
+    url: '/api/sop/main/saveImageUrl',
     method: 'post',
     needToken: true,
     data
-  })
+  });
 }

@@ -155,7 +155,7 @@
           <template slot-scope="scope">
             <div v-if="scope.row.feedbackContent && scope.row.feedbackContent.length > 0" class="feedback-content">
               <div v-for="(item, index) in scope.row.feedbackContent" :key="`feedback_${index}`" class="feedback-item">
-                <template v-if="item.type === 'image'">
+                <!-- <template v-if="item.type === 'image'">
                   <img :src="item.url" alt="反馈图片" class="feedback-img" @click="previewImage(item.url)" />
                 </template>
                 <template v-else-if="item.type === 'video'">
@@ -163,7 +163,7 @@
                 </template>
                 <template v-else-if="item.type === 'audio'">
                   <a :href="item.url" target="_blank" class="feedback-link">{{ $t('m.m283') }}</a>
-                </template>
+                </template> -->
               </div>
             </div>
             <span v-else>-</span>
@@ -284,7 +284,7 @@
             <template slot-scope="scope">
               <div v-if="scope.row.feedbackContent && scope.row.feedbackContent.length > 0" class="feedback-content">
                 <div v-for="(item, index) in scope.row.feedbackContent" :key="`feedback_${index}`" class="feedback-item">
-                  <template v-if="item.type === 'image'">
+                  <!-- <template v-if="item.type === 'image'">
                     <img :src="item.url" alt="反馈图片" class="feedback-img" @click="previewImage(item.url)" />
                   </template>
                   <template v-else-if="item.type === 'video'">
@@ -292,7 +292,7 @@
                   </template>
                   <template v-else-if="item.type === 'audio'">
                     <a :href="item.url" target="_blank" class="feedback-link">{{ $t('m.m283') }}</a>
-                  </template>
+                  </template> -->
                 </div>
               </div>
               <span v-else>-</span>
@@ -337,11 +337,11 @@
           <el-table-column :label="$t('m.m90')" prop="elapsedTime" align="center" width="65">
           </el-table-column>
         </el-table>
-        <template v-if="item.templateKey == 'photo_template'">
+        <!-- <template v-if="item.templateKey == 'photo_template'">
           <template v-for="(imgItem, imgIndex) in item.feedback">
             <img :src="imgItem.url" :key="`img_${imgIndex}`" alt="" />
           </template>
-        </template>
+        </template> -->
         <!--  -->
         <template v-if="item.templateKey == 'video_template'">
           <div class="linkMain">
@@ -359,9 +359,9 @@
         </template>
         <template
           v-if="item.templateKey == 'temperature_collect_template' && item.feedback.photos && item.feedback.photos.length > 0">
-          <template v-for="(imgItem, imgIndex) in item.feedback.photos">
+          <!-- <template v-for="(imgItem, imgIndex) in item.feedback.photos">
             <img :src="imgItem.url" :key="`img_photos_${imgIndex}`" alt="" />
-          </template>
+          </template> -->
         </template>
         <template v-if="item.templateKey == 'temperature_collect_template' && item.feedback.videos && item.feedback.videos.length > 0">
           <div class="linkMain">

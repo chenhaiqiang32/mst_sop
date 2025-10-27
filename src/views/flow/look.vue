@@ -15,7 +15,7 @@
                 $store.getters.flow.flowData.sopName
               }}</span>
             </div>
-            <div class="ef-tooltar-m" v-if="$route.query.sopStatus != 2">
+            <div class="ef-tooltar-m" v-if="$route.query.type=='sop_look'">
               <!-- 当存在嵌套流程时，显示切换按钮和保存位置按钮 -->
               <template v-if="hasNestedFlow">
                 <!-- 切换按钮 -->

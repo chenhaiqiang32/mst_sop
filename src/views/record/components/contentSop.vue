@@ -343,7 +343,7 @@
           </template>
         </template> -->
         <!--  -->
-        <template v-if="item.templateKey == 'video_template'">
+        <!-- <template v-if="item.templateKey == 'video_template'">
           <div class="linkMain">
             <a class="linkItem" :href="item.playAddress" target="_blank">{{
               $t('m.m282')
@@ -356,7 +356,7 @@
               $t('m.m283')
             }}</a>
           </div>
-        </template>
+        </template> -->
         <template
           v-if="item.templateKey == 'temperature_collect_template' && item.feedback.photos && item.feedback.photos.length > 0">
           <!-- <template v-for="(imgItem, imgIndex) in item.feedback.photos">

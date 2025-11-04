@@ -584,6 +584,8 @@ export default {
       });
       this.lf.on('blank:click', ({ data }) => {
         // console.log('blank:click', data)
+        // 通知右侧表单触发保存，复用同一个保存函数
+        this.$bus.$emit('triggerNodeAutoSave');
         this.handleClearNodeMenu();
         this.handleClearActiveElement();
       });

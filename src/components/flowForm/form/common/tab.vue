@@ -33,6 +33,13 @@ export default {
     return {
     }
   },
+  mounted() {
+    // 统一入口：接收全局触发的自动保存（如画布空白点击关闭卡片时）
+    this.$bus.$on('triggerNodeAutoSave', this.handleAutoSave)
+  },
+  beforeDestroy() {
+    this.$bus.$off('triggerNodeAutoSave', this.handleAutoSave)
+  },
   methods: {
     handleSetTagActive: async function (type) {
       this.$store.commit('flow/SET_FORMAUTOSAVE', false)

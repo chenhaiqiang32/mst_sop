@@ -42,9 +42,9 @@ export default {
           setToken(res.data.token);
           setRefreshToken(res.data.refreshToken);
           window.location.reload();
-          return
+          return true;
         }
-        removeToken()
+        // removeToken()
         // this.$router.push({
         //   path: '/login'
         // })

@@ -309,11 +309,11 @@
           <el-table-column :label="$t('m.m90')" prop="elapsedTime" align="center" width="65">
           </el-table-column>
         </el-table>
-        <template v-if="item.templateKey == 'photo_template'">
-          <template v-for="(imgItem, imgIndex) in item.feedback">
-            <img :src="imgItem.url" :key="`img_${imgIndex}`" alt="" />
-          </template>
-        </template>
+<!--        <template v-if="item.templateKey == 'photo_template'">-->
+<!--          <template v-for="(imgItem, imgIndex) in item.feedback">-->
+<!--            <img :src="imgItem.url" :key="`img_${imgIndex}`" alt="" />-->
+<!--          </template>-->
+<!--        </template>-->
         <!--  -->
         <template v-if="item.templateKey == 'video_template'">
           <div class="linkMain">
@@ -329,12 +329,12 @@
               }}</a>
           </div>
         </template>
-        <template
-          v-if="item.templateKey == 'temperature_collect_template' && item.feedback.photos && item.feedback.photos.length > 0">
-          <template v-for="(imgItem, imgIndex) in item.feedback.photos">
-            <img :src="imgItem.url" :key="`img_photos_${imgIndex}`" alt="" />
-          </template>
-        </template>
+<!--        <template-->
+<!--          v-if="item.templateKey == 'temperature_collect_template' && item.feedback.photos && item.feedback.photos.length > 0">-->
+<!--          <template v-for="(imgItem, imgIndex) in item.feedback.photos">-->
+<!--            <img :src="imgItem.url" :key="`img_photos_${imgIndex}`" alt="" />-->
+<!--          </template>-->
+<!--        </template>-->
         <template
           v-if="item.templateKey == 'temperature_collect_template' && item.feedback.videos && item.feedback.videos.length > 0">
           <div class="linkMain">

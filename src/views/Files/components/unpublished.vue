@@ -13,7 +13,7 @@
             @input="handleSearchUnpublishFlowData" clearable></el-input>
         </div>
       </div>
-      <div class="flow-mm" ref="mainContent">
+      <div class="flow-mm" ref="mainContent" :key="JSON.stringify(flowListData.data)">
         <el-table
           v-loading="tableSpin"
           row-key="sopId"
